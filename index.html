@@ -4,8 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aceito os Termos</title>
+<meta name="claude:search" content="Aceito os Termos é um jogo clicker satírico em que você dirige a Synergetix, uma startup de IA que cresce de um script de garagem até uma infraestrutura planetária. Você clica, compra servidores e toma decisões corporativas ambíguas enquanto um jornal comenta as consequências. Cada caminho leva a um final diferente: solarpunk, tecnofeudalismo, era das máquinas e outros. Lembra jogos incrementais e idle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sátira seca de big tech; a interface se leva a sério, o jornal ri dela.
+   IDEA: um painel de produto corporativo ao lado da primeira página do jornal de amanhã.
+   PICTURE: o chip SYN com um olho que abre um pouco mais a cada era; ele é o botão.
+   COLOUR and TYPE: branco e preto, uma cor de destaque por era; Archivo no painel, Newsreader no jornal.
+   LAYOUT: três colunas (núcleo, decisões, jornal); empilha abaixo de 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1013);--ink:light-dark(#121212,#f0f0f0);--muted:light-dark(#5d5d5d,#a4a6ab);--line:light-dark(#e2e2e2,#2a2c32);--panel:light-dark(#f3f4f6,#17191e);--paper:light-dark(#ffffff,#141518);--accent:#e8590c;--on-accent:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px max(4vw,16px);border-bottom:4px solid var(--accent)}
+.top h1{font-size:22px;font-weight:800;line-height:1.05;margin:0}
+.top .era{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+#era-name{font-weight:800;color:var(--accent)}
+#era-tag{color:var(--muted);font-size:14px}
+.ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}
+.ghost:hover{border-color:var(--ink)}
+.game{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,380px);grid-template-areas:"core shop paper";gap:24px;padding:24px max(4vw,16px);max-width:1400px;margin:0 auto}
+.core{grid-area:core}.shop{grid-area:shop}.paper{grid-area:paper}
+.stats .money{font-size:clamp(32px,4vw,48px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats .sub{color:var(--muted);font-size:14px;margin-top:4px}
+#click-btn{display:grid;justify-items:center;gap:6px;width:100%;margin-top:20px;padding:18px 12px 16px;background:var(--panel);border:0;border-radius:20px;cursor:pointer;touch-action:manipulation}
+#click-btn svg{width:min(220px,70%);height:auto;transition:transform .08s}
+#click-btn.pulse svg{transform:scale(.94)}
+#click-btn span{font-weight:600}
+#click-btn:focus-visible,.item:focus-visible,.ghost:focus-visible,.card button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{color:var(--muted);font-size:14px;text-align:center;margin:8px 0 0}
+.shop h2,.paper h2{font-size:17px;font-weight:800;margin:0 0 10px}
+.shop h2+.list{margin-bottom:24px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:12px 14px;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.item:hover:not(:disabled){border-color:var(--accent)}
+.item:disabled{cursor:not-allowed;opacity:.55}
+.item .name{font-weight:600}
+.item .count{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.item .desc{grid-column:1/-1;color:var(--muted);font-size:14px;line-height:1.35}
+.item .cost{grid-column:1/-1;font-weight:600;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.item.grave{border-style:dashed;border-color:var(--ink)}
+.item.final{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.item.final .desc{color:inherit;opacity:.85}
+.empty{color:var(--muted);font-size:14px;margin:0}
+.paper{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--ink);border-radius:4px;padding:14px 18px;align-self:start}
+.masthead{font:700 28px/1.05 Newsreader,Georgia,serif;text-align:center;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.dateline{text-align:center;font-size:13px;color:var(--muted);padding:4px 0;border-bottom:3px double var(--ink);margin-bottom:6px}
+.feed{list-style:none;margin:0;padding:0;max-height:70vh;overflow-y:auto}
+.feed:empty::before{content:"Nada para noticiar ainda. Comece a responder prompts.";display:block;color:var(--muted);font-size:14px;padding:12px 0}
+.feed li{padding:10px 0;border-bottom:1px solid var(--line)}
+.feed li:first-child{animation:in .4s ease-out}
+.feed .when{font-size:13px;color:var(--muted)}
+.feed p{margin:2px 0 0;font:500 17px/1.3 Newsreader,Georgia,serif}
+.feed .k-incident .when{color:var(--accent);font-weight:600}
+.feed .k-era p{font-weight:700;font-size:20px;color:var(--accent)}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.modal{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:light-dark(#0008,#000a);z-index:10}
+.modal[hidden]{display:none}
+.card{background:var(--bg);color:var(--ink);border-radius:16px;padding:24px;max-width:420px;width:100%;box-shadow:0 20px 60px #0005}
+.card.wide{max-width:760px;max-height:92vh;overflow-y:auto;border-top:8px solid var(--accent)}
+.card .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}
+.card button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.card button.solid{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.ending h2{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+.ending .kicker{color:var(--muted);margin:0 0 4px}
+#ending-text p{margin:0 0 12px;max-width:65ch}
+.ending-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:start}
+#ending-plot{width:100%;height:auto;display:block}
+#ending-plot text{font:12px Archivo,sans-serif;fill:var(--muted)}
+#ending-plot .q{font-weight:600;fill:var(--ink)}
+.ending h3{font-size:17px;margin:20px 0 6px}
+#ending-influences{margin:0;padding-left:20px}
+#ending-influences li{margin:4px 0}
+#ending-influences .dir{color:var(--muted)}
+@media(max-width:1000px){.game{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"core paper" "shop shop"}}
+@media(max-width:600px){.game{grid-template-columns:minmax(0,1fr);grid-template-areas:"core" "paper" "shop";gap:20px}.feed{max-height:45vh}.ending-body{grid-template-columns:minmax(0,1fr)}.top h1{font-size:19px;flex:1}.top .era{order:3;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){#click-btn svg{transition:none}.feed li:first-child{animation:none}}
+</style>
 </head>
 <body>
+<header class="top">
+  <h1>Aceito os Termos</h1>
+  <div class="era"><span id="era-name"></span><span id="era-tag"></span></div>
+  <button id="reset-btn" class="ghost">Recomeçar</button>
+</header>
+<main class="game">
+  <section class="core" aria-label="Synergetix">
+    <div class="stats">
+      <div id="money" class="money">$ 0</div>
+      <div class="sub"><span id="rate"></span> · <span id="capacity"></span></div>
+    </div>
+    <button id="click-btn" aria-label="Responder um prompt">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <rect id="pin" width="14" height="8" rx="2"/>
+          <clipPath id="lid"><path id="lid-path" d="M38 100 Q100 94 162 100 Q100 106 38 100Z"/></clipPath>
+        </defs>
+        <g fill="var(--muted)">
+          <use href="#pin" x="10" y="56"/><use href="#pin" x="10" y="84"/><use href="#pin" x="10" y="112"/><use href="#pin" x="10" y="140"/>
+          <use href="#pin" x="176" y="56"/><use href="#pin" x="176" y="84"/><use href="#pin" x="176" y="112"/><use href="#pin" x="176" y="140"/>
+        </g>
+        <rect x="24" y="28" width="152" height="144" rx="30" fill="var(--ink)"/>
+        <rect x="24" y="28" width="152" height="10" rx="5" fill="#fff" opacity=".12"/>
+        <path id="lid-shape" d="M38 100 Q100 94 162 100 Q100 106 38 100Z" fill="#fff"/>
+        <g clip-path="url(#lid)"><circle cx="100" cy="100" r="30" fill="var(--accent)"/><circle cx="100" cy="100" r="12" fill="#000"/><circle cx="108" cy="92" r="5" fill="#fff" opacity=".8"/></g>
+        <text x="100" y="158" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="16" fill="var(--bg)" letter-spacing="2">SYN</text>
+      </svg>
+      <span>Responder um prompt</span>
+    </button>
+    <p class="hint" id="click-hint"></p>
+  </section>
+  <section class="shop">
+    <h2>Decisões</h2>
+    <div id="upgrades" class="list"></div>
+    <h2>Infraestrutura</h2>
+    <div id="generators" class="list"></div>
+  </section>
+  <section class="paper" aria-label="Notícias">
+    <div class="masthead">O Diário do Amanhã</div>
+    <div class="dateline" id="dateline">Edição contínua</div>
+    <ol id="feed" class="feed" aria-live="polite"></ol>
+  </section>
+</main>
+<div id="reset-dialog" class="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="reset-q">
+    <p id="reset-q">Apagar todo o progresso e começar de novo no porão?</p>
+    <div class="row"><button id="reset-no">Cancelar</button><button id="reset-yes" class="solid">Apagar e recomeçar</button></div>
+  </div>
+</div>
+<div id="ending" class="modal ending" hidden>
+  <div class="card wide" role="dialog" aria-modal="true" aria-labelledby="ending-title">
+    <p class="kicker">Final</p>
+    <h2 id="ending-title"></h2>
+    <div class="ending-body">
+      <div id="ending-text"></div>
+      <svg id="ending-plot" viewBox="0 0 320 320" role="img" aria-label="Trajetória da SYN nos dois eixos"></svg>
+    </div>
+    <h3>O que mais pesou</h3>
+    <ol id="ending-influences"></ol>
+    <div class="row"><button id="restart-btn" class="solid">Jogar de novo</button></div>
+  </div>
+</div>
 <script id="content">
 globalThis.CONTENT = (() => {
 const ax = (control, autonomy) => ({ control, autonomy });
@@ -492,6 +634,177 @@ globalThis.Engine = {
 }
 </script>
 <script id="ui">
+{
+const KEY = 'aceito-os-termos-v1';
+const E = Engine, C = CONTENT;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = n => (n < 100 ? String(Math.round(n * 10) / 10).replace('.', ',') : E.formatMoney(n));
+const money = n => '$ ' + E.formatMoney(n);
+
+function load() {
+  try { const raw = localStorage.getItem(KEY); const s = raw && E.deserialize(raw, C); if (s) return s; } catch {}
+  return E.newState(C);
+}
+function save() { try { localStorage.setItem(KEY, E.serialize(state)); } catch {} }
+
+let state = load();
+const rng = E.makeRng((Date.now() % 2147483647) >>> 0);
+let genSig = '', upSig = '', feedTop = null, endingShown = false;
+
+const LIDS = [5, 14, 24, 34, 46];
+function drawEye(era) {
+  const k = LIDS[era - 1] ?? 46;
+  const d = `M38 100 Q100 ${100 - k * 2} 162 100 Q100 ${100 + k * 2} 38 100Z`;
+  $('lid-path').setAttribute('d', d); $('lid-shape').setAttribute('d', d);
+}
+
+function buildGenerators() {
+  const gens = E.visibleGenerators(state, C);
+  const sig = gens.map(g => g.id).join();
+  if (sig === genSig) return;
+  genSig = sig;
+  $('generators').innerHTML = gens.map(g => `<button class="item" data-gen-id="${esc(g.id)}">
+    <span class="name">${esc(g.name)}</span><span class="count">0</span>
+    <span class="desc">${esc(g.desc)} +${esc(num(g.baseRate))}/s cada.</span><span class="cost"></span></button>`).join('');
+}
+
+function buildUpgrades() {
+  const ups = E.availableUpgrades(state, C);
+  const sig = state.era + ':' + ups.map(u => u.id).join();
+  if (sig === upSig) return;
+  upSig = sig;
+  $('upgrades').innerHTML = ups.length ? ups.map(u => `<button class="item${u.shutdown ? ' grave' : ''}${u.ending === 'auto' ? ' final' : ''}" data-upgrade-id="${esc(u.id)}">
+    <span class="name">${esc(u.name)}</span><span class="desc">${esc(u.desc)}</span><span class="cost">${esc(money(u.cost))}</span></button>`).join('')
+    : '<p class="empty">Nenhuma decisão pendente. Por enquanto.</p>';
+}
+
+function renderFeed(full) {
+  const ol = $('feed');
+  if (full) { ol.textContent = ''; feedTop = null; }
+  const fresh = [];
+  for (const it of state.feed) { if (it === feedTop) break; fresh.push(it); }
+  if (!fresh.length) return;
+  feedTop = state.feed[0];
+  const label = { headline: 'Manchete', incident: 'Incidente', era: 'Nova era' };
+  for (const it of fresh.reverse()) {
+    const li = document.createElement('li');
+    li.className = 'k-' + it.kind;
+    li.innerHTML = `<span class="when">${label[it.kind] ?? ''} · ${Math.floor(it.t / 60)} min</span><p></p>`;
+    li.querySelector('p').textContent = it.text;
+    ol.prepend(li);
+  }
+  while (ol.children.length > E.K.FEED_CAP) ol.lastChild.remove();
+}
+
+function render(full) {
+  if (full) { genSig = upSig = ''; endingShown = false; }
+  const era = C.eras[state.era - 1];
+  document.documentElement.style.setProperty('--accent', era.accent);
+  $('era-name').textContent = `Era ${era.id} de 5: ${era.name}`;
+  $('era-tag').textContent = era.tagline;
+  drawEye(state.era);
+  const pps = E.productionPerSecond(state, C);
+  $('money').textContent = money(state.money);
+  $('rate').textContent = `$ ${num(pps)}/s`;
+  $('capacity').textContent = `${E.formatParams(state.capacity)} parâmetros`;
+  $('click-hint').textContent = `Cada resposta rende $ ${num(E.clickValue(state, C))}`;
+  $('dateline').textContent = `Edição contínua · ${Math.floor(state.time / 60)} min desde a fundação`;
+  buildGenerators();
+  for (const b of $('generators').children) {
+    const g = C.generators.find(x => x.id === b.dataset.genId);
+    const cost = E.generatorCost(state, g);
+    b.querySelector('.count').textContent = state.generators[g.id] ?? 0;
+    b.querySelector('.cost').textContent = money(cost);
+    b.disabled = !!state.ending || state.money < cost;
+  }
+  buildUpgrades();
+  for (const b of $('upgrades').querySelectorAll('[data-upgrade-id]')) {
+    const u = C.upgrades.find(x => x.id === b.dataset.upgradeId);
+    b.disabled = !!state.ending || state.money < u.cost;
+  }
+  renderFeed(full);
+  if (state.ending && !endingShown) showEnding();
+}
+
+const DIRS = u => [
+  u.axes.control > 0 ? 'centralizou' : u.axes.control < 0 ? 'descentralizou' : '',
+  u.axes.autonomy > 0 ? 'deu autonomia' : u.axes.autonomy < 0 ? 'pôs rédea' : '',
+].filter(Boolean).join(' e ');
+
+function drawPlot() {
+  const P = 40, S = 240, x = c => P + (c + 100) / 200 * S, y = a => P + (100 - a) / 200 * S;
+  const t = (X, Y, s, cls = '', anchor = 'middle') => `<text x="${X}" y="${Y}" text-anchor="${anchor}" class="${cls}">${esc(s)}</text>`;
+  const pts = state.trajectory.map(p => `${x(p.control).toFixed(1)},${y(p.autonomy).toFixed(1)}`).join(' ');
+  const end = state.trajectory.at(-1) ?? { control: 0, autonomy: 0 };
+  $('ending-plot').innerHTML = `
+    <rect x="${P}" y="${P}" width="${S}" height="${S}" fill="var(--panel)" rx="6"/>
+    <line x1="${P}" y1="${P + S / 2}" x2="${P + S}" y2="${P + S / 2}" stroke="var(--line)" stroke-width="2"/>
+    <line x1="${P + S / 2}" y1="${P}" x2="${P + S / 2}" y2="${P + S}" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="${x(0)}" cy="${y(0)}" r="${E.K.CENTER_RADIUS / 200 * S}" fill="none" stroke="var(--muted)" stroke-dasharray="3 3"/>
+    ${t(P + 8, P + 18, 'Deriva', 'q', 'start')}${t(P + S - 8, P + 18, 'Máquinas', 'q', 'end')}
+    ${t(P + 8, P + S - 10, 'Solarpunk', 'q', 'start')}${t(P + S - 8, P + S - 10, 'Tecnofeudal', 'q', 'end')}
+    ${t(160, 26, 'Serve a si')}${t(160, 304, 'Serve às pessoas')}
+    ${t(P, 318, 'Distribuído', '', 'start')}${t(P + S, 318, 'Centralizado', '', 'end')}
+    <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(end.control)}" cy="${y(end.autonomy)}" r="7" fill="var(--accent)" stroke="var(--bg)" stroke-width="3"/>`;
+}
+
+function showEnding() {
+  endingShown = true;
+  const e = C.endings[state.ending];
+  $('ending-title').textContent = e.title;
+  $('ending-text').innerHTML = e.text.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('');
+  drawPlot();
+  const inf = E.topInfluences(state, C, 5);
+  $('ending-influences').innerHTML = inf.length
+    ? inf.map(({ upgrade: u }) => `<li>${esc(u.name)} <span class="dir">(${esc(DIRS(u))})</span></li>`).join('')
+    : '<li>Nada. A SYN chegou aqui sozinha.</li>';
+  $('ending').hidden = false;
+  $('restart-btn').focus();
+}
+
+function restart() {
+  state = E.newState(C);
+  save();
+  $('ending').hidden = true; $('reset-dialog').hidden = true;
+  render(true);
+}
+
+$('click-btn').addEventListener('click', () => {
+  if (!E.click(state, C)) return;
+  const b = $('click-btn'); b.classList.add('pulse'); setTimeout(() => b.classList.remove('pulse'), 80);
+  render();
+});
+$('generators').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-gen-id]');
+  if (b && E.buyGenerator(state, C, b.dataset.genId)) render();
+});
+$('upgrades').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-upgrade-id]');
+  if (b && E.buyUpgrade(state, C, b.dataset.upgradeId)) { save(); render(); }
+});
+$('reset-btn').addEventListener('click', () => { $('reset-dialog').hidden = false; $('reset-no').focus(); });
+$('reset-no').addEventListener('click', () => { $('reset-dialog').hidden = true; });
+$('reset-yes').addEventListener('click', restart);
+$('restart-btn').addEventListener('click', restart);
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') $('reset-dialog').hidden = true; });
+
+let last = performance.now();
+setInterval(() => {
+  const now = performance.now();
+  const dt = Math.min((now - last) / 1000, 1);
+  last = now;
+  E.tick(state, C, dt, rng);
+  render();
+}, 100);
+setInterval(save, 10000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+window.addEventListener('pagehide', save);
+
+window.__game = { get state() { return state; }, Engine: E, CONTENT: C, save, render: () => render() };
+render(true);
+}
 </script>
 </body>
 </html>

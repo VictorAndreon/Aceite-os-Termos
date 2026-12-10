@@ -114,6 +114,54 @@ function availableUpgrades(state, content) {
 
 function pushTrajectory(state) {
   state.trajectory.push({ t: state.time, control: state.axes.control, autonomy: state.axes.autonomy });
+  if (state.trajectory.length > K.TRAJECTORY_CAP) {
+    const last = state.trajectory.length - 1;
+    state.trajectory = state.trajectory.filter((_, i) => i % 2 === 0 || i === last);
+  }
+}
+
+const inEra = (x, era) => { const [lo, hi] = x.eras ?? [1, 5]; return era >= lo && era <= hi; };
+const inQuadrant = (x, q) => !x.quadrant || x.quadrant === 'any' || x.quadrant === q;
+const hasRequires = (x, state) => (x.requires ?? []).every(r => state.upgrades[r]);
+
+function pickWeighted(items, rng) {
+  const total = items.reduce((s, x) => s + (x.weight ?? 1), 0);
+  let r = rng() * total;
+  for (const x of items) { r -= x.weight ?? 1; if (r < 0) return x; }
+  return items[items.length - 1];
+}
+
+function pickHeadline(state, content, rng) {
+  state.pending.sort((a, b) => a.at - b.at);
+  while (state.pending.length && state.pending[0].at <= state.time) {
+    const { id } = state.pending.shift();
+    const h = content.headlines.find(x => x.id === id);
+    if (h) return h;
+  }
+  const q = quadrantOf(state.axes);
+  const eligible = content.headlines.filter(h =>
+    !h.trigger && inEra(h, state.era) && inQuadrant(h, q) && hasRequires(h, state));
+  if (!eligible.length) return null;
+  let fresh = eligible.filter(h => !state.seen[h.id]);
+  if (!fresh.length) { for (const h of eligible) delete state.seen[h.id]; fresh = eligible; }
+  const h = pickWeighted(fresh, rng);
+  state.seen[h.id] = true;
+  return h;
+}
+
+function topInfluences(state, content, n = 5) {
+  const { control: pc, autonomy: pa } = state.axes;
+  const norm = Math.hypot(pc, pa);
+  return owned(state, content)
+    .filter(u => !u.shutdown && !u.ending && (u.axes.control || u.axes.autonomy))
+    .map(u => ({
+      upgrade: u,
+      weight: norm >= K.CENTER_RADIUS
+        ? (u.axes.control * pc + u.axes.autonomy * pa) / norm
+        : Math.hypot(u.axes.control, u.axes.autonomy),
+    }))
+    .sort((a, b) => b.weight - a.weight)
+    .slice(0, n);
 }
 
 function setEnding(state, ending) {
@@ -129,6 +177,8 @@ function buyUpgrade(state, content, id) {
   state.upgrades[u.id] = true;
   state.capacity += u.effects?.capacity ?? 0;
   addAxes(state, u.axes);
+  (u.headlines ?? []).forEach((id, i) =>
+    state.pending.push({ id, at: state.time + K.HEADLINE_DELAYS[Math.min(i, K.HEADLINE_DELAYS.length - 1)] }));
   if (u.ending === 'auto') setEnding(state, quadrantOf(state.axes));
   else if (u.ending) setEnding(state, u.ending);
   return true;
@@ -156,6 +206,26 @@ function tick(state, content, dt, rng) {
       events.push({ type: 'era', text, era: era.id });
     }
   }
+  if (state.time >= state.nextHeadlineAt) {
+    const h = pickHeadline(state, content, rng);
+    const [lo, hi] = K.HEADLINE_GAP;
+    state.nextHeadlineAt = state.time + lo + rng() * (hi - lo);
+    if (h) { pushFeed(state, 'headline', h.text); events.push({ type: 'headline', text: h.text }); }
+  }
+  if (state.time >= state.nextIncidentAt) {
+    state.nextIncidentAt += K.INCIDENT_INTERVAL;
+    if (rng() < K.INCIDENT_CHANCE) {
+      const q = quadrantOf(state.axes);
+      const pool = content.incidents.filter(x => inEra(x, state.era) && inQuadrant(x, q));
+      if (pool.length) {
+        const inc = pickWeighted(pool, rng);
+        state.money = Math.max(0, state.money * (1 + (inc.effect.moneyPct ?? 0)));
+        addAxes(state, inc.effect.axes);
+        pushFeed(state, 'incident', inc.text);
+        events.push({ type: 'incident', text: inc.text });
+      }
+    }
+  }
   if (Math.floor(state.time / K.TRAJECTORY_INTERVAL) > Math.floor(prev / K.TRAJECTORY_INTERVAL)) pushTrajectory(state);
   return events;
 }
@@ -173,7 +243,7 @@ function deserialize(str, content) {
 globalThis.Engine = {
   K, makeRng, newState, formatMoney, formatParams, generatorCost, productionPerSecond,
   clickValue, click, visibleGenerators, buyGenerator, serialize, deserialize,
-  quadrantOf, availableUpgrades, buyUpgrade, tick,
+  quadrantOf, availableUpgrades, buyUpgrade, tick, pickHeadline, topInfluences,
 };
 }
 </script>

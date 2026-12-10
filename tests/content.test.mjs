@@ -116,3 +116,13 @@ test('the long final eras have extra headlines', () => {
   const pool = C.headlines.filter(h => !h.trigger && (h.quadrant ?? 'any') === 'any');
   for (const e of [4, 5]) assert.ok(pool.filter(h => inEra(h, e)).length >= 14, `era ${e}`);
 });
+
+const RIVALS = /\b(ClosedAI|Macrohard|Goggle|Envidia|Misanthropic|Metaverso & Cia\.|Amazonas Prime|Maçã Inc\.|Xis\.AI|DeepBarato|Minuano)/;
+test('parody rivals show up in every era without naming real people', () => {
+  const pool = C.headlines.filter(h => !h.trigger && RIVALS.test(h.text));
+  assert.ok(pool.length >= 15, `rival headlines: ${pool.length}`);
+  for (let e = 1; e <= 5; e++)
+    assert.ok(pool.filter(h => inEra(h, e) && (h.quadrant ?? 'any') === 'any').length >= 2, `era ${e}`);
+  for (const q of ['solarpunk', 'tecnofeudal', 'maquinas', 'deriva', 'saas'])
+    assert.ok(pool.some(h => h.quadrant === q), q);
+});

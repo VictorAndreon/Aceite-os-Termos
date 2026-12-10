@@ -33,7 +33,7 @@ Diferencial em relação ao prior art óbvio (Universal Paperclips, trilho únic
 
 - Upgrade com texto moralizante ou rotulado como herói/vilão.
 - Um caminho "bonzinho" óbvio e sem custo.
-- Usar nomes, logos ou marcas de empresas/pessoas reais. Sátira com empresas fictícias (ex.: "Synergetix", "OpenFuture Labs™").
+- Usar nomes, logos ou marcas de empresas/pessoas reais. Sátira com empresas fictícias (ex.: "Synergetix", "OpenFuture Labs™") ou paródias transparentes de rivais do setor (ex.: "ClosedAI", "Macrohard", "Misanthropic"), só em manchetes: a piada é sobre o tipo de empresa, nunca sobre pessoas e nunca uma acusação concreta.
 - Manchetes que só descrevem; elas devem ser piada E pista do rumo.
 
 ## Restrições
@@ -156,7 +156,7 @@ Estética: um estilo único com acento de cor por era. Detalhes visuais ficam co
 - 5 eras, ~24 upgrades, ~80–100 manchetes, 6 finais (incluindo "Só mais um SaaS").
 - Desligamento como cadeia especial na era 4.
 - Duração-alvo 45–60 min; sem prestígio/offline/som no piloto.
-- Empresas fictícias apenas.
+- Empresas fictícias, mais rivais paródicos nas manchetes (decisão do usuário, 2026-12-10).
 
 ## Fica com o implementador
 

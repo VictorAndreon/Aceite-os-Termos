@@ -80,3 +80,17 @@ test('deserialize repairs or rejects saves with wrong nested types', () => {
   assert.equal(fix({ money: -500 }), null);
   assert.deepEqual(fix({ axes: { control: 'a', autonomy: 500 } }).axes, { control: 0, autonomy: 100 });
 });
+
+test('formatters roll over to the next unit instead of showing 1000', () => {
+  assert.equal(Engine.formatMoney(999999), '1 mi');
+  assert.equal(Engine.formatMoney(999960), '1 mi');
+  assert.equal(Engine.formatParams(999.96e6), '1B');
+  assert.equal(Engine.formatMoney(99.96e3), '100 mil');
+});
+
+test('generatorRate includes production multipliers', () => {
+  const s = Engine.newState(FIX);
+  assert.equal(Engine.generatorRate(s, FIX, FIX.generators[0]), 1);
+  s.upgrades.m1 = true;
+  assert.equal(Engine.generatorRate(s, FIX, FIX.generators[0]), 2);
+});

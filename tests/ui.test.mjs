@@ -159,3 +159,46 @@ test('on a phone the ending opens at its title and explains natural drift', asyn
   assert.match(await page.textContent('#ending-influences'), /sozinha/);
   await context.close();
 });
+
+test('the ending plot draws the SaaS zone as a square', async () => {
+  const { page, context } = await open();
+  await S(page, () => { const g = window.__game; Object.assign(g.state, { era: 5, money: 1e30, capacity: 1e14 }); g.render(); });
+  await page.click('[data-upgrade-id="lancar_vinf"]');
+  await page.waitForSelector('#ending', { state: 'visible' });
+  assert.equal(await page.locator('#ending-plot rect.saas').count(), 1);
+  assert.equal(await page.getAttribute('#ending-plot rect.saas', 'width'), '36');
+  assert.match(await page.textContent('#ending-plot'), /SaaS/);
+  await context.close();
+});
+
+test('generator cards show the multiplied rate and survive an era change', async () => {
+  const { page, context } = await open();
+  const r = await S(page, () => {
+    const g = window.__game; const b = document.querySelector('[data-gen-id="notebook"]');
+    Object.assign(g.state, { era: 3, capacity: 1e10 }); g.state.upgrades.autoaperf = true; g.render();
+    return { same: b.isConnected && document.querySelector('[data-gen-id="notebook"]') === b,
+      rate: document.querySelector('[data-gen-id="datacenter"] .rate').textContent };
+  });
+  assert.equal(r.same, true);
+  assert.match(r.rate, /\+616\/s/);
+  await context.close();
+});
+
+test('open modals make the page behind them inert', async () => {
+  const { page, context } = await open();
+  await page.click('#reset-btn');
+  assert.equal(await S(page, () => document.querySelector('main').inert && document.querySelector('.top').inert), true);
+  await page.click('#reset-no');
+  assert.equal(await S(page, () => document.querySelector('main').inert || document.querySelector('.top').inert), false);
+  await context.close();
+});
+
+test('buying an upgrade with the keyboard keeps focus in the decisions section', async () => {
+  const { page, context } = await open();
+  await S(page, () => { window.__game.state.money = 1e6; window.__game.render(); });
+  await page.focus('[data-upgrade-id="r_ngram"]');
+  await page.keyboard.press('Enter');
+  assert.equal(await S(page, () => document.activeElement.id), 'upgrades-h');
+  assert.deepEqual(await S(page, () => Object.keys(window.__game.state.upgrades)), ['r_ngram']);
+  await context.close();
+});

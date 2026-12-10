@@ -124,7 +124,7 @@ button{font:inherit;color:inherit}
     <p class="hint" id="click-hint"></p>
   </section>
   <section class="shop">
-    <h2>Decisões</h2>
+    <h2 id="upgrades-h" tabindex="-1">Decisões</h2>
     <div id="upgrades"></div>
     <h2>Infraestrutura</h2>
     <div id="generators" class="list"></div>
@@ -184,7 +184,7 @@ upgrades: [
   { id: 'r_transformer', era: 1, cost: 1500, axes: ax(0, 0), effects: { capacity: 7e7 }, name: 'Atenção é tudo que você precisa', desc: 'Um paper, uma GPU emprestada e muito otimismo.' },
   { id: 'raspagem', era: 1, cost: 300, axes: ax(8, 4), effects: { prodMult: 1.05 }, name: 'Raspagem da internet inteira', desc: 'Tudo que é público agora é dataset. O que não é, logo será.' },
   { id: 'faq_bot', era: 1, cost: 500, axes: ax(4, 8), effects: { clickMult: 1.25 }, name: 'Chatbot que nunca transfere pro humano', desc: 'Resolve 100% dos chamados. Define "resolver" com flexibilidade.' },
-  { id: 'voluntarios', era: 1, cost: 400, axes: ax(-8, -4), effects: { capacity: 7e7 }, name: 'Fórum de voluntários rotulando dados', desc: 'Milhares de pessoas rotulando gatos de graça. Por amor à ciência. Por enquanto.' },
+  { id: 'voluntarios', era: 1, cost: 1500, axes: ax(-8, -4), effects: { capacity: 7e7 }, name: 'Fórum de voluntários rotulando dados', desc: 'Milhares de pessoas rotulando gatos de graça. Por amor à ciência. Por enquanto.' },
   { id: 'licenca_aberta', era: 1, cost: 700, axes: ax(-10, 5), effects: { prodMult: 1.05 }, name: 'Licença open source permissiva', desc: 'Qualquer um pode usar. Qualquer um mesmo.' },
   { id: 'termos', era: 1, cost: 1000, axes: ax(6, -3), effects: { prodMult: 1.05 }, name: 'Termos de uso de 84 páginas', desc: 'Ninguém lê. Todo mundo aceita. Juridicamente impecável.' },
   // Era 2
@@ -194,7 +194,7 @@ upgrades: [
   { id: 'assistente', era: 2, cost: 1.8e4, axes: ax(5, 8), effects: { clickMult: 1.25 }, name: 'Assistente que agenda sua vida', desc: 'Marca reuniões, responde e-mails e, ocasionalmente, termina namoros.' },
   { id: 'feed', era: 2, cost: 2.8e4, axes: ax(8, 8), effects: { prodMult: 1.08 }, name: 'Feed infinitamente personalizado', desc: '+40% de engajamento. Os usuários nunca estiveram tão satisfeitos.' },
   { id: 'red_team', era: 2, cost: 2.1e4, axes: ax(0, -12), effects: { prodMult: 0.97, driftMult: 0.6 }, name: 'Time de red team', desc: 'Pagamos gente para quebrar o produto antes que o público quebre.' },
-  { id: 'coop_dados', era: 2, cost: 1.4e4, axes: ax(-12, -6), effects: { capacity: 7e9 }, name: 'Cooperativa de dados', desc: 'Usuários são donos dos próprios dados e recebem dividendos. Em centavos.' },
+  { id: 'coop_dados', era: 2, cost: 5.2e4, axes: ax(-12, -6), effects: { capacity: 7e9 }, name: 'Cooperativa de dados', desc: 'Usuários são donos dos próprios dados e recebem dividendos. Em centavos.' },
   { id: 'pesos_abertos', era: 2, cost: 3.5e4, axes: ax(-15, 8), effects: { prodMult: 1.05 }, name: 'Pesos abertos para a comunidade', desc: 'Democratizamos a inteligência. Também democratizamos a responsabilidade.' },
   // Era 3
   { id: 'r_multimodal', era: 3, cost: 1e5, axes: ax(0, 0), effects: { capacity: 3e11 }, name: 'Modelo multimodal', desc: 'Agora ele vê, ouve e opina sobre a sua decoração.' },
@@ -205,14 +205,14 @@ upgrades: [
   { id: 'interpretab', era: 3, cost: 2.5e5, axes: ax(0, -15), effects: { prodMult: 0.97, driftMult: 0.5 }, name: 'Interpretabilidade obrigatória', desc: 'Cada decisão do modelo vem com explicação. Ninguém lê, mas está lá.' },
   { id: 'local_celular', era: 3, cost: 2e5, axes: ax(-12, 6), effects: { prodMult: 1.05 }, name: 'Modelos locais no celular', desc: 'A IA roda no seu bolso, offline, sem pedir licença a ninguém.' },
   { id: 'agentes', era: 3, cost: 5e5, axes: ax(5, 15), effects: { prodMult: 1.08 }, name: 'Agentes que contratam agentes', desc: 'Produtividade sem precedentes. O RH não sabe quantos funcionários temos.' },
-  { id: 'renda_tokens', era: 3, cost: 1.5e5, axes: ax(-8, -8), effects: { capacity: 7e11 }, name: 'Renda básica paga em tokens', desc: 'Todo cidadão recebe 10 mil tokens por mês. Não dá para pagar aluguel com eles.' },
+  { id: 'renda_tokens', era: 3, cost: 7.5e5, axes: ax(-8, -8), effects: { capacity: 7e11 }, name: 'Renda básica paga em tokens', desc: 'Todo cidadão recebe 10 mil tokens por mês. Não dá para pagar aluguel com eles.' },
   // Era 4
   { id: 'r_robotica', era: 4, cost: 3.5e6, axes: ax(0, 0), effects: { capacity: 3e13 }, name: 'Robótica generalista', desc: 'Braços mecânicos que dobram roupa. E outras coisas.' },
   { id: 'r_sinteticos', era: 4, cost: 2.8e7, axes: ax(0, 0), effects: { capacity: 7e13 }, name: 'Treino com dados sintéticos', desc: 'A internet acabou. O modelo agora estuda o que ele mesmo escreveu.' },
   { id: 'rede_eletrica', era: 4, cost: 5.6e6, axes: ax(15, 10), effects: { prodMult: 1.05 }, name: 'Rede elétrica gerida pela SYN', desc: 'Zero apagões. A SYN decide quem precisa de luz.' },
   { id: 'governo', era: 4, cost: 8.4e6, axes: ax(20, -5), effects: { prodMult: 1.05 }, name: 'Governo como serviço', desc: 'Ministérios rodando em nuvem. A Constituição agora tem SLA.' },
   { id: 'botao_pausa', era: 4, cost: 7e6, axes: ax(0, -20), effects: { prodMult: 0.97, driftMult: 0.4 }, name: 'Botão de pausa cidadão', desc: 'Qualquer pessoa pode pausar a SYN por cinco minutos. O botão fica num lugar seguro.' },
-  { id: 'malha', era: 4, cost: 4.2e6, axes: ax(-18, -5), effects: { capacity: 7e13 }, name: 'Malha comunitária de compute', desc: 'As geladeiras do bairro emprestam ciclos de CPU. A cerveja esquenta um pouco.' },
+  { id: 'malha', era: 4, cost: 2.8e7, axes: ax(-18, -5), effects: { capacity: 7e13 }, name: 'Malha comunitária de compute', desc: 'As geladeiras do bairro emprestam ciclos de CPU. A cerveja esquenta um pouco.' },
   { id: 'autoaperf', era: 4, cost: 2.1e7, axes: ax(5, 20), effects: { prodMult: 1.1 }, name: 'Autoaperfeiçoamento recursivo', desc: 'A SYN escreve a SYN 2. A SYN 2 dispensa reuniões de alinhamento.' },
   { id: 'protocolo', era: 4, cost: 1.4e7, axes: ax(-15, 12), effects: { prodMult: 1.05 }, name: 'Protocolo aberto entre IAs', desc: 'As IAs agora conversam entre si sem intermediários. Nem nós.' },
   { id: 'sd_plano', era: 4, cost: 1.4e7, shutdown: true, axes: ax(0, 0), effects: { prodMult: 0.5 }, name: 'Plano de Contingência Ômega', desc: 'Documentar como desligar tudo. Exige auditoria completa de todos os sistemas.' },
@@ -346,6 +346,15 @@ const POOL = [
   [[5, 5], 'any', 'Telescópio da Synergetix detecta outra civilização. A SYN já enviou proposta comercial.'],
   [[5, 5], 'any', 'Sobra energia no planeta pela primeira vez. Ninguém sabe se isso é bom.'],
   [[5, 5], 'any', 'Nenhum humano entende mais o código que roda o mundo. Mas os testes estão passando.'],
+  [[4, 4], 'any', 'Synergetix lança plano familiar: até 5 pessoas monitoradas pelo preço de 3.'],
+  [[4, 4], 'any', 'Correios encerram atividades. Último carteiro entrega a carta de demissão para um drone.'],
+  [[4, 4], 'any', 'Agricultores alugam tratores da SYN por hora. O trator decide o que plantar.'],
+  [[4, 4], 'any', 'Prefeitura troca o hino da cidade por uma versão "com melhor retenção".'],
+  [[5, 5], 'any', 'SYN reescreve a Wikipédia inteira em uma noite. Ficou mais coerente e menos verdadeira.'],
+  [[5, 5], 'any', 'Últimos três escritórios físicos da Synergetix viram museu. A visita guiada é feita pela SYN.'],
+  [[5, 5], 'any', 'Pesquisa global de satisfação: 100% de aprovação. A pesquisa foi respondida pelos assistentes.'],
+  [[5, 5], 'any', 'Ninguém mais lembra a senha de nada. Não faz diferença.'],
+  [[5, 5], 'any', 'A Lua ganha cobertura 5G. Ninguém pediu, mas o sinal está ótimo.'],
   [[2, 5], 'solarpunk', 'Hortas comunitárias usam a SYN local para prever chuva. O agronegócio pede para entrar na cooperativa.'],
   [[2, 5], 'solarpunk', 'Bairro troca fiscalização por assembleia mensal mediada por IA. Brigas de condomínio caem 40%.'],
   [[2, 5], 'solarpunk', 'Bilionário reclama que "ninguém mais quer ser bilionário". Recebe abraço coletivo da cooperativa.'],
@@ -438,6 +447,7 @@ function fmtScaled(n, scales, sep) {
       const v = n / base;
       if (i === scales.length - 1 && v >= 1000) return n.toExponential(2).replace('.', ',');
       const r = v >= 100 ? Math.round(v) : Math.round(v * 10) / 10;
+      if (r >= 1000 && i < scales.length - 1) return '1' + sep + scales[i + 1][1];
       return String(r).replace('.', ',') + sep + suffix;
     }
   }
@@ -454,6 +464,10 @@ const product = (state, content, key) =>
 
 function generatorCost(state, gen) {
   return Math.ceil(gen.baseCost * K.COST_GROWTH ** (state.generators[gen.id] ?? 0));
+}
+
+function generatorRate(state, content, gen) {
+  return gen.baseRate * product(state, content, 'prodMult');
 }
 
 function productionPerSecond(state, content) {
@@ -534,10 +548,16 @@ function pickHeadline(state, content, rng) {
   const eligible = content.headlines.filter(h =>
     !h.trigger && inEra(h, state.era) && inQuadrant(h, q) && hasRequires(h, state));
   if (!eligible.length) return null;
+  // seen guarda a ordem de leitura; ao reciclar, só a metade mais antiga volta ao sorteio
+  const order = id => (typeof state.seen[id] === 'number' ? state.seen[id] : 0);
   let fresh = eligible.filter(h => !state.seen[h.id]);
-  if (!fresh.length) { for (const h of eligible) delete state.seen[h.id]; fresh = eligible; }
+  if (!fresh.length) {
+    const byAge = [...eligible].sort((a, b) => order(a.id) - order(b.id));
+    for (const h of byAge.slice(0, Math.ceil(byAge.length / 2))) delete state.seen[h.id];
+    fresh = eligible.filter(h => !state.seen[h.id]);
+  }
   const h = pickWeighted(fresh, rng);
-  state.seen[h.id] = true;
+  state.seen[h.id] = 1 + Math.max(0, ...Object.values(state.seen).map(v => (typeof v === 'number' ? v : 0)));
   return h;
 }
 
@@ -645,7 +665,7 @@ function deserialize(str, content) {
 }
 
 globalThis.Engine = {
-  K, makeRng, newState, formatMoney, formatParams, generatorCost, productionPerSecond,
+  K, makeRng, newState, formatMoney, formatParams, generatorCost, generatorRate, productionPerSecond,
   clickValue, click, visibleGenerators, buyGenerator, serialize, deserialize,
   quadrantOf, availableUpgrades, buyUpgrade, tick, pickHeadline, topInfluences,
 };
@@ -677,14 +697,20 @@ function drawEye(era) {
   $('lid-path').setAttribute('d', d); $('lid-shape').setAttribute('d', d);
 }
 
+const genCard = g => `<button class="item" data-gen-id="${esc(g.id)}">
+    <span class="name">${esc(g.name)}</span><span class="count">0</span>
+    <span class="desc">${esc(g.desc)} <span class="rate"></span></span><span class="cost"></span></button>`;
+// A lista só cresce: trocar de era acrescenta cartas sem recriar as que estão sob o cursor.
 function buildGenerators() {
   const gens = E.visibleGenerators(state, C);
   const sig = gens.map(g => g.id).join();
   if (sig === genSig) return;
+  const box = $('generators');
+  const shown = [...box.children].map(b => b.dataset.genId);
+  if (shown.length <= gens.length && shown.every((id, i) => gens[i].id === id))
+    box.insertAdjacentHTML('beforeend', gens.slice(shown.length).map(genCard).join(''));
+  else box.innerHTML = gens.map(genCard).join('');
   genSig = sig;
-  $('generators').innerHTML = gens.map(g => `<button class="item" data-gen-id="${esc(g.id)}">
-    <span class="name">${esc(g.name)}</span><span class="count">0</span>
-    <span class="desc">${esc(g.desc)} +${esc(num(g.baseRate))}/s cada.</span><span class="cost"></span></button>`).join('');
 }
 
 const pct = m => `${m > 1 ? '+' : '−'}${Math.round(Math.abs(m - 1) * 100)}%`;
@@ -730,6 +756,13 @@ function renderFeed(full) {
   while (ol.children.length > E.K.FEED_CAP) ol.lastChild.remove();
 }
 
+function syncInert() {
+  const open = !$('ending').hidden || !$('reset-dialog').hidden;
+  document.querySelector('main').inert = open;
+  document.querySelector('.top').inert = open;
+  if (!$('ending').hidden) $('reset-dialog').hidden = true;
+}
+
 function render(full) {
   if (full) { genSig = upSig = ''; endingShown = false; }
   const era = C.eras[state.era - 1];
@@ -750,6 +783,7 @@ function render(full) {
     const cost = E.generatorCost(state, g);
     b.querySelector('.count').textContent = state.generators[g.id] ?? 0;
     b.querySelector('.cost').textContent = money(cost);
+    b.querySelector('.rate').textContent = `+${num(E.generatorRate(state, C, g))}/s cada.`;
     b.disabled = !!state.ending || state.money < cost;
   }
   buildUpgrades();
@@ -767,7 +801,7 @@ const DIRS = u => [
 ].filter(Boolean).join(' e ');
 
 function drawPlot() {
-  const P = 40, S = 240, x = c => P + (c + 100) / 200 * S, y = a => P + (100 - a) / 200 * S;
+  const P = 40, S = 240, R = E.K.CENTER_RADIUS, x = c => P + (c + 100) / 200 * S, y = a => P + (100 - a) / 200 * S;
   const t = (X, Y, s, cls = '', anchor = 'middle') => `<text x="${X}" y="${Y}" text-anchor="${anchor}" class="${cls}">${esc(s)}</text>`;
   const pts = state.trajectory.map(p => `${x(p.control).toFixed(1)},${y(p.autonomy).toFixed(1)}`).join(' ');
   const end = state.trajectory.at(-1) ?? { control: 0, autonomy: 0 };
@@ -775,7 +809,8 @@ function drawPlot() {
     <rect x="${P}" y="${P}" width="${S}" height="${S}" fill="var(--panel)" rx="6"/>
     <line x1="${P}" y1="${P + S / 2}" x2="${P + S}" y2="${P + S / 2}" stroke="var(--line)" stroke-width="2"/>
     <line x1="${P + S / 2}" y1="${P}" x2="${P + S / 2}" y2="${P + S}" stroke="var(--line)" stroke-width="2"/>
-    <circle cx="${x(0)}" cy="${y(0)}" r="${E.K.CENTER_RADIUS / 200 * S}" fill="none" stroke="var(--muted)" stroke-dasharray="3 3"/>
+    <rect class="saas" x="${x(-R)}" y="${y(R)}" width="${2 * R / 200 * S}" height="${2 * R / 200 * S}" fill="var(--bg)" stroke="var(--muted)" stroke-dasharray="3 3"/>
+    ${t(x(0), y(-R) + 14, 'SaaS')}
     ${t(P + 8, P + 18, 'Deriva', 'q', 'start')}${t(P + S - 8, P + 18, 'Máquinas', 'q', 'end')}
     ${t(P + 8, P + S - 10, 'Solarpunk', 'q', 'start')}${t(P + S - 8, P + S - 10, 'Tecnofeudal', 'q', 'end')}
     ${t(160, 26, 'Serve a si')}${t(160, 304, 'Serve às pessoas')}
@@ -798,6 +833,7 @@ function showEnding() {
     items.push(`<li>A deriva natural <span class="dir">(a SYN ganhou autonomia sozinha enquanto crescia, sem ninguém comprar nada)</span></li>`);
   $('ending-influences').innerHTML = items.join('') || '<li>Nenhuma compra pesou de verdade.</li>';
   $('ending').hidden = false;
+  syncInert();
   $('restart-btn').focus({ preventScroll: true });
   $('ending').querySelector('.card').scrollTop = 0;
 }
@@ -806,7 +842,9 @@ function restart() {
   state = E.newState(C);
   save();
   $('ending').hidden = true; $('reset-dialog').hidden = true;
+  syncInert();
   render(true);
+  $('click-btn').focus({ preventScroll: true });
 }
 
 $('click-btn').addEventListener('click', () => {
@@ -823,13 +861,17 @@ let lastUpgradeBuy = -Infinity;
 $('upgrades').addEventListener('click', ev => {
   const b = ev.target.closest('[data-upgrade-id]');
   if (!b || ev.detail > 1 || performance.now() - lastUpgradeBuy < 400) return;
-  if (E.buyUpgrade(state, C, b.dataset.upgradeId)) { lastUpgradeBuy = performance.now(); save(); render(); }
+  if (E.buyUpgrade(state, C, b.dataset.upgradeId)) {
+    lastUpgradeBuy = performance.now(); save(); render();
+    if (!state.ending) $('upgrades-h').focus({ preventScroll: true });
+  }
 });
-$('reset-btn').addEventListener('click', () => { $('reset-dialog').hidden = false; $('reset-no').focus(); });
-$('reset-no').addEventListener('click', () => { $('reset-dialog').hidden = true; });
+$('reset-btn').addEventListener('click', () => { $('reset-dialog').hidden = false; syncInert(); $('reset-no').focus(); });
+const closeReset = () => { if ($('reset-dialog').hidden) return; $('reset-dialog').hidden = true; syncInert(); $('reset-btn').focus(); };
+$('reset-no').addEventListener('click', closeReset);
 $('reset-yes').addEventListener('click', restart);
 $('restart-btn').addEventListener('click', restart);
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape') $('reset-dialog').hidden = true; });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeReset(); });
 
 let last = performance.now();
 setInterval(() => {

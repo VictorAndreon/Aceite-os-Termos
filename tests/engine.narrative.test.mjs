@@ -72,3 +72,16 @@ test('trajectory is thinned above 400 points', () => {
   tc.time = 29; Engine.tick(tc, FIX, 1, () => 0.99);
   assert.ok(tc.trajectory.length <= 202); assert.equal(tc.trajectory.at(-1).t, 30);
 });
+
+test('a recycled pool never repeats one of the last two headlines', () => {
+  const q = Engine.newState(FIX); q.era = 2; q.upgrades.m1 = true; q.axes = { control: 50, autonomy: 50 };
+  const rng = Engine.makeRng(11); const picks = [];
+  for (let i = 0; i < 60; i++) picks.push(Engine.pickHeadline(q, FIX, rng).id);
+  for (let i = 2; i < picks.length; i++)
+    assert.ok(picks[i] !== picks[i - 1] && picks[i] !== picks[i - 2], `repeat at ${i}: ${picks.slice(i - 2, i + 1)}`);
+});
+
+test('old saves with boolean seen flags still pick headlines', () => {
+  const q = Engine.newState(FIX); q.seen = { h1: true };
+  assert.equal(Engine.pickHeadline(q, FIX, Engine.makeRng(1)).id, 'h1');
+});

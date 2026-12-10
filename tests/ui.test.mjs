@@ -60,12 +60,52 @@ test('progress survives a reload', async () => {
   await context.close();
 });
 
+async function openWithSave(raw) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+  await context.addInitScript(v => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('aceito-os-termos-v1', v); sessionStorage.setItem('seeded', '1'); } }, raw);
+  const page = await context.newPage(); page.setDefaultTimeout(5000);
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  await page.goto(url); await page.waitForFunction(() => window.__game);
+  await page.waitForTimeout(300);
+  return { page, errors, context };
+}
+
 test('a corrupted save starts a fresh game', async () => {
-  const { page, errors, context } = await open();
-  await S(page, () => localStorage.setItem('aceito-os-termos-v1', '{lixo'));
-  await page.reload(); await page.waitForFunction(() => window.__game);
-  assert.equal(await S(page, () => window.__game.state.money), 0);
+  const { page, errors, context } = await openWithSave('{lixo');
+  assert.equal(await S(page, () => window.__game.state.time < 5 && window.__game.state.generators.notebook === undefined), true);
   assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('a save with wrong nested types still plays', async () => {
+  const bad = JSON.stringify({ version: 1, money: 50, capacity: 1e6, time: 10, era: 99, generators: null, upgrades: null, axes: null, feed: {}, pending: null, seen: null, ending: 'foo' });
+  const { page, errors, context } = await openWithSave(bad);
+  await page.click('#click-btn');
+  assert.equal(await S(page, () => window.__game.state.money > 50), true);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('double-clicking an upgrade buys only that upgrade', async () => {
+  const { page, context } = await open();
+  await S(page, () => { window.__game.state.money = 1e6; window.__game.render(); });
+  await page.dblclick('[data-upgrade-id="r_ngram"]');
+  await page.waitForTimeout(100);
+  const owned = await S(page, () => Object.keys(window.__game.state.upgrades));
+  assert.deepEqual(owned, ['r_ngram']);
+  await context.close();
+});
+
+test('upgrade cards show their mechanical effect and stale decisions are tucked away', async () => {
+  const { page, context } = await open();
+  assert.match(await page.textContent('[data-upgrade-id="raspagem"] .effect'), /\+5% receita/);
+  assert.match(await page.textContent('[data-upgrade-id="r_ngram"] .effect'), /\+30M parâmetros/);
+  assert.match(await page.textContent('#capacity'), /próxima era/);
+  await S(page, () => { const g = window.__game; g.state.era = 3; g.state.capacity = 1e10; g.render(); });
+  assert.equal(await page.locator('#upgrades > .list > [data-upgrade-id="raspagem"]').count(), 0);
+  assert.equal(await page.locator('#upgrades details [data-upgrade-id="raspagem"]').count(), 1);
+  const y = await S(page, () => document.querySelector('#generators').getBoundingClientRect().top);
+  assert.ok(y < 1800, `generators at ${y}px`);
   await context.close();
 });
 
@@ -103,5 +143,19 @@ test('buying the final upgrade shows the ending', async () => {
 test('fits a 360px phone without horizontal scroll', async () => {
   const { page, context } = await open({ width: 360, height: 740 });
   assert.ok(await S(page, () => document.documentElement.scrollWidth) <= 360);
+  await context.close();
+});
+
+test('on a phone the ending opens at its title and explains natural drift', async () => {
+  const { page, context } = await open({ width: 360, height: 740 });
+  await S(page, () => {
+    const g = window.__game;
+    Object.assign(g.state, { era: 5, money: 1e30, capacity: 1e14, axes: { control: 20, autonomy: 60 } });
+    g.render();
+  });
+  await page.click('[data-upgrade-id="lancar_vinf"]');
+  await page.waitForSelector('#ending', { state: 'visible' });
+  assert.equal(await S(page, () => document.querySelector('#ending .card').scrollTop), 0);
+  assert.match(await page.textContent('#ending-influences'), /sozinha/);
   await context.close();
 });

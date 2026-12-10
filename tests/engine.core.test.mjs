@@ -67,3 +67,16 @@ test('makeRng is deterministic', () => {
   const r1 = Engine.makeRng(1), r2 = Engine.makeRng(1);
   assert.equal(r1(), r2()); const v = r1(); assert.ok(v >= 0 && v < 1);
 });
+
+test('deserialize repairs or rejects saves with wrong nested types', () => {
+  const good = JSON.parse(Engine.serialize(Engine.newState(FIX)));
+  const fix = patch => Engine.deserialize(JSON.stringify({ ...good, ...patch }), FIX);
+  const r = fix({ generators: null, upgrades: null, axes: null, feed: {}, pending: null, seen: null, trajectory: 'x' });
+  assert.deepEqual(r.generators, {}); assert.deepEqual(r.upgrades, {}); assert.deepEqual(r.axes, { control: 0, autonomy: 0 });
+  assert.deepEqual(r.feed, []); assert.deepEqual(r.pending, []); assert.deepEqual(r.seen, {});
+  assert.deepEqual(r.trajectory, [{ t: 0, control: 0, autonomy: 0 }]);
+  assert.equal(fix({ era: 99 }).era, 5); assert.equal(fix({ era: 'x' }).era, 1);
+  assert.equal(fix({ ending: 'foo' }).ending, null); assert.equal(fix({ ending: 'deriva' }).ending, 'deriva');
+  assert.equal(fix({ money: -500 }), null);
+  assert.deepEqual(fix({ axes: { control: 'a', autonomy: 500 } }).axes, { control: 0, autonomy: 100 });
+});

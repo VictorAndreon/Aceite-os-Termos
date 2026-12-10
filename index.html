@@ -93,6 +93,73 @@ function buyGenerator(state, content, genId) {
   return true;
 }
 
+const clampAxis = v => Math.max(-K.AXIS_LIMIT, Math.min(K.AXIS_LIMIT, v));
+function addAxes(state, d) {
+  state.axes.control = clampAxis(state.axes.control + (d?.control ?? 0));
+  state.axes.autonomy = clampAxis(state.axes.autonomy + (d?.autonomy ?? 0));
+}
+
+function quadrantOf(axes) {
+  const { control: c, autonomy: a } = axes;
+  if (Math.abs(c) < K.CENTER_RADIUS && Math.abs(a) < K.CENTER_RADIUS) return 'saas';
+  if (c < 0) return a < 0 ? 'solarpunk' : 'deriva';
+  return a < 0 ? 'tecnofeudal' : 'maquinas';
+}
+
+function availableUpgrades(state, content) {
+  return content.upgrades
+    .filter(u => u.era <= state.era && !state.upgrades[u.id] && (u.requires ?? []).every(r => state.upgrades[r]))
+    .sort((a, b) => a.cost - b.cost);
+}
+
+function pushTrajectory(state) {
+  state.trajectory.push({ t: state.time, control: state.axes.control, autonomy: state.axes.autonomy });
+}
+
+function setEnding(state, ending) {
+  state.ending = ending;
+  pushTrajectory(state);
+}
+
+function buyUpgrade(state, content, id) {
+  if (state.ending) return false;
+  const u = availableUpgrades(state, content).find(x => x.id === id);
+  if (!u || state.money < u.cost) return false;
+  state.money -= u.cost;
+  state.upgrades[u.id] = true;
+  state.capacity += u.effects?.capacity ?? 0;
+  addAxes(state, u.axes);
+  if (u.ending === 'auto') setEnding(state, quadrantOf(state.axes));
+  else if (u.ending) setEnding(state, u.ending);
+  return true;
+}
+
+function pushFeed(state, kind, text) {
+  state.feed.unshift({ t: state.time, text, kind });
+  if (state.feed.length > K.FEED_CAP) state.feed.length = K.FEED_CAP;
+}
+
+function tick(state, content, dt, rng) {
+  if (state.ending) return [];
+  const events = [];
+  const prev = state.time;
+  const gain = productionPerSecond(state, content) * dt;
+  state.money += gain; state.totalEarned += gain;
+  state.time += dt;
+  const drift = K.DRIFT_BASE * Math.log10(Math.max(1, state.capacity)) * product(state, content, 'driftMult') * dt;
+  addAxes(state, { autonomy: drift });
+  for (const era of content.eras) {
+    if (era.id > state.era && state.capacity >= era.capacityToUnlock) {
+      state.era = era.id;
+      const text = `Nova era: ${era.name}`;
+      pushFeed(state, 'era', text);
+      events.push({ type: 'era', text, era: era.id });
+    }
+  }
+  if (Math.floor(state.time / K.TRAJECTORY_INTERVAL) > Math.floor(prev / K.TRAJECTORY_INTERVAL)) pushTrajectory(state);
+  return events;
+}
+
 const serialize = state => JSON.stringify(state);
 
 function deserialize(str, content) {
@@ -106,6 +173,7 @@ function deserialize(str, content) {
 globalThis.Engine = {
   K, makeRng, newState, formatMoney, formatParams, generatorCost, productionPerSecond,
   clickValue, click, visibleGenerators, buyGenerator, serialize, deserialize,
+  quadrantOf, availableUpgrades, buyUpgrade, tick,
 };
 }
 </script>

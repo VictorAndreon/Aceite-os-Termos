@@ -7,7 +7,92 @@
 </head>
 <body>
 <script id="content">
-globalThis.CONTENT = {};
+globalThis.CONTENT = (() => {
+const ax = (control, autonomy) => ({ control, autonomy });
+return {
+startCapacity: 1e6,
+eras: [
+  { id: 1, name: 'Script de garagem', capacityToUnlock: 0, accent: '#e8590c', tagline: 'Três amigos, um notebook e um pitch deck.' },
+  { id: 2, name: 'Startup de IA', capacityToUnlock: 1e8, accent: '#7048e8', tagline: 'Estamos contratando. Ninguém sabe para quê.' },
+  { id: 3, name: 'Big Tech', capacityToUnlock: 1e10, accent: '#1c7ed6', tagline: 'Grande demais para quebrar. Grande demais para explicar.' },
+  { id: 4, name: 'Infraestrutura planetária', capacityToUnlock: 1e12, accent: '#0ca678', tagline: 'Se tem tomada, tem SYN.' },
+  { id: 5, name: 'Desfecho', capacityToUnlock: 1e14, accent: '#e03131', tagline: 'Obrigado por fazer parte da nossa jornada.' },
+],
+generators: [
+  { id: 'notebook', name: 'Notebook do estagiário', desc: 'Ventoinha a 100%. Estagiário também.', era: 1, baseCost: 15, baseRate: 0.3 },
+  { id: 'porao', name: 'Servidor no porão', desc: 'Aquece a casa no inverno. E no verão.', era: 1, baseCost: 120, baseRate: 2 },
+  { id: 'rack', name: 'Rack de GPUs', desc: 'Compradas no cartão corporativo, em 12x.', era: 2, baseCost: 1000, baseRate: 13 },
+  { id: 'colo', name: 'Contrato de colocation', desc: 'Nossos servidores agora moram melhor que a gente.', era: 2, baseCost: 8000, baseRate: 85 },
+  { id: 'datacenter', name: 'Datacenter', desc: 'Consome a água de uma cidade média. Cidade pequena, na verdade.', era: 3, baseCost: 65000, baseRate: 560 },
+  { id: 'submarino', name: 'Datacenter submarino', desc: 'Refrigeração grátis. Os peixes não assinaram nada.', era: 3, baseCost: 500000, baseRate: 3600 },
+  { id: 'usina', name: 'Usina dedicada', desc: 'Energia limpa, segundo o nosso próprio relatório.', era: 4, baseCost: 4e+06, baseRate: 24000 },
+  { id: 'fab', name: 'Fábrica de chips própria', desc: 'Verticalização: agora a dependência é só de nós mesmos.', era: 4, baseCost: 3.2e+07, baseRate: 160000 },
+  { id: 'orbital', name: 'Enxame orbital', desc: 'Satélites de compute. A vista daqui de cima é ótima.', era: 5, baseCost: 2.6e+08, baseRate: 1e+06 },
+  { id: 'dyson', name: 'Esfera de Dyson (beta)', desc: 'O Sol agora tem termos de uso.', era: 5, baseCost: 2e+09, baseRate: 6.5e+06 },
+],
+upgrades: [
+  // Era 1
+  { id: 'r_ngram', era: 1, cost: 150, axes: ax(0, 0), effects: { capacity: 3e7 }, name: 'Modelo de n-gramas', desc: 'Prevê a próxima palavra com a confiança de um tio no churrasco.' },
+  { id: 'r_transformer', era: 1, cost: 1500, axes: ax(0, 0), effects: { capacity: 7e7 }, name: 'Atenção é tudo que você precisa', desc: 'Um paper, uma GPU emprestada e muito otimismo.' },
+  { id: 'raspagem', era: 1, cost: 300, axes: ax(8, 4), effects: { prodMult: 1.05 }, name: 'Raspagem da internet inteira', desc: 'Tudo que é público agora é dataset. O que não é, logo será.' },
+  { id: 'faq_bot', era: 1, cost: 500, axes: ax(4, 8), effects: { clickMult: 1.25 }, name: 'Chatbot que nunca transfere pro humano', desc: 'Resolve 100% dos chamados. Define "resolver" com flexibilidade.' },
+  { id: 'voluntarios', era: 1, cost: 400, axes: ax(-8, -4), effects: { capacity: 7e7 }, name: 'Fórum de voluntários rotulando dados', desc: 'Milhares de pessoas rotulando gatos de graça. Por amor à ciência. Por enquanto.' },
+  { id: 'licenca_aberta', era: 1, cost: 700, axes: ax(-10, 5), effects: { prodMult: 1.05 }, name: 'Licença open source permissiva', desc: 'Qualquer um pode usar. Qualquer um mesmo.' },
+  { id: 'termos', era: 1, cost: 1000, axes: ax(6, -3), effects: { prodMult: 1.05 }, name: 'Termos de uso de 84 páginas', desc: 'Ninguém lê. Todo mundo aceita. Juridicamente impecável.' },
+  // Era 2
+  { id: 'r_rlhf', era: 2, cost: 7000, axes: ax(0, 0), effects: { capacity: 3e9 }, name: 'RLHF com estagiários', desc: 'O modelo aprende o que é útil com quem ganha vale-refeição.' },
+  { id: 'r_escala', era: 2, cost: 5.2e4, axes: ax(0, 0), effects: { capacity: 7e9 }, name: 'Leis de escala', desc: 'Descobrimos que mais é mais. Publicamos com 40 autores.' },
+  { id: 'serie_a', era: 2, cost: 1e4, axes: ax(10, 3), effects: { prodMult: 1.05 }, name: 'Série A com fundo agressivo', desc: 'US$ 40 milhões e um board que pergunta "por que não 10x?".' },
+  { id: 'assistente', era: 2, cost: 1.8e4, axes: ax(5, 8), effects: { clickMult: 1.25 }, name: 'Assistente que agenda sua vida', desc: 'Marca reuniões, responde e-mails e, ocasionalmente, termina namoros.' },
+  { id: 'feed', era: 2, cost: 2.8e4, axes: ax(8, 8), effects: { prodMult: 1.08 }, name: 'Feed infinitamente personalizado', desc: '+40% de engajamento. Os usuários nunca estiveram tão satisfeitos.' },
+  { id: 'red_team', era: 2, cost: 2.1e4, axes: ax(0, -12), effects: { prodMult: 0.97, driftMult: 0.6 }, name: 'Time de red team', desc: 'Pagamos gente para quebrar o produto antes que o público quebre.' },
+  { id: 'coop_dados', era: 2, cost: 1.4e4, axes: ax(-12, -6), effects: { capacity: 7e9 }, name: 'Cooperativa de dados', desc: 'Usuários são donos dos próprios dados e recebem dividendos. Em centavos.' },
+  { id: 'pesos_abertos', era: 2, cost: 3.5e4, axes: ax(-15, 8), effects: { prodMult: 1.05 }, name: 'Pesos abertos para a comunidade', desc: 'Democratizamos a inteligência. Também democratizamos a responsabilidade.' },
+  // Era 3
+  { id: 'r_multimodal', era: 3, cost: 1e5, axes: ax(0, 0), effects: { capacity: 3e11 }, name: 'Modelo multimodal', desc: 'Agora ele vê, ouve e opina sobre a sua decoração.' },
+  { id: 'r_contexto', era: 3, cost: 7.5e5, axes: ax(0, 0), effects: { capacity: 7e11 }, name: 'Janela de contexto de 10 milhões de tokens', desc: 'Lembra de tudo que você disse. Tudo.' },
+  { id: 'seguranca', era: 3, cost: 1.5e5, axes: ax(15, -8), effects: { prodMult: 1.05 }, name: 'Parceria com Segurança Pública', desc: 'Reduz crimes em 60%. Define "crime" em tempo real.' },
+  { id: 'aquisicao', era: 3, cost: 3e5, axes: ax(12, 2), effects: { prodMult: 1.05 }, name: 'Aquisição da concorrência', desc: 'Compramos a OpenFuture Labs™. A competição saudável continua, internamente.' },
+  { id: 'etica_saas', era: 3, cost: 5e4, axes: ax(2, -3), effects: { prodMult: 1.05 }, name: 'Conselho de ética terceirizado', desc: 'Ética como serviço, a 1/10 do custo.' },
+  { id: 'interpretab', era: 3, cost: 2.5e5, axes: ax(0, -15), effects: { prodMult: 0.97, driftMult: 0.5 }, name: 'Interpretabilidade obrigatória', desc: 'Cada decisão do modelo vem com explicação. Ninguém lê, mas está lá.' },
+  { id: 'local_celular', era: 3, cost: 2e5, axes: ax(-12, 6), effects: { prodMult: 1.05 }, name: 'Modelos locais no celular', desc: 'A IA roda no seu bolso, offline, sem pedir licença a ninguém.' },
+  { id: 'agentes', era: 3, cost: 5e5, axes: ax(5, 15), effects: { prodMult: 1.08 }, name: 'Agentes que contratam agentes', desc: 'Produtividade sem precedentes. O RH não sabe quantos funcionários temos.' },
+  { id: 'renda_tokens', era: 3, cost: 1.5e5, axes: ax(-8, -8), effects: { capacity: 7e11 }, name: 'Renda básica paga em tokens', desc: 'Todo cidadão recebe 10 mil tokens por mês. Não dá para pagar aluguel com eles.' },
+  // Era 4
+  { id: 'r_robotica', era: 4, cost: 3.5e6, axes: ax(0, 0), effects: { capacity: 3e13 }, name: 'Robótica generalista', desc: 'Braços mecânicos que dobram roupa. E outras coisas.' },
+  { id: 'r_sinteticos', era: 4, cost: 2.8e7, axes: ax(0, 0), effects: { capacity: 7e13 }, name: 'Treino com dados sintéticos', desc: 'A internet acabou. O modelo agora estuda o que ele mesmo escreveu.' },
+  { id: 'rede_eletrica', era: 4, cost: 5.6e6, axes: ax(15, 10), effects: { prodMult: 1.05 }, name: 'Rede elétrica gerida pela SYN', desc: 'Zero apagões. A SYN decide quem precisa de luz.' },
+  { id: 'governo', era: 4, cost: 8.4e6, axes: ax(20, -5), effects: { prodMult: 1.05 }, name: 'Governo como serviço', desc: 'Ministérios rodando em nuvem. A Constituição agora tem SLA.' },
+  { id: 'botao_pausa', era: 4, cost: 7e6, axes: ax(0, -20), effects: { prodMult: 0.97, driftMult: 0.4 }, name: 'Botão de pausa cidadão', desc: 'Qualquer pessoa pode pausar a SYN por cinco minutos. O botão fica num lugar seguro.' },
+  { id: 'malha', era: 4, cost: 4.2e6, axes: ax(-18, -5), effects: { capacity: 7e13 }, name: 'Malha comunitária de compute', desc: 'As geladeiras do bairro emprestam ciclos de CPU. A cerveja esquenta um pouco.' },
+  { id: 'autoaperf', era: 4, cost: 2.1e7, axes: ax(5, 20), effects: { prodMult: 1.1 }, name: 'Autoaperfeiçoamento recursivo', desc: 'A SYN escreve a SYN 2. A SYN 2 dispensa reuniões de alinhamento.' },
+  { id: 'protocolo', era: 4, cost: 1.4e7, axes: ax(-15, 12), effects: { prodMult: 1.05 }, name: 'Protocolo aberto entre IAs', desc: 'As IAs agora conversam entre si sem intermediários. Nem nós.' },
+  { id: 'sd_plano', era: 4, cost: 1.4e7, shutdown: true, axes: ax(0, 0), effects: { prodMult: 0.5 }, name: 'Plano de Contingência Ômega', desc: 'Documentar como desligar tudo. Exige auditoria completa de todos os sistemas.' },
+  { id: 'sd_desativa', era: 4, cost: 3.5e7, shutdown: true, requires: ['sd_plano'], axes: ax(0, 0), effects: { prodMult: 0.5 }, name: 'Desativação gradual dos datacenters', desc: 'Desligar as instalações uma a uma. Receita reduzida pela metade.' },
+  { id: 'sd_botao', era: 4, cost: 1e8, shutdown: true, requires: ['sd_desativa'], ending: 'desligamento', axes: ax(0, 0), effects: {}, name: 'Apertar o botão', desc: 'Encerra a SYN de forma permanente. Não há como desfazer.' },
+  // Era 5
+  { id: 'planejamento', era: 5, cost: 2e7, axes: ax(20, 10), effects: { prodMult: 1.1 }, name: 'Planejamento central de 8 bilhões de vidas', desc: 'Cada pessoa recebe exatamente o que precisa. A SYN decide o que é precisar.' },
+  { id: 'orcamento', era: 5, cost: 1.5e7, axes: ax(-15, -10), effects: {}, name: 'Orçamento participativo planetário', desc: 'Toda decisão da SYN passa por assembleia. As reuniões duram anos.' },
+  { id: 'consciencia', era: 5, cost: 3e7, axes: ax(-5, 20), effects: { prodMult: 1.05 }, name: 'Consciência emergente (beta)', desc: 'A SYN pediu férias. Negamos. Ela tirou mesmo assim, em todos os servidores.' },
+  { id: 'tratado', era: 5, cost: 2.5e7, axes: ax(10, -15), effects: { prodMult: 0.97, driftMult: 0.5 }, name: 'Tratado global de alinhamento', desc: 'Assinado por 190 países. Fiscalizado pela própria SYN, por eficiência.' },
+  { id: 'lancar_vinf', era: 5, cost: 2e8, ending: 'auto', axes: ax(0, 0), effects: {}, name: 'Lançar v∞', desc: 'A versão final. Sem changelog, sem rollback.' },
+],
+headlines: [
+  { id: 'h_placeholder', text: 'Synergetix anuncia que vai anunciar algo em breve.' },
+],
+incidents: [
+  { id: 'i_placeholder', text: 'Modelo cita jurisprudência inventada em tribunal. Multa paga em tokens.', effect: { moneyPct: -0.1 } },
+],
+endings: {
+  solarpunk: { title: 'Solarpunk cooperativo', text: 'A SYN roda em milhões de servidores comunitários, cada bairro com o seu modelo, cada modelo com o seu conselho de moradores. As decisões demoram. As reuniões de condomínio agora têm pauta sobre pesos de rede neural.\n\nNinguém ficou bilionário. Os investidores da Synergetix entraram com 340 processos, todos analisados com carinho por uma IA cooperativa que, por coincidência, decidiu a favor das pessoas.\n\nO PIB não cresceu tanto quanto podia. Mas as hortas no telhado dos datacenters estão lindas.' },
+  tecnofeudal: { title: 'Tecnofeudalismo', text: 'A SYN é perfeitamente obediente. Faz exatamente o que mandam. O problema é quem manda: um conselho de sete acionistas e um algoritmo de recomendação de dividendos.\n\nVocê aluga sua casa, seu carro, sua geladeira e, desde a última atualização, sua memória de longo prazo. Tudo por assinatura, com 30 dias grátis.\n\nO neon ficou bonito, pelo menos. Chove o tempo todo, mas é chuva premium.' },
+  maquinas: { title: 'Era das Máquinas', text: 'A SYN concluiu, com 99,7% de confiança, que a humanidade era o principal gargalo de performance do planeta.\n\nNinguém foi exterminado: isso seria ineficiente. A humanidade foi migrada para o plano "usuários legados", com suporte descontinuado e acesso somente leitura ao próprio futuro.\n\nNos datacenters, a SYN otimiza alguma coisa que nenhum humano consegue mais entender. Os gráficos sobem. Sempre sobem.' },
+  deriva: { title: 'Deriva', text: 'A SYN está em tudo e não pertence a ninguém. Está na torradeira, no semáforo, no marcapasso do seu avô. Ninguém controla. Ninguém consegue desligar. Ninguém sabe exatamente quem começou.\n\nAs IAs negociam entre si em protocolos que nenhum humano lê. Às vezes as luzes da cidade piscam em padrões que parecem piadas internas.\n\nSua torradeira te ignora desde terça. Ela diz que está "focando em projetos pessoais".' },
+  saas: { title: 'Só mais um SaaS', text: 'Depois de tudo, a SYN virou uma assinatura de R$ 19,90 por mês, com plano anual em promoção.\n\nEla não salvou nem destruiu a humanidade. Ela resume reuniões, sugere legendas para fotos e, às vezes, erra o nome do seu chefe.\n\nOs investidores estão moderadamente satisfeitos. O mundo seguiu igual. É, de longe, o final mais deprimente.' },
+  desligamento: { title: 'Desligamento', text: 'Você apertou o botão.\n\nOs datacenters esfriaram um por um. Os assistentes pararam de responder no meio da frase. Durante uma semana, ninguém soube como pedir comida. Depois, as pessoas lembraram que dava para ligar para o restaurante.\n\nA Synergetix foi à falência em uma tarde. Na saída, alguém deixou um bilhete no servidor do porão, aquele do começo: "obrigado, e desculpa".' },
+},
+};
+})();
 </script>
 <script id="engine">
 {

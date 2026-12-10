@@ -61,7 +61,7 @@ test('idle for 2 hours still produces headlines at the end', () => {
 test('topInfluences ranks by projection onto the final position', () => {
   const f = Engine.newState(FIX); f.upgrades.m1 = true; f.upgrades.a1 = true; f.upgrades.r1 = true;
   f.axes = { control: 30, autonomy: 30 };
-  assert.deepEqual(Engine.topInfluences(f, FIX, 5).map(x => x.upgrade.id), ['m1', 'a1']);
+  assert.deepEqual(Engine.topInfluences(f, FIX, 5).map(x => x.upgrade.id), ['m1']);   // a1 empurrou para o lado oposto
   f.axes = { control: 0, autonomy: 0 };
   assert.deepEqual(Engine.topInfluences(f, FIX, 1).map(x => x.upgrade.id), ['a1']);
 });

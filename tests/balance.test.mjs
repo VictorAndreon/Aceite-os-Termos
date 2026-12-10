@@ -27,3 +27,15 @@ for (const p of ['tecnofeudal', 'deriva', 'saas', 'desligamento']) {
     assert.equal(r.ending, p); assert.ok(r.seconds <= 6000, `${p}: ${r.seconds}s`);
   });
 }
+
+test('a slow clicker who buys every good-corner upgrade still gets solarpunk', () => {
+  for (let seed = 1; seed <= 5; seed++) {
+    const r = simulate({ Engine, CONTENT, policy: POLICIES.solarpunk, clicksPerSecond: 1, seed, maxSeconds: 10800 });
+    assert.equal(r.ending, 'solarpunk', `seed ${seed}: ${r.ending} at ${r.seconds}s`);
+  }
+});
+
+test('era 5 generators are worth buying before the final launch', () => {
+  const fin = CONTENT.upgrades.find(u => u.id === 'lancar_vinf');
+  for (const g of CONTENT.generators.filter(g => g.era === 5)) assert.ok(g.baseCost < fin.cost, g.id);
+});

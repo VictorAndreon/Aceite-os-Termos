@@ -52,9 +52,10 @@ test('tick adds production, time and autonomy drift', () => {
   const k = Engine.newState(FIX); k.generators.g1 = 2;
   Engine.tick(k, FIX, 100, never);
   assert.equal(k.time, 100); assert.equal(k.money, 200); assert.equal(k.totalEarned, 200);
-  assert.ok(Math.abs(k.axes.autonomy - 0.9) < 1e-9, String(k.axes.autonomy));
+  const drift100 = Engine.K.DRIFT_BASE * 6 * 100;   // log10(1e6) = 6
+  assert.ok(Math.abs(k.axes.autonomy - drift100) < 1e-9, String(k.axes.autonomy));
   const k2 = Engine.newState(FIX); k2.upgrades.a1 = true;
-  Engine.tick(k2, FIX, 100, never); assert.ok(Math.abs(k2.axes.autonomy - 0.45) < 1e-9);
+  Engine.tick(k2, FIX, 100, never); assert.ok(Math.abs(k2.axes.autonomy - drift100 / 2) < 1e-9);
 });
 
 test('tick advances eras with one event each', () => {

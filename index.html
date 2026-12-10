@@ -45,6 +45,12 @@ button{font:inherit;color:inherit}
 .item .name{font-weight:600}
 .item .count{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
 .item .desc{grid-column:1/-1;color:var(--muted);font-size:14px;line-height:1.35}
+.item .effect{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--accent)}
+.item.final .effect{color:inherit}
+#upgrades{margin-bottom:24px}
+#upgrades details{margin-top:12px}
+#upgrades summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--muted);font-weight:600}
+#upgrades details .list{margin-top:6px}
 .item .cost{grid-column:1/-1;font-weight:600;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .item.grave{border-style:dashed;border-color:var(--ink)}
 .item.final{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
@@ -119,7 +125,7 @@ button{font:inherit;color:inherit}
   </section>
   <section class="shop">
     <h2>Decisões</h2>
-    <div id="upgrades" class="list"></div>
+    <div id="upgrades"></div>
     <h2>Infraestrutura</h2>
     <div id="generators" class="list"></div>
   </section>
@@ -169,8 +175,8 @@ generators: [
   { id: 'submarino', name: 'Datacenter submarino', desc: 'Refrigeração grátis. Os peixes não assinaram nada.', era: 3, baseCost: 500000, baseRate: 3600 },
   { id: 'usina', name: 'Usina dedicada', desc: 'Energia limpa, segundo o nosso próprio relatório.', era: 4, baseCost: 4e+06, baseRate: 24000 },
   { id: 'fab', name: 'Fábrica de chips própria', desc: 'Verticalização: agora a dependência é só de nós mesmos.', era: 4, baseCost: 3.2e+07, baseRate: 160000 },
-  { id: 'orbital', name: 'Enxame orbital', desc: 'Satélites de compute. A vista daqui de cima é ótima.', era: 5, baseCost: 2.6e+08, baseRate: 1e+06 },
-  { id: 'dyson', name: 'Esfera de Dyson (beta)', desc: 'O Sol agora tem termos de uso.', era: 5, baseCost: 2e+09, baseRate: 6.5e+06 },
+  { id: 'orbital', name: 'Enxame orbital', desc: 'Satélites de compute. A vista daqui de cima é ótima.', era: 5, baseCost: 2.5e7, baseRate: 1.2e5 },
+  { id: 'dyson', name: 'Esfera de Dyson (beta)', desc: 'O Sol agora tem termos de uso.', era: 5, baseCost: 5e7, baseRate: 2.2e5 },
 ],
 upgrades: [
   // Era 1
@@ -217,7 +223,7 @@ upgrades: [
   { id: 'orcamento', era: 5, cost: 1.5e7, axes: ax(-15, -10), effects: {}, name: 'Orçamento participativo planetário', desc: 'Toda decisão da SYN passa por assembleia. As reuniões duram anos.' },
   { id: 'consciencia', era: 5, cost: 3e7, axes: ax(-5, 20), effects: { prodMult: 1.05 }, name: 'Consciência emergente (beta)', desc: 'A SYN pediu férias. Negamos. Ela tirou mesmo assim, em todos os servidores.' },
   { id: 'tratado', era: 5, cost: 2.5e7, axes: ax(10, -15), effects: { prodMult: 0.97, driftMult: 0.5 }, name: 'Tratado global de alinhamento', desc: 'Assinado por 190 países. Fiscalizado pela própria SYN, por eficiência.' },
-  { id: 'lancar_vinf', era: 5, cost: 2e8, ending: 'auto', axes: ax(0, 0), effects: {}, name: 'Lançar v∞', desc: 'A versão final. Sem changelog, sem rollback.' },
+  { id: 'lancar_vinf', era: 5, cost: 6e7, ending: 'auto', axes: ax(0, 0), effects: {}, name: 'Lançar v∞', desc: 'A versão final. Sem changelog, sem rollback.' },
 ],
 headlines: [],
 incidents: [],
@@ -398,7 +404,7 @@ return C;
 <script id="engine">
 {
 const K = {
-  COST_GROWTH: 1.15, AXIS_LIMIT: 100, CENTER_RADIUS: 15, DRIFT_BASE: 0.0015, CLICK_PPS_SHARE: 0.05,
+  COST_GROWTH: 1.15, AXIS_LIMIT: 100, CENTER_RADIUS: 15, DRIFT_BASE: 0.001, CLICK_PPS_SHARE: 0.05,
   HEADLINE_DELAYS: [30, 75, 120], HEADLINE_GAP: [15, 25], FIRST_HEADLINE_AT: 8,
   INCIDENT_INTERVAL: 60, INCIDENT_CHANCE: 0.25, TRAJECTORY_INTERVAL: 30, TRAJECTORY_CAP: 400,
   FEED_CAP: 40, SAVE_VERSION: 1,
@@ -546,6 +552,7 @@ function topInfluences(state, content, n = 5) {
         ? (u.axes.control * pc + u.axes.autonomy * pa) / norm
         : Math.hypot(u.axes.control, u.axes.autonomy),
     }))
+    .filter(x => norm < K.CENTER_RADIUS || x.weight > 0)
     .sort((a, b) => b.weight - a.weight)
     .slice(0, n);
 }
@@ -622,8 +629,19 @@ function deserialize(str, content) {
   let data;
   try { data = JSON.parse(str); } catch { return null; }
   if (!data || typeof data !== 'object' || data.version !== K.SAVE_VERSION) return null;
-  for (const k of ['money', 'capacity', 'time']) if (!Number.isFinite(data[k])) return null;
-  return { ...newState(content), ...data };
+  for (const k of ['money', 'capacity', 'time']) if (!Number.isFinite(data[k]) || data[k] < 0) return null;
+  const base = newState(content);
+  const obj = v => v && typeof v === 'object' && !Array.isArray(v);
+  const s = { ...base, ...data };
+  for (const k of ['generators', 'upgrades', 'seen']) if (!obj(s[k])) s[k] = base[k];
+  for (const k of ['feed', 'pending']) if (!Array.isArray(s[k])) s[k] = base[k];
+  if (!Array.isArray(s.trajectory) || !s.trajectory.length) s.trajectory = base.trajectory;
+  const axis = v => (Number.isFinite(v) ? clampAxis(v) : 0);
+  s.axes = { control: axis(s.axes?.control), autonomy: axis(s.axes?.autonomy) };
+  s.era = Number.isInteger(s.era) ? Math.max(1, Math.min(content.eras.length, s.era)) : 1;
+  if (s.ending !== null && !(s.ending in content.endings)) s.ending = null;
+  for (const k of ['totalEarned', 'nextHeadlineAt', 'nextIncidentAt']) if (!Number.isFinite(s[k])) s[k] = base[k];
+  return s;
 }
 
 globalThis.Engine = {
@@ -669,14 +687,29 @@ function buildGenerators() {
     <span class="desc">${esc(g.desc)} +${esc(num(g.baseRate))}/s cada.</span><span class="cost"></span></button>`).join('');
 }
 
+const pct = m => `${m > 1 ? '+' : '−'}${Math.round(Math.abs(m - 1) * 100)}%`;
+function effectText(u) {
+  const f = u.effects ?? {};
+  return [
+    f.prodMult && f.prodMult !== 1 ? `${pct(f.prodMult)} receita` : '',
+    f.clickMult && f.clickMult !== 1 ? `${pct(f.clickMult)} por clique` : '',
+    f.capacity ? `+${E.formatParams(f.capacity)} parâmetros` : '',
+    u.ending === 'auto' ? 'Encerra a partida' : u.ending ? 'Encerra a SYN' : '',
+  ].filter(Boolean).join(' · ');
+}
+const upCard = u => `<button class="item${u.shutdown ? ' grave' : ''}${u.ending === 'auto' ? ' final' : ''}" data-upgrade-id="${esc(u.id)}">
+    <span class="name">${esc(u.name)}</span><span class="desc">${esc(u.desc)}</span>
+    <span class="effect">${esc(effectText(u))}</span><span class="cost">${esc(money(u.cost))}</span></button>`;
 function buildUpgrades() {
   const ups = E.availableUpgrades(state, C);
   const sig = state.era + ':' + ups.map(u => u.id).join();
   if (sig === upSig) return;
   upSig = sig;
-  $('upgrades').innerHTML = ups.length ? ups.map(u => `<button class="item${u.shutdown ? ' grave' : ''}${u.ending === 'auto' ? ' final' : ''}" data-upgrade-id="${esc(u.id)}">
-    <span class="name">${esc(u.name)}</span><span class="desc">${esc(u.desc)}</span><span class="cost">${esc(money(u.cost))}</span></button>`).join('')
-    : '<p class="empty">Nenhuma decisão pendente. Por enquanto.</p>';
+  const now = ups.filter(u => u.era === state.era), old = ups.filter(u => u.era < state.era);
+  const wasOpen = $('upgrades').querySelector('details')?.open ? ' open' : '';
+  $('upgrades').innerHTML = (now.length ? `<div class="list">${now.map(upCard).join('')}</div>`
+    : '<p class="empty">Nenhuma decisão nova nesta era. Por enquanto.</p>')
+    + (old.length ? `<details${wasOpen}><summary>Decisões de eras anteriores (${old.length})</summary><div class="list">${old.map(upCard).join('')}</div></details>` : '');
 }
 
 function renderFeed(full) {
@@ -707,7 +740,8 @@ function render(full) {
   const pps = E.productionPerSecond(state, C);
   $('money').textContent = money(state.money);
   $('rate').textContent = `$ ${num(pps)}/s`;
-  $('capacity').textContent = `${E.formatParams(state.capacity)} parâmetros`;
+  const next = C.eras[state.era];
+  $('capacity').textContent = `${E.formatParams(state.capacity)} parâmetros` + (next ? ` · próxima era em ${E.formatParams(next.capacityToUnlock)}` : '');
   $('click-hint').textContent = `Cada resposta rende $ ${num(E.clickValue(state, C))}`;
   $('dateline').textContent = `Edição contínua · ${Math.floor(state.time / 60)} min desde a fundação`;
   buildGenerators();
@@ -757,11 +791,15 @@ function showEnding() {
   $('ending-text').innerHTML = e.text.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('');
   drawPlot();
   const inf = E.topInfluences(state, C, 5);
-  $('ending-influences').innerHTML = inf.length
-    ? inf.map(({ upgrade: u }) => `<li>${esc(u.name)} <span class="dir">(${esc(DIRS(u))})</span></li>`).join('')
-    : '<li>Nada. A SYN chegou aqui sozinha.</li>';
+  const bought = C.upgrades.filter(u => state.upgrades[u.id]).reduce((t, u) => t + u.axes.autonomy, 0);
+  const drift = Math.round(state.axes.autonomy - bought);
+  const items = inf.map(({ upgrade: u }) => `<li>${esc(u.name)} <span class="dir">(${esc(DIRS(u))})</span></li>`);
+  if (state.axes.autonomy > 0 && drift >= 10)
+    items.push(`<li>A deriva natural <span class="dir">(a SYN ganhou autonomia sozinha enquanto crescia, sem ninguém comprar nada)</span></li>`);
+  $('ending-influences').innerHTML = items.join('') || '<li>Nenhuma compra pesou de verdade.</li>';
   $('ending').hidden = false;
-  $('restart-btn').focus();
+  $('restart-btn').focus({ preventScroll: true });
+  $('ending').querySelector('.card').scrollTop = 0;
 }
 
 function restart() {
@@ -780,9 +818,12 @@ $('generators').addEventListener('click', ev => {
   const b = ev.target.closest('[data-gen-id]');
   if (b && E.buyGenerator(state, C, b.dataset.genId)) render();
 });
+// A lista se reorganiza após cada compra: um segundo clique rápido cairia na carta de baixo.
+let lastUpgradeBuy = -Infinity;
 $('upgrades').addEventListener('click', ev => {
   const b = ev.target.closest('[data-upgrade-id]');
-  if (b && E.buyUpgrade(state, C, b.dataset.upgradeId)) { save(); render(); }
+  if (!b || ev.detail > 1 || performance.now() - lastUpgradeBuy < 400) return;
+  if (E.buyUpgrade(state, C, b.dataset.upgradeId)) { lastUpgradeBuy = performance.now(); save(); render(); }
 });
 $('reset-btn').addEventListener('click', () => { $('reset-dialog').hidden = false; $('reset-no').focus(); });
 $('reset-no').addEventListener('click', () => { $('reset-dialog').hidden = true; });

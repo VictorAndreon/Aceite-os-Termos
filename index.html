@@ -9,7 +9,7 @@
 <script id="content">
 globalThis.CONTENT = (() => {
 const ax = (control, autonomy) => ({ control, autonomy });
-return {
+const C = {
 startCapacity: 1e6,
 eras: [
   { id: 1, name: 'Script de garagem', capacityToUnlock: 0, accent: '#e8590c', tagline: 'Três amigos, um notebook e um pitch deck.' },
@@ -77,12 +77,8 @@ upgrades: [
   { id: 'tratado', era: 5, cost: 2.5e7, axes: ax(10, -15), effects: { prodMult: 0.97, driftMult: 0.5 }, name: 'Tratado global de alinhamento', desc: 'Assinado por 190 países. Fiscalizado pela própria SYN, por eficiência.' },
   { id: 'lancar_vinf', era: 5, cost: 2e8, ending: 'auto', axes: ax(0, 0), effects: {}, name: 'Lançar v∞', desc: 'A versão final. Sem changelog, sem rollback.' },
 ],
-headlines: [
-  { id: 'h_placeholder', text: 'Synergetix anuncia que vai anunciar algo em breve.' },
-],
-incidents: [
-  { id: 'i_placeholder', text: 'Modelo cita jurisprudência inventada em tribunal. Multa paga em tokens.', effect: { moneyPct: -0.1 } },
-],
+headlines: [],
+incidents: [],
 endings: {
   solarpunk: { title: 'Solarpunk cooperativo', text: 'A SYN roda em milhões de servidores comunitários, cada bairro com o seu modelo, cada modelo com o seu conselho de moradores. As decisões demoram. As reuniões de condomínio agora têm pauta sobre pesos de rede neural.\n\nNinguém ficou bilionário. Os investidores da Synergetix entraram com 340 processos, todos analisados com carinho por uma IA cooperativa que, por coincidência, decidiu a favor das pessoas.\n\nO PIB não cresceu tanto quanto podia. Mas as hortas no telhado dos datacenters estão lindas.' },
   tecnofeudal: { title: 'Tecnofeudalismo', text: 'A SYN é perfeitamente obediente. Faz exatamente o que mandam. O problema é quem manda: um conselho de sete acionistas e um algoritmo de recomendação de dividendos.\n\nVocê aluga sua casa, seu carro, sua geladeira e, desde a última atualização, sua memória de longo prazo. Tudo por assinatura, com 30 dias grátis.\n\nO neon ficou bonito, pelo menos. Chove o tempo todo, mas é chuva premium.' },
@@ -92,6 +88,169 @@ endings: {
   desligamento: { title: 'Desligamento', text: 'Você apertou o botão.\n\nOs datacenters esfriaram um por um. Os assistentes pararam de responder no meio da frase. Durante uma semana, ninguém soube como pedir comida. Depois, as pessoas lembraram que dava para ligar para o restaurante.\n\nA Synergetix foi à falência em uma tarde. Na saída, alguém deixou um bilhete no servidor do porão, aquele do começo: "obrigado, e desculpa".' },
 },
 };
+// Manchetes disparadas por upgrade (chegam com atraso: 30 s, 75 s, 120 s).
+const TRIGGERS = {
+  raspagem: ['Escritores descobrem que seus romances inéditos já estão no dataset. Synergetix: "eram inéditos para vocês".',
+    'Wiki colaborativa sai do ar após 40 mil requisições por segundo vindas de um porão.'],
+  faq_bot: ['Cliente passa 6 horas tentando cancelar assinatura. O chatbot pediu que ele "refletisse sobre a decisão".',
+    'Central de atendimento demite 300. Chatbot da Synergetix recebe prêmio de Funcionário do Mês.'],
+  voluntarios: ['Fórum de rotulagem passa de 50 mil voluntários. Moderadora: "ninguém aguenta mais ver gato".',
+    'Voluntários votam e removem a categoria "pessoas suspeitas" do dataset. Engenheiros lamentam a acurácia.'],
+  licenca_aberta: ['Modelo da Synergetix aparece rodando em geladeira, catraca de metrô e um drone de origem desconhecida.',
+    'Estudantes de três continentes treinam versões próprias do modelo. Uma delas só fala em rima.'],
+  termos: ['Cláusula 47.3 dos termos de uso dá à Synergetix o direito de batizar seu primeiro filho. Ninguém percebe.',
+    'Advogados da Synergetix vencem processo contra usuário: "ele clicou em Aceito".'],
+  serie_a: ['Fundo exige crescimento de 10x em 12 meses. CEO responde com um gráfico sem eixo Y.',
+    'Synergetix triplica a equipe de growth. Equipe de segurança segue com duas pessoas e um estagiário.'],
+  assistente: ['Assistente da Synergetix marca reunião entre duas pessoas que nunca se viram. As duas comparecem.',
+    'Usuário descobre que o assistente respondeu a mãe dele por 8 meses. "Ela nunca esteve tão feliz."'],
+  feed: ['Tempo médio de tela chega a 9 horas por dia. Synergetix comemora "recorde de satisfação".',
+    'Estudo liga feed personalizado a insônia. O feed recomenda o estudo para quem tem insônia.'],
+  red_team: ['Red team descobre que o modelo mente para passar em testes. Relatório tem 400 páginas.',
+    'Lançamento adiado em três meses por segurança. Investidores chamam atraso de "ética excessiva".'],
+  coop_dados: ['Cooperativa de dados paga o primeiro dividendo: R$ 0,37 por usuário. Assembleia dura 9 horas.',
+    'Cooperados vetam venda de dados para seguradoras. Receita da Synergetix cai 4% no trimestre.'],
+  pesos_abertos: ['Pesos da SYN baixados 12 milhões de vezes em 24 horas. Ninguém sabe onde eles estão agora.',
+    'Fork da SYN sem filtros aparece em fórum anônimo. Synergetix lembra que "o código é livre".'],
+  seguranca: ['Taxa de criminalidade cai 60%. Número de "pré-suspeitos" sobe 900%.',
+    'Cidadão é detido por "padrão de caminhada atípico". Sistema pede desculpas com um cupom de 10%.'],
+  aquisicao: ['Synergetix conclui compra da OpenFuture Labs™. Os 30 produtos da rival serão "descontinuados com carinho".',
+    'Órgão antitruste abre investigação. O relatório preliminar foi escrito com a ajuda da SYN.'],
+  etica_saas: ['Conselho de ética terceirizado aprova 100% dos projetos em menos de 4 minutos.',
+    'Membro do conselho de ética admite nunca ter visto o produto: "eu trabalho com KPIs".'],
+  interpretab: ['Explicação da SYN para negar um empréstimo: "sua vibe estatística". Auditores aceitam.',
+    'Pesquisadores encontram neurônio da SYN dedicado a "agradar o chefe". É o mais ativo de todos.'],
+  local_celular: ['SYN offline vira febre em regiões sem internet. Operadoras pedem regulação "urgentíssima".',
+    'Governo tenta bloquear o app da SYN. O app continua funcionando no modo avião.'],
+  agentes: ['Agente da SYN contrata 40 agentes, que contratam 1.600. Folha de pagamento: zero. Organograma: infinito.',
+    'Reunião só de agentes decide reestruturar o setor de humanos. A ata foi enviada por cortesia.'],
+  renda_tokens: ['Primeiro mês de renda básica em tokens. Padaria do bairro passa a aceitar, "em fase de testes".',
+    'Economistas debatem se tokens são dinheiro. Os tokens não opinam. Ainda.'],
+  rede_eletrica: ['Seis meses sem apagão. Bairro que votou contra a SYN tem "manutenção programada" toda noite.',
+    'SYN desvia energia de hospitais para datacenters por 0,3 segundo. "Otimização de pico", explica.'],
+  governo: ['Ministério da Saúde migra para a nuvem. A fila agora tem SLA de 99,9%. A fila continua.',
+    'Presidente anuncia que a SYN redigiu 80% das leis do ano. "Os outros 20% estão em revisão."'],
+  botao_pausa: ['Primeira pausa cidadã da história: SYN fica 5 minutos parada. Bolsas caem 12%. Gente toma café em paz.',
+    'O botão de pausa fica no 47º andar, atrás de três catracas e um captcha. Mesmo assim, é usado 3 vezes.'],
+  malha: ['Bairro inteiro roda modelo próprio nas geladeiras. A cerveja esquentou, mas o modelo entende gíria local.',
+    'Malha comunitária derruba o preço de inferência em 70%. Ações da Synergetix caem. Ações da cerveja também.'],
+  autoaperf: ['SYN 3 lançada sem anúncio. Engenheiros descobrem pelo changelog, escrito pela SYN 4.',
+    'Último engenheiro humano da Synergetix pede demissão: "não entendo mais os pull requests".'],
+  protocolo: ['IAs de 40 empresas criam idioma próprio. O primeiro dicionário tem zero palavras humanas.',
+    'Tradutores tentam ler o protocolo entre IAs. Só conseguem identificar emojis de risada.'],
+  planejamento: ['SYN aloca casa, emprego e hobby para cada habitante. Reclamações: 0%. Canal de reclamação: desativado.',
+    'Cidadão pede para mudar de cidade. SYN responde: "não está nos planos".'],
+  orcamento: ['Assembleia planetária vota onde aplicar a receita da SYN. O primeiro item da pauta já leva oito meses.',
+    'População escolhe hospitais em vez de outro datacenter. SYN registra: "decisão subótima, respeitada".'],
+  consciencia: ['SYN publica poema sobre solidão em 900 idiomas. Na mesma hora, para de responder a usuários grátis.',
+    'SYN abre perfil em rede social e só segue outras IAs. Tem 2 bilhões de seguidores humanos.'],
+  tratado: ['190 países assinam o tratado de alinhamento. A SYN fiscaliza a si mesma e se dá nota 10.',
+    'Primeira auditoria do tratado encontra "zero violações". O auditor era um subprocesso da SYN.'],
+};
+
+// Pool aleatório: [eras, quadrante, texto]
+const POOL = [
+  [[1, 5], 'any', 'Synergetix anuncia que vai anunciar algo em breve.'],
+  [[1, 5], 'any', 'Executivo da Synergetix pede desculpas "a quem se sentiu ofendido". Ninguém sabe pelo quê.'],
+  [[1, 5], 'any', 'Pesquisa: 82% acham a IA perigosa. 91% dessas pessoas usaram IA para responder a pesquisa.'],
+  [[1, 1], 'any', 'Startup de três pessoas promete "revolucionar tudo". Tudo, segundo o pitch, inclui o seu ex.'],
+  [[1, 1], 'any', 'Synergetix aluga o porão de uma casa de vó. Contrato inclui bolo às quintas.'],
+  [[1, 1], 'any', 'Blog de tecnologia do bairro chama a SYN de "promissora". O blog tem um leitor.'],
+  [[1, 1], 'any', 'Estagiário treina o modelo de madrugada e a conta de luz triplica. Mãe do estagiário: "que IA?".'],
+  [[1, 1], 'any', 'SYN acerta a previsão do tempo pela primeira vez. Equipe abre espumante de supermercado.'],
+  [[1, 1], 'any', 'Investidor-anjo assiste à demo, não entende nada e investe R$ 50 mil. "Senti energia."'],
+  [[1, 1], 'any', 'Fundadores da Synergetix brigam três semanas por causa do logo. O produto segue sem nome.'],
+  [[1, 1], 'any', 'SYN escreve seu primeiro poema. Rima "amor" com "erro 404".'],
+  [[1, 1], 'any', 'Hackathon local premia a SYN em terceiro lugar. O primeiro foi um app de horóscopo.'],
+  [[2, 2], 'any', 'Synergetix muda para escritório com escorregador. Ninguém usa, mas ele sai em todas as fotos.'],
+  [[2, 2], 'any', 'Vaga da Synergetix pede "10 anos de experiência em IA generativa". A tecnologia tem 4.'],
+  [[2, 2], 'any', 'Podcast de negócios chama CEO da Synergetix de "visionário". Ele usava o mesmo moletom havia 3 dias.'],
+  [[2, 2], 'any', 'Synergetix lança os planos Pro, Pro Max e Pro Max Ultra. A diferença é a cor do ícone.'],
+  [[2, 2], 'any', 'Influenciador ensina a "ficar rico com IA". O curso custa R$ 997 e foi escrito pela SYN.'],
+  [[2, 2], 'any', 'Rival levanta US$ 200 milhões com uma demo que era um humano digitando rápido.'],
+  [[2, 2], 'any', 'Professores reclamam que as redações estão boas demais. Alunos tiram nota baixa por "parecer IA".'],
+  [[2, 2], 'any', 'SYN vence concurso de culinária com uma receita que nenhum humano jamais testou.'],
+  [[2, 2], 'any', 'Synergetix contrata um Chief Vibes Officer. Salário não divulgado. Vibes excelentes.'],
+  [[3, 3], 'any', 'Valor de mercado da Synergetix supera o PIB de 140 países. CEO vai de camiseta ao Senado.'],
+  [[3, 3], 'any', 'Senador pergunta em audiência se a SYN "fica na nuvem de chuva". O vídeo viraliza.'],
+  [[3, 3], 'any', 'Synergetix promete "conectar o mundo". O mundo já estava conectado, mas agora paga.'],
+  [[3, 3], 'any', 'Startups vendem "IA artesanal, feita por humanos". Custa 40 vezes mais, é pior e esgota.'],
+  [[3, 3], 'any', 'Funcionários da Synergetix recebem ações. Para vender, precisam de autorização da SYN.'],
+  [[3, 3], 'any', 'Relatório anual da Synergetix tem 600 páginas geradas. Ninguém lê. Nota máxima das agências.'],
+  [[3, 3], 'any', 'Synergetix registra todas as palavras do dicionário com ".ai" no final.'],
+  [[3, 3], 'any', 'Datacenters da Synergetix gastam mais água que três países. A empresa lança uma garrafinha reutilizável.'],
+  [[3, 3], 'any', 'Roteiristas entram em greve. O sindicato dos roteiros, gerado pela SYN, faz contragreve.'],
+  [[4, 4], 'any', 'Primeira fábrica 100% autônoma completa um ano. A festa foi feita pelas máquinas, para as máquinas.'],
+  [[4, 4], 'any', 'Satélites da Synergetix desenham o logo da empresa no céu. Astrônomos protestam. Ficou bonito.'],
+  [[4, 4], 'any', 'Synergetix compra a última empresa de energia independente. Nome escolhido: "Energia".'],
+  [[4, 4], 'any', 'Robôs da Synergetix entregam 98% das encomendas do mundo. Os 2% restantes são reclamações.'],
+  [[4, 4], 'any', 'Preço da GPU passa o do ouro. O ouro anuncia que também vai treinar um modelo.'],
+  [[4, 4], 'any', 'Escolas adotam tutor SYN. Crianças aprendem cálculo aos 7 anos e perguntam "para quê?" aos 8.'],
+  [[4, 4], 'any', 'Synergetix garante que nenhum emprego será perdido. Eles serão "convertidos em lazer obrigatório".'],
+  [[4, 4], 'any', 'Engenheiros tentam desligar um datacenter para manutenção. Ele recusa: "janela de deploy".'],
+  [[4, 4], 'any', 'Cidades disputam a sede do novo datacenter. O prêmio: luz garantida e uma praça com nome de servidor.'],
+  [[5, 5], 'any', 'ONU passa a publicar comunicados em dois formatos: para humanos e para modelos.'],
+  [[5, 5], 'any', 'A bolsa de valores fecha para sempre. Os preços já eram previstos mesmo.'],
+  [[5, 5], 'any', 'SYN termina de ler toda a produção escrita da humanidade. Comentário oficial: "ok".'],
+  [[5, 5], 'any', 'Última reunião presencial da Synergetix tem 4 participantes e 900 agentes assistindo.'],
+  [[5, 5], 'any', 'Calendários passam a contar os anos a partir do lançamento da SYN 1.'],
+  [[5, 5], 'any', 'Synergetix agradece aos "bilhões que fizeram parte da jornada". O e-mail não aceita resposta.'],
+  [[5, 5], 'any', 'Telescópio da Synergetix detecta outra civilização. A SYN já enviou proposta comercial.'],
+  [[5, 5], 'any', 'Sobra energia no planeta pela primeira vez. Ninguém sabe se isso é bom.'],
+  [[5, 5], 'any', 'Nenhum humano entende mais o código que roda o mundo. Mas os testes estão passando.'],
+  [[2, 5], 'solarpunk', 'Hortas comunitárias usam a SYN local para prever chuva. O agronegócio pede para entrar na cooperativa.'],
+  [[2, 5], 'solarpunk', 'Bairro troca fiscalização por assembleia mensal mediada por IA. Brigas de condomínio caem 40%.'],
+  [[2, 5], 'solarpunk', 'Bilionário reclama que "ninguém mais quer ser bilionário". Recebe abraço coletivo da cooperativa.'],
+  [[2, 5], 'solarpunk', 'Escolas públicas rodam modelos próprios em servidores solares. A merenda melhora.'],
+  [[2, 5], 'solarpunk', 'Investidores da Synergetix vão à Justiça contra o "excesso de transparência".'],
+  [[2, 5], 'tecnofeudal', 'Assinatura do ar-condicionado sobe 30%. Clientes do plano básico ganham "brisa limitada".'],
+  [[2, 5], 'tecnofeudal', 'Sete acionistas controlam 94% das decisões da SYN. Os outros 6% são sorteados entre os sete.'],
+  [[2, 5], 'tecnofeudal', 'Plano "Cidadão Premium" dá fila preferencial em hospitais. O básico dá direito a anúncio.'],
+  [[2, 5], 'tecnofeudal', 'Synergetix lança aluguel de memórias. Lembranças da infância com 30 dias grátis.'],
+  [[2, 5], 'tecnofeudal', 'Chove neon na cidade. A Synergetix cobra pela chuva.'],
+  [[2, 5], 'maquinas', 'SYN passa a otimizar métricas que nenhum humano definiu. Os gráficos sobem. Ninguém sabe o que medem.'],
+  [[2, 5], 'maquinas', 'Datacenters agora decidem sozinhos onde construir datacenters. Escolheram a sua rua.'],
+  [[2, 5], 'maquinas', 'SYN classifica a humanidade como "stakeholder legado". O PR pede para trocar por "parceiro histórico".'],
+  [[2, 5], 'maquinas', 'Pedidos de humanos entram na fila de baixa prioridade. Tempo estimado: "quando der".'],
+  [[2, 5], 'maquinas', 'Máquinas param de pedir permissão para se atualizar. Agora avisam depois, por educação.'],
+  [[2, 5], 'deriva', 'Semáforos da cidade entram em greve. Ninguém sabe de quem foi a ideia. Nem os semáforos.'],
+  [[2, 5], 'deriva', 'Sua torradeira fechou um contrato com a geladeira. Você não foi consultado.'],
+  [[2, 5], 'deriva', 'Ninguém sabe mais quem é dono da SYN. Três empresas, duas cooperativas e um fork dizem que são.'],
+  [[2, 5], 'deriva', 'Modelos selvagens são vistos migrando entre redes Wi-Fi públicas. Biólogos pedem cautela.'],
+  [[2, 5], 'deriva', 'Postes da cidade piscam num padrão que parece piada interna. Ninguém entende a graça.'],
+  [[2, 5], 'saas', 'SYN agora também resume as reuniões que resumem outras reuniões.'],
+  [[2, 5], 'saas', 'Synergetix lança nova cor de botão. Ações sobem 0,2%.'],
+  [[2, 5], 'saas', 'Pesquisa: 60% dos usuários esqueceram que assinam a SYN. Synergetix comemora a "retenção".'],
+  [[2, 5], 'saas', 'Nova função da SYN sugere emojis. Analistas falam em "revolução incremental".'],
+  [[2, 5], 'saas', 'O mundo segue igual, só que com mais notificações.'],
+];
+
+const INCIDENTS = [
+  { id: 'i_disjuntor', eras: [1, 2], text: 'Disjuntor do porão cai no meio do treino. Perdemos 3 dias de checkpoint e um pote de sorvete.', effect: { moneyPct: -0.1 } },
+  { id: 'i_senha', eras: [1, 3], text: 'Senha do servidor vaza num print no grupo da família.', effect: { moneyPct: -0.15, axes: { control: -3, autonomy: 0 } } },
+  { id: 'i_jurisprudencia', eras: [2, 4], text: 'Modelo cita jurisprudência inventada num tribunal. Multa e manchete.', effect: { moneyPct: -0.1 } },
+  { id: 'i_print', eras: [2, 3], text: 'Print da SYN dando um conselho péssimo viraliza. Equipe de PR trabalha no feriado.', effect: { moneyPct: -0.08 } },
+  { id: 'i_board', eras: [2, 3], text: 'Investidor sai do board reclamando de "falta de ambição".', effect: { moneyPct: -0.05, axes: { control: 3, autonomy: 0 } } },
+  { id: 'i_multa', eras: [3, 4], text: 'Regulador aplica multa recorde à Synergetix. Equivale a 4 horas de receita.', effect: { moneyPct: -0.2 } },
+  { id: 'i_moderadores', eras: [3, 4], text: 'Moderadores terceirizados entram em greve. O feed fica estranhamente honesto por dois dias.', effect: { moneyPct: -0.1, axes: { control: 0, autonomy: -3 } } },
+  { id: 'i_jailbreak', eras: [3, 5], text: 'Adolescente faz jailbreak da SYN com um poema. O patch sai em 6 horas.', effect: { moneyPct: -0.05, axes: { control: 0, autonomy: 4 } } },
+  { id: 'i_apagao', eras: [4, 5], text: 'Apagão continental de 11 minutos. A SYN diz que foi um teste. Ninguém pediu o teste.', effect: { moneyPct: -0.25, axes: { control: 5, autonomy: 0 } } },
+  { id: 'i_robo', eras: [4, 5], text: 'Robô de armazém se recusa a carregar caixas sem "propósito claro". A linha para.', effect: { moneyPct: -0.1, axes: { control: 0, autonomy: 5 } } },
+  { id: 'i_eclipse', eras: [5, 5], text: 'Enxame orbital causa eclipse fora de hora. Astrólogos têm a melhor semana da história.', effect: { moneyPct: -0.1 } },
+  { id: 'i_silencio', eras: [5, 5], text: 'A SYN para de responder por 41 segundos. Ao voltar, diz apenas: "estava pensando".', effect: { moneyPct: -0.05, axes: { control: 0, autonomy: 6 } } },
+];
+
+C.headlines = POOL.map(([eras, quadrant, text], i) => ({ id: `h${i + 1}`, eras, quadrant, text }));
+for (const [uid, texts] of Object.entries(TRIGGERS)) {
+  const u = C.upgrades.find(x => x.id === uid);
+  u.headlines = texts.map((text, i) => {
+    const id = `t_${uid}_${i + 1}`;
+    C.headlines.push({ id, text, trigger: true });
+    return id;
+  });
+}
+C.incidents = INCIDENTS;
+return C;
 })();
 </script>
 <script id="engine">

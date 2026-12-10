@@ -74,3 +74,32 @@ test('copy rules: length, no real brands, no moralizing', () => {
   }
   for (const t of allText()) assert.doesNotMatch(t, BRANDS, t);
 });
+
+test('headline pool keeps the feed alive and covers every quadrant', () => {
+  const pool = C.headlines.filter(h => !h.trigger);
+  assert.ok(C.headlines.length >= 80, `headlines: ${C.headlines.length}`);
+  for (let e = 1; e <= 5; e++)
+    assert.ok(pool.filter(h => inEra(h, e) && (h.quadrant ?? 'any') === 'any').length >= 8, `era ${e}`);
+  for (const q of ['solarpunk', 'tecnofeudal', 'maquinas', 'deriva', 'saas'])
+    assert.ok(pool.filter(h => h.quadrant === q).length >= 4, q);
+  for (const h of C.headlines) assert.ok(h.text.length <= 140, `${h.id}: ${h.text.length}`);
+});
+
+test('every moral upgrade triggers 1-3 delayed headlines', () => {
+  for (const u of C.upgrades.filter(isMoral)) {
+    assert.ok((u.headlines ?? []).length >= 1 && u.headlines.length <= 3, u.id);
+    for (const id of u.headlines) assert.equal(C.headlines.find(h => h.id === id)?.trigger, true, id);
+  }
+  const used = new Set(C.upgrades.flatMap(u => u.headlines ?? []));
+  for (const h of C.headlines.filter(h => h.trigger)) assert.ok(used.has(h.id), `orphan trigger ${h.id}`);
+});
+
+test('incidents exist in every era with bounded effects', () => {
+  assert.ok(C.incidents.length >= 10);
+  for (let e = 1; e <= 5; e++) assert.ok(C.incidents.some(i => inEra(i, e)), `era ${e}`);
+  for (const i of C.incidents) {
+    const m = i.effect.moneyPct ?? 0; assert.ok(m <= 0 && m >= -0.3, i.id);
+    for (const v of Object.values(i.effect.axes ?? {})) assert.ok(Math.abs(v) <= 10, i.id);
+    assert.ok(i.text.length <= 140, i.id);
+  }
+});

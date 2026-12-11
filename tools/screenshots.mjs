@@ -28,8 +28,10 @@ async function page(viewport, colorScheme = 'light') {
 // Monta um estado típico de meio de era: pesquisa das eras anteriores comprada, algumas decisões, jornal cheio.
 async function midEra(p, era, { feed = true } = {}) {
   await p.evaluate(({ era, feed }) => {
+    // "Jogar de novo" zera o estado e o render; __game.render() sozinho não reabre um final já mostrado.
+    document.getElementById('restart-btn').click();
+    document.activeElement?.blur(); // restart() foca o chip; sem isso o anel de foco aparece na foto
     const g = window.__game, E = g.Engine, C = g.CONTENT, s = g.state;
-    const fresh = E.newState(C); for (const k of Object.keys(s)) delete s[k]; Object.assign(s, fresh);
     s.era = era;
     s.capacity = Math.max(C.startCapacity, C.eras[era - 1].capacityToUnlock * 2);
     C.generators.filter(x => x.era <= era).forEach((x, i, all) => { s.generators[x.id] = 6 + 4 * (all.length - i); });
@@ -41,7 +43,7 @@ async function midEra(p, era, { feed = true } = {}) {
     s.era = era;
     const costs = E.availableUpgrades(s, C).filter(u => u.era === era).map(u => u.cost).sort((a, b) => a - b);
     s.money = costs[Math.floor(costs.length / 2)] ?? 1e3;
-    g.render(true);
+    g.render();
   }, { era, feed });
   await p.waitForTimeout(400);
 }

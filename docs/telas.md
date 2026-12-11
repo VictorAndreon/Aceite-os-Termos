@@ -4,6 +4,8 @@ Inventário de todas as telas e estados do jogo, o contrato que o JavaScript esp
 
 O jogo inteiro é um arquivo, `index.html`, com três scripts: `content` (textos e números), `engine` (regras, sem DOM) e `ui` (DOM, loop e save). **Um redesign mexe no `<style>` e no markup estático. Os scripts `content` e `engine` não mudam.** O `ui` só muda se você trocar a estrutura interna dos cards (veja [Contrato](#contrato-com-o-javascript)).
 
+O visual atual é a direção C, "desktop pixel": cada parte do jogo é uma janela numa área de trabalho em pixel art. A spec completa, com tokens, componentes e as pranchas de referência, está em `design/c-desktop-pixel/README.md`.
+
 ## Como usar em outra sessão
 
 **Com o repositório na sessão:** cole o prompt abaixo. A sessão lê este arquivo, olha as imagens em `docs/telas/` e gera as screenshots novas para comparar.
@@ -44,11 +46,13 @@ O jogo tem uma tela principal e duas janelas modais.
 
 ### Principal
 
-**Cabeçalho (`header.top`)**
-- Título fixo "Aceito os Termos".
-- Era atual: `#era-name` ("Era 3 de 5: Big Tech", na cor da era) e `#era-tag` (o slogan da era).
-- Botão `#reset-btn` "Recomeçar", estilo discreto (`.ghost`).
-- Uma faixa na cor da era embaixo do cabeçalho.
+**Barra de tarefas (`header.top`)**
+- Fica presa embaixo da tela a partir de 600px e em cima, rolando com a página, no celular.
+- Título fixo "Aceito os Termos", com cara de botão Iniciar.
+- Era atual: `#era-name` ("Era 3 de 5: Big Tech", num chip cheio na cor da era) e `#era-tag` (o slogan da era).
+- Botão `#reset-btn` "Recomeçar" (`.bevel`, botão chanfrado).
+
+O núcleo, a loja e o jornal são janelas (`.win`) com barra de título decorativa (`syn.exe`, `loja.app`, `jornal.html`). Atrás de tudo fica o papel de parede da era e, a partir de 1000px, uma coluna de ícones decorativos (`.desk`).
 
 **Núcleo (`section.core`)**
 - `#money`: o dinheiro, o número grande da tela.
@@ -65,7 +69,7 @@ O jogo tem uma tela principal e duas janelas modais.
 - "O Diário do Amanhã": cabeçalho de jornal em serifa (`.masthead`), linha de edição (`#dateline`) e o feed `#feed`.
 - Três tipos de item no feed, pela classe do `<li>`:
   - `k-headline`: manchete comum.
-  - `k-incident`: incidente. O rótulo vai na cor da era e em negrito.
+  - `k-incident`: incidente. O rótulo vira um selo com fundo na cor da era.
   - `k-era`: virada de era. O texto vai grande e na cor da era.
 - O item mais novo fica em cima e entra com uma animação curta.
 
@@ -81,7 +85,7 @@ Pergunta "Apagar todo o progresso e começar de novo no porão?", com "Cancelar"
 - "O que mais pesou" (`#ending-influences`): até 5 compras, cada uma com a direção entre parênteses (`.dir`). Pode ter uma linha extra, "A deriva natural…". Vazio: "Nenhuma compra pesou de verdade."
 - `#restart-btn` "Jogar de novo".
 
-Os seis finais usam o mesmo layout. Muda o texto, a trajetória e a cor: os cinco finais de "Lançar v∞" saem na cor da era 5 (vermelho); o Desligamento costuma sair na era 4 (verde), onde fica a cadeia de compras dele.
+O final vira uma área de trabalho própria, com três janelas (`final.txt`, `trajetoria.svg`, `o_que_mais_pesou.log`). Os seis finais usam o mesmo layout, mas cada um tem papel de parede, paleta, ícones, legenda e barra de tarefas falsa próprios, escolhidos pelo atributo `data-ending` no `<html>`. A tela final ignora o tema claro/escuro.
 
 | id | Título |
 |---|---|
@@ -94,7 +98,7 @@ Os seis finais usam o mesmo layout. Muda o texto, a trajetória e a cor: os cinc
 
 ## Estados e variações
 
-**Eras.** O que muda de uma era para outra: `--accent`, o nome e o slogan no cabeçalho, a abertura do olho, as decisões disponíveis e os geradores novos.
+**Eras.** O que muda de uma era para outra: `--accent`, o nome e o slogan no cabeçalho, a abertura do olho, as decisões disponíveis e os geradores novos. Pelo atributo `data-era` no `<html>`, mudam também o papel de parede, os ícones da mesa e a cor do texto sobre a cor da era (escuro nas eras 1 e 4, por contraste).
 
 | Era | Nome | Slogan | `--accent` |
 |---|---|---|---|
@@ -108,21 +112,22 @@ Os seis finais usam o mesmo layout. Muda o texto, a trajetória e a cor: os cinc
 
 | Variante | Como aparece | Quando |
 |---|---|---|
-| normal | borda fina | dá para comprar |
-| `:disabled` | apagado | sem dinheiro |
-| `.grave` | borda tracejada na cor do texto | as decisões do caminho de desligamento |
+| normal | borda de 2px e sombra dura; no hover as duas ficam na cor da era | dá para comprar |
+| `:disabled` | apagado, sem sombra | sem dinheiro |
+| `.grave` | borda tracejada e ícone de aviso antes do nome | as decisões do caminho de desligamento |
 | `.final` | fundo cheio na cor da era, texto `--on-accent` | "Lançar v∞", a compra que encerra a partida |
 
 **Tamanhos de tela.**
-- Acima de 1000px: três colunas (núcleo, loja, jornal).
-- De 600 a 1000px: núcleo e jornal lado a lado, loja embaixo ocupando a largura.
-- Abaixo de 600px: uma coluna (núcleo, jornal, loja). O feed fica limitado a 45% da altura e o cabeçalho quebra a era para uma segunda linha.
+- 1600px ou mais: quatro colunas, com a do meio vazia para o papel de parede aparecer (núcleo, loja, vão, jornal).
+- De 1000 a 1599px: três colunas (núcleo, loja, jornal). Com altura de 640px ou mais, a página não rola: quem rola é a loja e o feed, cada um dentro da sua janela.
+- De 600 a 999px: núcleo e jornal lado a lado, loja embaixo ocupando a largura. A página rola.
+- Abaixo de 600px: uma coluna (núcleo, jornal, loja). O feed fica limitado a 45% da altura, a barra de tarefas vai para o topo e a era desce para uma segunda linha.
 
 **Tema.** Claro e escuro pelo `prefers-color-scheme`. Se o `<html>` tiver `data-theme="light"` ou `data-theme="dark"`, isso manda (o visualizador de artefatos do Claude define esse atributo).
 
 **Movimento.** Com `prefers-reduced-motion`, o olho e o feed não animam.
 
-**Estado vazio.** No começo do jogo o feed está vazio e só há o notebook na infraestrutura (veja `principal-inicio.jpg`).
+**Estado vazio.** No começo do jogo o feed está vazio e a infraestrutura mostra o notebook e o servidor do porão (os dois são da era 1; veja `principal-inicio.jpg`).
 
 ## Contrato com o JavaScript
 
@@ -143,6 +148,7 @@ Também: `#pin` e `#lid` (usados dentro do próprio SVG do olho) e os três `<sc
 - `.card` dentro de `#ending`: o JS zera o `scrollTop` dele ao abrir o final. Quem rola no celular tem que ser esse elemento.
 - `#click-btn.pulse`: classe do clique.
 - `#upgrades details`: o JS lembra se estava aberto.
+- `data-era` e `data-ending` no `<html>`: o JS escreve a era atual a cada render e o id do final ao mostrar o final (e apaga ao recomeçar). O CSS usa os dois para escolher papel de parede, ícones e paletas.
 
 **HTML gerado pelo JS** (templates `genCard` e `upCard` no script `ui`)
 
@@ -169,27 +175,31 @@ O render atualiza `.count`, `.cost` e `.rate` pelo seletor de classe, e os teste
 **Variáveis CSS que o JS e o SVG usam**
 
 - `--accent`: o JS define no `<html>` a cada era. Íris do olho, trajetória e ponto final do gráfico.
-- `--bg`, `--ink`, `--muted`, `--line`, `--panel`: usadas direto nos SVGs (chip, pinos, fundo e eixos do gráfico, quadradinho SaaS).
+- `--bg`, `--ink`, `--muted`, `--line`, `--panel`: usadas direto nos SVGs (pinos, fundo e eixos do gráfico, quadradinho SaaS).
+- `--chip` e `--chip-edge`: corpo e contorno do chip no SVG estático.
 - `text.q`: rótulos dos quadrantes no gráfico.
 
-Pode renomear as outras variáveis à vontade. Essas seis não.
+Pode renomear as outras variáveis à vontade. Essas oito não (as do SVG estático podem, desde que o SVG mude junto).
 
 ## Estilo atual
 
+Direção C, "desktop pixel". Valores exatos em `design/c-desktop-pixel/README.md`; o resumo:
+
 ```css
---bg:     light-dark(#ffffff, #0f1013)
---ink:    light-dark(#121212, #f0f0f0)
---muted:  light-dark(#5d5d5d, #a4a6ab)
---line:   light-dark(#e2e2e2, #2a2c32)
---panel:  light-dark(#f3f4f6, #17191e)
---paper:  light-dark(#ffffff, #141518)
+--bg:     light-dark(#FFF8EC, #1C1830)   /* corpo das janelas */
+--ink:    light-dark(#1E1A2E, #EFE8FA)
+--muted:  light-dark(#5E5870, #A9A2C0)
+--line:   light-dark(#2A2440, #0B0916)   /* bordas de 2px e sombras duras */
+--panel:  light-dark(#F3E9D6, #2A2444)
+--paper:  light-dark(#FFFDF6, #221D38)   /* jornal */
 --accent: cor da era (tabela acima)
---on-accent: #fff
+--accent-tint, --accent-ink, --accent-solid, --on-accent: derivadas de --accent (barra de título, texto na cor da era, fundos cheios)
 ```
 
-- Fontes (Google Fonts): Archivo para a interface e Newsreader para o jornal.
-- Cantos arredondados (4 a 20px), bordas de 1px em `--line` e uma única sombra, a dos modais.
-- Fundo do modal: `light-dark(#0008, #000a)`.
+- Fontes (Google Fonts): VT323 para números, títulos de janela e preços; Archivo para a interface; Newsreader para o jornal. Uma face reserva com `size-adjust` segura a largura da VT323 enquanto ela não carrega.
+- Sem cantos arredondados. Janelas com borda de 2px e sombra pontilhada deslocada 6px; botões chanfrados.
+- Papel de parede em pixel art (640×400, ampliado por um inteiro), inline como data URI no fim do `<style>`. Gerado por `design/c-desktop-pixel/generator/`.
+- Fundo do modal: pontilhado escuro.
 
 ## Galeria
 
@@ -206,7 +216,7 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 | `decisoes-anteriores-abertas.jpg` | Coluna da loja inteira, era 4, com as decisões antigas abertas. Mostra `.grave`, cards desabilitados e geradores | recorte |
 | `modal-recomecar.jpg` | Janela de recomeçar | 1280×800 |
 | `final-solarpunk.jpg` … `final-desligamento.jpg` | Os seis finais | 1280×800 |
-| `final-maquinas-escuro.jpg` | Final no tema escuro | 1280×800 |
+| `final-maquinas-escuro.jpg` | Final com o sistema no tema escuro (sai igual ao claro: a tela final ignora o tema) | 1280×800 |
 | `final-celular.jpg` | Final no celular, aberto no topo | 390×844 |
 
 ### Principal

@@ -109,6 +109,12 @@ button{font:inherit;color:inherit}
 #upgrades details[open]>summary::before{border-top:8px solid currentColor;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:0}
 #upgrades details .list{margin-top:6px}
 .empty{margin:0;padding:10px 12px;border:2px dashed var(--muted);font:400 20px/1.1 var(--vt);color:var(--muted)}
+.item[hidden],.next[hidden]{display:none}
+.next{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:center;gap:6px 8px;margin:10px 0 0;padding:8px 10px 10px;border:2px dashed var(--muted);color:var(--muted);font:400 20px/1.1 var(--vt)}
+.next::before{content:"";width:16px;height:16px;background:var(--ic-cadeado) 0 0/16px 16px no-repeat;image-rendering:pixelated}
+.next i{grid-column:1/-1;height:14px;padding:1px;border:2px solid var(--line);background:var(--bg)}
+.next i b{display:block;height:100%;width:var(--p,0%);background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 0 8px)}
+.list+.next{margin-top:12px}
 
 /* jornal */
 .paper{background:var(--paper)}
@@ -181,6 +187,19 @@ button{font:inherit;color:inherit}
 .ask i{width:48px;height:48px;flex-shrink:0;background:var(--ic-aviso) 0 0/48px 48px no-repeat;image-rendering:pixelated}
 #reset-q{margin:4px 0 0;font:600 17px/1.4 var(--ar)}
 .card .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;margin-top:20px}
+
+/* abertura: os termos de uso são o tutorial */
+#intro .card{width:min(540px,100%);max-height:calc(100dvh - 32px)}
+#intro .win-body{padding:18px 20px 16px;overflow-y:auto}
+.intro-head{display:flex;gap:14px;align-items:center}
+.intro-head i{width:48px;height:48px;flex-shrink:0;background:var(--ic-chip) 0 0/48px 48px no-repeat;image-rendering:pixelated}
+#intro .kicker{margin:0 0 4px;font:400 18px/1 var(--vt);color:var(--muted)}
+#intro h2{margin:0;font:400 40px/.95 var(--vt);text-wrap:balance}
+#intro p{margin:14px 0 0;font:400 15px/1.5 var(--ar)}
+.terms{margin:10px 0 0;padding-left:24px;font:400 15px/1.45 var(--ar)}
+.terms li{margin:0 0 6px;padding-left:2px}
+.terms li::marker{font:400 20px/1 var(--vt);color:var(--accent-ink)}
+#intro .fine{margin:10px 0 0;text-align:right;font:400 12px/1.3 var(--ar);color:var(--muted)}
 
 /* tela final */
 #ending{padding:0;color-scheme:light;color:var(--ink);background:var(--end-sky,var(--bg)) var(--end-wall,none) no-repeat;
@@ -320,6 +339,7 @@ button{font:inherit;color:inherit}
       <div id="upgrades"></div>
       <h2>Infraestrutura</h2>
       <div id="generators" class="list"></div>
+      <p id="gen-next" class="next" hidden><span></span><i aria-hidden="true"><b></b></i></p>
     </div>
   </section>
   <section class="paper win" aria-label="Notícias">
@@ -331,6 +351,24 @@ button{font:inherit;color:inherit}
     </div>
   </section>
 </main>
+<div id="intro" class="modal" hidden>
+  <div class="card win" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="tb" aria-hidden="true"><i class="tb-ic" style="--ic:var(--ic-pdf)"></i><span>termos_de_uso_v47.pdf</span><b></b><b></b></div>
+    <div class="win-body">
+      <div class="intro-head"><i aria-hidden="true"></i><div><p class="kicker">termos de uso · versão 47</p><h2 id="intro-title">Bem-vindo à Synergetix</h2></div></div>
+      <p>Você acaba de assumir uma startup de IA: três amigos, um notebook e um pitch deck. Antes de começar, leia com atenção:</p>
+      <ol class="terms">
+        <li>Clique no chip para responder prompts. Cada resposta rende dinheiro.</li>
+        <li>Dinheiro compra infraestrutura, que responde prompts sozinha.</li>
+        <li>As decisões vão aparecendo conforme a SYN fatura. Umas mudam a empresa; outras, o mundo. Não diremos quais.</li>
+        <li>O jornal publica as consequências. Ninguém é obrigado a ler.</li>
+        <li>A partida termina em um de seis finais. A Synergetix não se responsabiliza por nenhum deles.</li>
+      </ol>
+      <div class="row"><button id="intro-ok" class="bevel solid">Aceito os termos</button></div>
+      <p class="fine">Ao aceitar, você declara que leu tudo. Ninguém leu.</p>
+    </div>
+  </div>
+</div>
 <div id="reset-dialog" class="modal" hidden>
   <div class="card win" role="dialog" aria-modal="true" aria-labelledby="reset-q">
     <div class="tb" aria-hidden="true"><i class="tb-ic" style="--ic:var(--ic-aviso)"></i><span>recomeçar.exe</span><b></b><b></b></div>
@@ -937,7 +975,7 @@ globalThis.Engine = {
 </script>
 <script id="ui">
 {
-const KEY = 'aceito-os-termos-v1';
+const KEY = 'aceito-os-termos-v1', INTRO = 'aceito-os-termos-intro';
 const E = Engine, C = CONTENT;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -951,6 +989,17 @@ function load() {
 function save() { try { localStorage.setItem(KEY, E.serialize(state)); } catch {} }
 
 let state = load();
+const introSeen = () => { try { return localStorage.getItem(INTRO) === '1'; } catch { return false; } };
+// A loja revela aos poucos: um item aparece quando o faturamento da partida chega ao preço dele.
+const earned = () => Math.max(state.money, state.totalEarned);
+function teaser(el, cost, what) {
+  if (!el) return;
+  el.hidden = cost == null;
+  if (cost == null) return;
+  const p = Math.min(99, Math.floor(earned() / cost * 100));
+  el.firstChild.textContent = `Liberando ${what}… ${p}%`;
+  el.style.setProperty('--p', p + '%');
+}
 const rng = E.makeRng((Date.now() % 2147483647) >>> 0);
 let genSig = '', upSig = '', feedTop = null, endingShown = false;
 
@@ -997,7 +1046,7 @@ function buildUpgrades() {
   upSig = sig;
   const now = ups.filter(u => u.era === state.era), old = ups.filter(u => u.era < state.era);
   const wasOpen = $('upgrades').querySelector('details')?.open ? ' open' : '';
-  $('upgrades').innerHTML = (now.length ? `<div class="list">${now.map(upCard).join('')}</div>`
+  $('upgrades').innerHTML = (now.length ? `<div class="list">${now.map(upCard).join('')}</div><p id="up-next" class="next" hidden><span></span><i aria-hidden="true"><b></b></i></p>`
     : '<p class="empty">Nenhuma decisão nova nesta era. Por enquanto.</p>')
     + (old.length ? `<details${wasOpen}><summary>Decisões de eras anteriores (${old.length})</summary><div class="list">${old.map(upCard).join('')}</div></details>` : '');
 }
@@ -1021,7 +1070,7 @@ function renderFeed(full) {
 }
 
 function syncInert() {
-  const open = !$('ending').hidden || !$('reset-dialog').hidden;
+  const open = !$('ending').hidden || !$('reset-dialog').hidden || !$('intro').hidden;
   document.querySelector('main').inert = open;
   document.querySelector('.top').inert = open;
   if (!$('ending').hidden) $('reset-dialog').hidden = true;
@@ -1043,19 +1092,28 @@ function render(full) {
   $('click-hint').textContent = `Cada resposta rende $ ${num(E.clickValue(state, C))}`;
   $('dateline').textContent = `Edição contínua · ${Math.floor(state.time / 60)} min desde a fundação`;
   buildGenerators();
+  let nextGen = null, firstGen = true;
   for (const b of $('generators').children) {
     const g = C.generators.find(x => x.id === b.dataset.genId);
     const cost = E.generatorCost(state, g);
+    b.hidden = !(firstGen || state.generators[g.id] > 0 || earned() >= cost);
+    if (b.hidden && nextGen == null) nextGen = cost;
+    firstGen = false;
     b.querySelector('.count').textContent = state.generators[g.id] ?? 0;
     b.querySelector('.cost').textContent = money(cost);
     b.querySelector('.rate').textContent = `+${num(E.generatorRate(state, C, g))}/s cada.`;
     b.disabled = !!state.ending || state.money < cost;
   }
+  teaser($('gen-next'), nextGen, 'infraestrutura');
   buildUpgrades();
+  let nextUp = null;
   for (const b of $('upgrades').querySelectorAll('[data-upgrade-id]')) {
     const u = C.upgrades.find(x => x.id === b.dataset.upgradeId);
     b.disabled = !!state.ending || state.money < u.cost;
+    b.hidden = earned() < u.cost;
+    if (b.hidden && u.era === state.era && (nextUp == null || u.cost < nextUp)) nextUp = u.cost;
   }
+  teaser($('up-next'), nextUp, 'próxima decisão');
   renderFeed(full);
   if (state.ending && !endingShown) showEnding();
 }
@@ -1133,19 +1191,26 @@ $('upgrades').addEventListener('click', ev => {
     if (!state.ending) $('upgrades-h').focus({ preventScroll: true });
   }
 });
+const closeIntro = () => {
+  if ($('intro').hidden) return;
+  $('intro').hidden = true;
+  try { localStorage.setItem(INTRO, '1'); } catch {}
+  syncInert(); $('click-btn').focus({ preventScroll: true });
+};
+$('intro-ok').addEventListener('click', closeIntro);
 $('reset-btn').addEventListener('click', () => { $('reset-dialog').hidden = false; syncInert(); $('reset-no').focus(); });
 const closeReset = () => { if ($('reset-dialog').hidden) return; $('reset-dialog').hidden = true; syncInert(); $('reset-btn').focus(); };
 $('reset-no').addEventListener('click', closeReset);
 $('reset-yes').addEventListener('click', restart);
 $('restart-btn').addEventListener('click', restart);
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeReset(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeReset(); closeIntro(); } });
 
 let last = performance.now();
 setInterval(() => {
   const now = performance.now();
   const dt = Math.min((now - last) / 1000, 1);
   last = now;
-  E.tick(state, C, dt, rng);
+  if ($('intro').hidden) E.tick(state, C, dt, rng); // o relógio da SYN só começa depois do aceite
   render();
 }, 100);
 setInterval(save, 10000);
@@ -1153,7 +1218,9 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
 window.addEventListener('pagehide', save);
 
 window.__game = { get state() { return state; }, Engine: E, CONTENT: C, save, render: () => render() };
+if (!introSeen() && !state.totalEarned && !state.ending) $('intro').hidden = false;
 render(true);
+if (!$('intro').hidden) { syncInert(); $('intro-ok').focus({ preventScroll: true }); }
 }
 </script>
 </body>

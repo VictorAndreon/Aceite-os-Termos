@@ -17,8 +17,10 @@ const browser = await chromium.launch();
 
 const DESK = { width: 1280, height: 800 }, TABLET = { width: 820, height: 1180 }, PHONE = { width: 390, height: 844 };
 
-async function page(viewport, colorScheme = 'light') {
+async function page(viewport, colorScheme = 'light', { intro = false } = {}) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, colorScheme });
+  // A abertura (termos de uso) só aparece no primeiro acesso; as outras fotos começam com ela já aceita.
+  if (!intro) await ctx.addInitScript(() => { try { localStorage.setItem('aceito-os-termos-intro', '1'); } catch {} });
   const p = await ctx.newPage();
   await p.goto(url);
   await p.waitForFunction(() => window.__game);
@@ -77,9 +79,12 @@ async function shot(p, name, opts = {}) {
   shots.push(name);
 }
 
-let p = await page(DESK);
-await p.evaluate(() => { localStorage.clear(); });
-await p.reload(); await p.waitForFunction(() => window.__game); await p.waitForTimeout(400);
+let p = await page(DESK, 'light', { intro: true });
+await p.waitForTimeout(400);
+await p.evaluate(() => document.activeElement?.blur());
+await shot(p, 'abertura');
+await p.click('#intro-ok');
+await p.evaluate(() => document.activeElement?.blur()); await p.waitForTimeout(200);
 await shot(p, 'principal-inicio');
 for (const era of [1, 2, 3, 4, 5]) { await midEra(p, era); await shot(p, `principal-era${era}`); }
 await midEra(p, 4);
@@ -97,7 +102,9 @@ await p.context().close();
 p = await page(DESK, 'dark'); await midEra(p, 3); await shot(p, 'principal-era3-escuro');
 await ending(p, 'maquinas'); await shot(p, 'final-maquinas-escuro'); await p.context().close();
 p = await page(TABLET); await midEra(p, 3); await shot(p, 'principal-tablet'); await p.context().close();
-p = await page(PHONE); await midEra(p, 3); await shot(p, 'principal-celular'); await shot(p, 'principal-celular-pagina-inteira', { fullPage: true });
+p = await page(PHONE, 'light', { intro: true }); await p.waitForTimeout(400);
+await p.evaluate(() => document.activeElement?.blur()); await shot(p, 'abertura-celular');
+await p.click('#intro-ok'); await midEra(p, 3); await shot(p, 'principal-celular'); await shot(p, 'principal-celular-pagina-inteira', { fullPage: true });
 await ending(p, 'solarpunk'); await shot(p, 'final-celular'); await p.context().close();
 
 await browser.close(); server.close();

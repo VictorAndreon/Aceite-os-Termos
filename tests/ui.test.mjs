@@ -1,0 +1,204 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+let server, browser, url;
+before(async () => {
+  server = createServer((req, res) => {
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    res.end(readFileSync(new URL('../index.html', import.meta.url)));
+  });
+  await new Promise(r => server.listen(0, r));
+  url = `http://127.0.0.1:${server.address().port}/`;
+  browser = await chromium.launch();
+});
+after(async () => { await browser?.close(); server?.close(); });
+
+async function open(viewport = { width: 1280, height: 800 }) {
+  const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto(url);
+  await page.waitForFunction(() => window.__game);
+  return { page, errors, context };
+}
+const S = (page, fn) => page.evaluate(fn);
+
+test('loads without errors and clicking earns money', async () => {
+  const { page, errors, context } = await open();
+  for (let i = 0; i < 10; i++) await page.click('#click-btn');
+  assert.equal(await S(page, () => window.__game.state.money >= 10), true);
+  await page.waitForFunction(() => /\d/.test(document.querySelector('#money').textContent));
+  assert.match(await page.textContent('#money'), /1\d/);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('rapid clicks on a buy button all count', async () => {
+  const { page, context } = await open();
+  await S(page, () => { window.__game.state.money = 1e6; window.__game.render(); });
+  const btn = page.locator('[data-gen-id="notebook"]');
+  await Promise.all([0, 1, 2, 3, 4].map(() => btn.click()));
+  await page.waitForTimeout(250);
+  assert.equal(await S(page, () => window.__game.state.generators.notebook), 5);
+  await context.close();
+});
+
+test('progress survives a reload', async () => {
+  const { page, context } = await open();
+  await S(page, () => { window.__game.state.money = 100; window.__game.render(); });
+  await page.click('[data-gen-id="notebook"]');
+  await S(page, () => window.__game.save());
+  await page.reload(); await page.waitForFunction(() => window.__game);
+  assert.equal(await S(page, () => window.__game.state.generators.notebook), 1);
+  await context.close();
+});
+
+async function openWithSave(raw) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+  await context.addInitScript(v => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('aceito-os-termos-v1', v); sessionStorage.setItem('seeded', '1'); } }, raw);
+  const page = await context.newPage(); page.setDefaultTimeout(5000);
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  await page.goto(url); await page.waitForFunction(() => window.__game);
+  await page.waitForTimeout(300);
+  return { page, errors, context };
+}
+
+test('a corrupted save starts a fresh game', async () => {
+  const { page, errors, context } = await openWithSave('{lixo');
+  assert.equal(await S(page, () => window.__game.state.time < 5 && window.__game.state.generators.notebook === undefined), true);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('a save with wrong nested types still plays', async () => {
+  const bad = JSON.stringify({ version: 1, money: 50, capacity: 1e6, time: 10, era: 99, generators: null, upgrades: null, axes: null, feed: {}, pending: null, seen: null, ending: 'foo' });
+  const { page, errors, context } = await openWithSave(bad);
+  await page.click('#click-btn');
+  assert.equal(await S(page, () => window.__game.state.money > 50), true);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('double-clicking an upgrade buys only that upgrade', async () => {
+  const { page, context } = await open();
+  await S(page, () => { window.__game.state.money = 1e6; window.__game.render(); });
+  await page.dblclick('[data-upgrade-id="r_ngram"]');
+  await page.waitForTimeout(100);
+  const owned = await S(page, () => Object.keys(window.__game.state.upgrades));
+  assert.deepEqual(owned, ['r_ngram']);
+  await context.close();
+});
+
+test('upgrade cards show their mechanical effect and stale decisions are tucked away', async () => {
+  const { page, context } = await open();
+  assert.match(await page.textContent('[data-upgrade-id="raspagem"] .effect'), /\+5% receita/);
+  assert.match(await page.textContent('[data-upgrade-id="r_ngram"] .effect'), /\+30M parâmetros/);
+  assert.match(await page.textContent('#capacity'), /próxima era/);
+  await S(page, () => { const g = window.__game; g.state.era = 3; g.state.capacity = 1e10; g.render(); });
+  assert.equal(await page.locator('#upgrades > .list > [data-upgrade-id="raspagem"]').count(), 0);
+  assert.equal(await page.locator('#upgrades details [data-upgrade-id="raspagem"]').count(), 1);
+  const y = await S(page, () => document.querySelector('#generators').getBoundingClientRect().top);
+  assert.ok(y < 1800, `generators at ${y}px`);
+  await context.close();
+});
+
+test('reset asks inside the page and starts over', async () => {
+  const { page, context } = await open();
+  await S(page, () => { window.__game.state.money = 500; });
+  await page.click('#reset-btn');
+  assert.equal(await page.isVisible('#reset-dialog'), true);
+  await page.click('#reset-yes');
+  assert.equal(await S(page, () => window.__game.state.money < 1), true);
+  assert.equal(await page.isVisible('#reset-dialog'), false);
+  await context.close();
+});
+
+test('buying the final upgrade shows the ending', async () => {
+  const { page, context } = await open();
+  await S(page, () => {
+    const g = window.__game;
+    Object.assign(g.state, { era: 5, money: 1e30, capacity: 1e14, axes: { control: -40, autonomy: -40 } });
+    g.render();
+  });
+  await page.click('[data-upgrade-id="lancar_vinf"]');
+  await page.waitForSelector('#ending', { state: 'visible' });
+  assert.equal((await page.textContent('#ending-title')).trim(), 'Solarpunk cooperativo');
+  assert.equal(await page.locator('#ending-plot polyline').count(), 1);
+  const before = await S(page, () => window.__game.state.money);
+  await page.locator('#click-btn').click({ force: true }).catch(() => {});
+  assert.equal(await S(page, () => window.__game.state.money), before);
+  await page.click('#restart-btn');
+  assert.equal(await page.isVisible('#ending'), false);
+  assert.equal(await S(page, () => window.__game.state.ending), null);
+  await context.close();
+});
+
+test('fits a 360px phone without horizontal scroll', async () => {
+  const { page, context } = await open({ width: 360, height: 740 });
+  assert.ok(await S(page, () => document.documentElement.scrollWidth) <= 360);
+  await context.close();
+});
+
+test('on a phone the ending opens at its title and explains natural drift', async () => {
+  const { page, context } = await open({ width: 360, height: 740 });
+  await S(page, () => {
+    const g = window.__game;
+    Object.assign(g.state, { era: 5, money: 1e30, capacity: 1e14, axes: { control: 20, autonomy: 60 } });
+    g.render();
+  });
+  await page.click('[data-upgrade-id="lancar_vinf"]');
+  await page.waitForSelector('#ending', { state: 'visible' });
+  assert.equal(await S(page, () => document.querySelector('#ending .card').scrollTop), 0);
+  assert.match(await page.textContent('#ending-influences'), /sozinha/);
+  await context.close();
+});
+
+test('the ending plot draws the SaaS zone as a square', async () => {
+  const { page, context } = await open();
+  await S(page, () => { const g = window.__game; Object.assign(g.state, { era: 5, money: 1e30, capacity: 1e14 }); g.render(); });
+  await page.click('[data-upgrade-id="lancar_vinf"]');
+  await page.waitForSelector('#ending', { state: 'visible' });
+  assert.equal(await page.locator('#ending-plot rect.saas').count(), 1);
+  assert.equal(await page.getAttribute('#ending-plot rect.saas', 'width'), '36');
+  assert.match(await page.textContent('#ending-plot'), /SaaS/);
+  await context.close();
+});
+
+test('generator cards show the multiplied rate and survive an era change', async () => {
+  const { page, context } = await open();
+  const r = await S(page, () => {
+    const g = window.__game; const b = document.querySelector('[data-gen-id="notebook"]');
+    Object.assign(g.state, { era: 3, capacity: 1e10 }); g.state.upgrades.autoaperf = true; g.render();
+    return { same: b.isConnected && document.querySelector('[data-gen-id="notebook"]') === b,
+      rate: document.querySelector('[data-gen-id="datacenter"] .rate').textContent };
+  });
+  assert.equal(r.same, true);
+  assert.match(r.rate, /\+616\/s/);
+  await context.close();
+});
+
+test('open modals make the page behind them inert', async () => {
+  const { page, context } = await open();
+  await page.click('#reset-btn');
+  assert.equal(await S(page, () => document.querySelector('main').inert && document.querySelector('.top').inert), true);
+  await page.click('#reset-no');
+  assert.equal(await S(page, () => document.querySelector('main').inert || document.querySelector('.top').inert), false);
+  await context.close();
+});
+
+test('buying an upgrade with the keyboard keeps focus in the decisions section', async () => {
+  const { page, context } = await open();
+  await S(page, () => { window.__game.state.money = 1e6; window.__game.render(); });
+  await page.focus('[data-upgrade-id="r_ngram"]');
+  await page.keyboard.press('Enter');
+  assert.equal(await S(page, () => document.activeElement.id), 'upgrades-h');
+  assert.deepEqual(await S(page, () => Object.keys(window.__game.state.upgrades)), ['r_ngram']);
+  await context.close();
+});

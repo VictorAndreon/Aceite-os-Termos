@@ -103,3 +103,16 @@ test('incidents exist in every era with bounded effects', () => {
     assert.ok(i.text.length <= 140, i.id);
   }
 });
+
+test('good-corner capacity upgrades cost about as much as the research they replace', () => {
+  for (const u of C.upgrades.filter(u => isMoral(u) && u.effects.capacity && u.axes.control <= 0 && u.axes.autonomy <= 0)) {
+    const research = C.upgrades.filter(r => isResearch(r) && r.era === u.era);
+    const priciest = Math.max(...research.map(r => r.cost));
+    assert.ok(u.cost >= 0.8 * priciest, `${u.id}: ${u.cost} < 0.8 × ${priciest}`);
+  }
+});
+
+test('the long final eras have extra headlines', () => {
+  const pool = C.headlines.filter(h => !h.trigger && (h.quadrant ?? 'any') === 'any');
+  for (const e of [4, 5]) assert.ok(pool.filter(h => inEra(h, e)).length >= 14, `era ${e}`);
+});

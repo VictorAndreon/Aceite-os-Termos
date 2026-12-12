@@ -84,7 +84,10 @@ await shot(p, 'principal-inicio');
 for (const era of [1, 2, 3, 4, 5]) { await midEra(p, era); await shot(p, `principal-era${era}`); }
 await midEra(p, 4);
 await p.evaluate(() => { document.querySelector('#upgrades details').open = true; });
+// No desktop a loja rola por dentro da janela e a barra de tarefas é fixa: solta a altura e esconde a barra só para esta foto.
+const unlock = await p.addStyleTag({ content: '.game{height:auto!important}.shop .win-body{overflow:visible!important}.top{visibility:hidden}' });
 await (await p.$('.shop')).screenshot({ path: new URL('decisoes-anteriores-abertas.jpg', OUT).pathname, type: 'jpeg', quality: 82 });
+await unlock.evaluate(el => el.remove());
 shots.push('decisoes-anteriores-abertas');
 await p.click('#reset-btn'); await p.waitForTimeout(200); await shot(p, 'modal-recomecar');
 await p.click('#reset-no');

@@ -1,0 +1,96 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { load } from './load.mjs';
+import { FIX } from './fixture.mjs';
+const { Engine } = load();
+
+test('newState starts empty at era 1', () => {
+  const s = Engine.newState(FIX);
+  assert.equal(s.money, 0); assert.equal(s.capacity, 1e6); assert.equal(s.era, 1);
+  assert.deepEqual(s.axes, { control: 0, autonomy: 0 });
+  assert.deepEqual(s.trajectory, [{ t: 0, control: 0, autonomy: 0 }]);
+  assert.equal(s.nextHeadlineAt, 8); assert.equal(s.nextIncidentAt, 60); assert.equal(s.ending, null);
+});
+
+test('formatMoney uses pt-BR short scale', () => {
+  assert.equal(Engine.formatMoney(999), '999');
+  assert.equal(Engine.formatMoney(12430), '12,4 mil');
+  assert.equal(Engine.formatMoney(3.5e6), '3,5 mi');
+  assert.equal(Engine.formatMoney(2e9), '2 bi');
+  assert.equal(Engine.formatMoney(1e18), '1 qui');
+  assert.doesNotMatch(Engine.formatMoney(1e30), /NaN|Infinity/);
+  assert.equal(Engine.formatMoney(NaN), '0');
+  assert.equal(Engine.formatMoney(-5), '0');
+});
+
+test('formatParams uses K/M/B/T/Q', () => {
+  assert.equal(Engine.formatParams(1.25e8), '125M');
+  assert.equal(Engine.formatParams(7e9), '7B');
+  assert.equal(Engine.formatParams(1.2e12), '1,2T');
+  assert.equal(Engine.formatParams(1e15), '1Q');
+});
+
+test('generator cost, production and click value', () => {
+  const s = Engine.newState(FIX);
+  s.generators.g1 = 2; assert.equal(Engine.generatorCost(s, FIX.generators[0]), 14);
+  s.generators.g1 = 3; assert.equal(Engine.productionPerSecond(s, FIX), 3);
+  assert.equal(Engine.clickValue(s, FIX), 1.15);
+  s.upgrades.m1 = true; assert.equal(Engine.productionPerSecond(s, FIX), 6);
+});
+
+test('click adds click value to money and totalEarned', () => {
+  const t = Engine.newState(FIX);
+  assert.equal(Engine.click(t, FIX), 1); assert.equal(t.money, 1); assert.equal(t.totalEarned, 1);
+});
+
+test('buyGenerator checks money and era', () => {
+  const b = Engine.newState(FIX);
+  assert.equal(Engine.buyGenerator(b, FIX, 'g1'), false); assert.equal(b.money, 0);
+  b.money = 100; assert.equal(Engine.buyGenerator(b, FIX, 'g1'), true);
+  assert.equal(b.money, 90); assert.equal(b.generators.g1, 1);
+  assert.equal(Engine.buyGenerator(b, FIX, 'g2'), false);
+  assert.deepEqual(Engine.visibleGenerators(b, FIX).map(g => g.id), ['g1']);
+});
+
+test('serialize/deserialize roundtrip and rejects bad saves', () => {
+  const b = Engine.newState(FIX); b.money = 90; b.generators.g1 = 1;
+  const r = Engine.deserialize(Engine.serialize(b), FIX);
+  assert.deepEqual(r, JSON.parse(JSON.stringify(b)));
+  assert.equal(Engine.deserialize('{lixo', FIX), null);
+  assert.equal(Engine.deserialize(JSON.stringify({ ...b, version: 99 }), FIX), null);
+  assert.equal(Engine.deserialize(JSON.stringify({ ...b, money: 'NaN' }), FIX), null);
+  const partial = JSON.parse(Engine.serialize(b)); delete partial.feed;
+  assert.deepEqual(Engine.deserialize(JSON.stringify(partial), FIX).feed, []);
+});
+
+test('makeRng is deterministic', () => {
+  const r1 = Engine.makeRng(1), r2 = Engine.makeRng(1);
+  assert.equal(r1(), r2()); const v = r1(); assert.ok(v >= 0 && v < 1);
+});
+
+test('deserialize repairs or rejects saves with wrong nested types', () => {
+  const good = JSON.parse(Engine.serialize(Engine.newState(FIX)));
+  const fix = patch => Engine.deserialize(JSON.stringify({ ...good, ...patch }), FIX);
+  const r = fix({ generators: null, upgrades: null, axes: null, feed: {}, pending: null, seen: null, trajectory: 'x' });
+  assert.deepEqual(r.generators, {}); assert.deepEqual(r.upgrades, {}); assert.deepEqual(r.axes, { control: 0, autonomy: 0 });
+  assert.deepEqual(r.feed, []); assert.deepEqual(r.pending, []); assert.deepEqual(r.seen, {});
+  assert.deepEqual(r.trajectory, [{ t: 0, control: 0, autonomy: 0 }]);
+  assert.equal(fix({ era: 99 }).era, 5); assert.equal(fix({ era: 'x' }).era, 1);
+  assert.equal(fix({ ending: 'foo' }).ending, null); assert.equal(fix({ ending: 'deriva' }).ending, 'deriva');
+  assert.equal(fix({ money: -500 }), null);
+  assert.deepEqual(fix({ axes: { control: 'a', autonomy: 500 } }).axes, { control: 0, autonomy: 100 });
+});
+
+test('formatters roll over to the next unit instead of showing 1000', () => {
+  assert.equal(Engine.formatMoney(999999), '1 mi');
+  assert.equal(Engine.formatMoney(999960), '1 mi');
+  assert.equal(Engine.formatParams(999.96e6), '1B');
+  assert.equal(Engine.formatMoney(99.96e3), '100 mil');
+});
+
+test('generatorRate includes production multipliers', () => {
+  const s = Engine.newState(FIX);
+  assert.equal(Engine.generatorRate(s, FIX, FIX.generators[0]), 1);
+  s.upgrades.m1 = true;
+  assert.equal(Engine.generatorRate(s, FIX, FIX.generators[0]), 2);
+});

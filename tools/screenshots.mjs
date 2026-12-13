@@ -1,0 +1,101 @@
+// Gera as screenshots de referência de docs/telas/ (todas as telas e estados do jogo).
+// Uso: node tools/screenshots.mjs   (precisa de Playwright com Chromium)
+import { createServer } from 'node:http';
+import { readFileSync, mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const OUT = new URL('../docs/telas/', import.meta.url);
+mkdirSync(OUT, { recursive: true });
+const server = createServer((_, res) => {
+  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+  res.end(readFileSync(new URL('../index.html', import.meta.url)));
+});
+await new Promise(r => server.listen(0, r));
+const url = `http://127.0.0.1:${server.address().port}/`;
+const browser = await chromium.launch();
+
+const DESK = { width: 1280, height: 800 }, TABLET = { width: 820, height: 1180 }, PHONE = { width: 390, height: 844 };
+
+async function page(viewport, colorScheme = 'light') {
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, colorScheme });
+  const p = await ctx.newPage();
+  await p.goto(url);
+  await p.waitForFunction(() => window.__game);
+  return p;
+}
+
+// Monta um estado típico de meio de era: pesquisa das eras anteriores comprada, algumas decisões, jornal cheio.
+async function midEra(p, era, { feed = true } = {}) {
+  await p.evaluate(({ era, feed }) => {
+    // "Jogar de novo" zera o estado e o render; __game.render() sozinho não reabre um final já mostrado.
+    document.getElementById('restart-btn').click();
+    document.activeElement?.blur(); // restart() foca o chip; sem isso o anel de foco aparece na foto
+    const g = window.__game, E = g.Engine, C = g.CONTENT, s = g.state;
+    s.era = era;
+    s.capacity = Math.max(C.startCapacity, C.eras[era - 1].capacityToUnlock * 2);
+    C.generators.filter(x => x.era <= era).forEach((x, i, all) => { s.generators[x.id] = 6 + 4 * (all.length - i); });
+    for (const u of C.upgrades) {
+      const research = u.axes.control === 0 && u.axes.autonomy === 0 && !u.shutdown && !u.ending;
+      if (u.era < era && (research || u.axes.control > 0)) s.upgrades[u.id] = true;
+    }
+    if (feed) { const rng = E.makeRng(7); for (let i = 0; i < 400; i++) E.tick(s, C, 1, rng); }
+    s.era = era;
+    const costs = E.availableUpgrades(s, C).filter(u => u.era === era).map(u => u.cost).sort((a, b) => a - b);
+    s.money = costs[Math.floor(costs.length / 2)] ?? 1e3;
+    g.render();
+  }, { era, feed });
+  await p.waitForTimeout(400);
+}
+
+const ENDS = {
+  solarpunk: [-55, -40], tecnofeudal: [60, -35], maquinas: [45, 80], deriva: [-70, 60], saas: [8, -6], desligamento: [20, 55],
+};
+async function ending(p, id) {
+  await midEra(p, id === 'desligamento' ? 4 : 5, { feed: false });
+  await p.evaluate(({ id, end }) => {
+    const g = window.__game, C = g.CONTENT, s = g.state;
+    s.trajectory = Array.from({ length: 41 }, (_, i) => {
+      const k = i / 40, wob = Math.sin(i / 3) * 6 * (1 - k);
+      return { t: i * 90, control: end[0] * k + wob, autonomy: end[1] * k * k + 30 * k * (1 - k) };
+    });
+    s.axes = { control: end[0], autonomy: end[1] };
+    s.upgrades = {};
+    const same = u => Math.sign(u.axes.control) === Math.sign(end[0]) || Math.sign(u.axes.autonomy) === Math.sign(end[1]);
+    C.upgrades.filter(u => !u.shutdown && !u.ending && (u.axes.control || u.axes.autonomy) && same(u)).slice(0, 6)
+      .forEach(u => { s.upgrades[u.id] = true; });
+    s.ending = id;
+    g.render();
+  }, { id, end: ENDS[id] });
+  await p.waitForSelector('#ending', { state: 'visible' });
+  await p.waitForTimeout(300);
+}
+
+const shots = [];
+async function shot(p, name, opts = {}) {
+  await p.screenshot({ path: new URL(`${name}.jpg`, OUT).pathname, type: 'jpeg', quality: 82, ...opts });
+  shots.push(name);
+}
+
+let p = await page(DESK);
+await p.evaluate(() => { localStorage.clear(); });
+await p.reload(); await p.waitForFunction(() => window.__game); await p.waitForTimeout(400);
+await shot(p, 'principal-inicio');
+for (const era of [1, 2, 3, 4, 5]) { await midEra(p, era); await shot(p, `principal-era${era}`); }
+await midEra(p, 4);
+await p.evaluate(() => { document.querySelector('#upgrades details').open = true; });
+await (await p.$('.shop')).screenshot({ path: new URL('decisoes-anteriores-abertas.jpg', OUT).pathname, type: 'jpeg', quality: 82 });
+shots.push('decisoes-anteriores-abertas');
+await p.click('#reset-btn'); await p.waitForTimeout(200); await shot(p, 'modal-recomecar');
+await p.click('#reset-no');
+for (const id of Object.keys(ENDS)) { await ending(p, id); await shot(p, `final-${id}`); }
+await p.context().close();
+
+p = await page(DESK, 'dark'); await midEra(p, 3); await shot(p, 'principal-era3-escuro');
+await ending(p, 'maquinas'); await shot(p, 'final-maquinas-escuro'); await p.context().close();
+p = await page(TABLET); await midEra(p, 3); await shot(p, 'principal-tablet'); await p.context().close();
+p = await page(PHONE); await midEra(p, 3); await shot(p, 'principal-celular'); await shot(p, 'principal-celular-pagina-inteira', { fullPage: true });
+await ending(p, 'solarpunk'); await shot(p, 'final-celular'); await p.context().close();
+
+await browser.close(); server.close();
+console.log(`${shots.length} screenshots em docs/telas/:\n` + shots.join('\n'));

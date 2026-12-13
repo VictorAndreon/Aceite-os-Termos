@@ -41,7 +41,7 @@ O jogo tem uma tela principal e três janelas modais.
 | Tela | O que é | Elemento raiz |
 |---|---|---|
 | Principal | Onde o jogo acontece. Cabeçalho mais três colunas | `header.top` + `main.game` |
-| Abertura | Os "termos de uso" do primeiro acesso: explica o jogo em cinco cláusulas | `#intro` |
+| Abertura | Os "termos de uso" do primeiro acesso: explica o jogo em três cláusulas | `#intro` |
 | Recomeçar | Confirma apagar o progresso | `#reset-dialog` |
 | Final | Desfecho da partida: texto, gráfico da trajetória e o que mais pesou | `#ending` |
 
@@ -76,7 +76,7 @@ O núcleo, a loja e o jornal são janelas (`.win`) com barra de título decorati
 
 ### Abertura (`#intro`)
 
-Janela `termos_de_uso_v47.pdf`, no primeiro acesso, antes de qualquer coisa. Rótulo "termos de uso · versão 47", título "Bem-vindo à Synergetix", um parágrafo curto e cinco cláusulas numeradas (`ol.terms`): clicar, comprar infraestrutura, decisões que aparecem com o faturamento, o jornal e os seis finais. Fecha só pelo botão `#intro-ok` "Aceito os termos" (ou Esc); a letra miúda embaixo diz "Ninguém leu."
+Janela `termos_de_uso_v47.pdf`, no primeiro acesso, antes de qualquer coisa. Rótulo "termos de uso · versão 47", título "Bem-vindo à Synergetix", um parágrafo curto e três cláusulas numeradas (`ol.terms`): clicar, comprar infraestrutura e o jornal. As decisões e os finais ficam de fora de propósito: o jogador descobre jogando. Fecha só pelo botão `#intro-ok` "Aceito os termos" (ou Esc); a letra miúda embaixo diz "Ninguém leu."
 
 - Aparece quando não há a chave `aceito-os-termos-intro` no `localStorage`, o save nunca faturou nada (`totalEarned` zero) e não há final. Quem já tem partida salva não vê.
 - Aceitar grava a chave e põe o foco no chip. Enquanto ela está aberta, o tempo do jogo fica parado e o resto da tela recebe `inert`.

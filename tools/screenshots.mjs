@@ -1,24 +1,21 @@
 // Gera as screenshots de referência de docs/telas/ (todas as telas e estados do jogo).
 // Uso: node tools/screenshots.mjs   (precisa de Playwright com Chromium)
-import { createServer } from 'node:http';
-import { readFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { serve } from './serve.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const OUT = new URL('../docs/telas/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
-const server = createServer((_, res) => {
-  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-  res.end(readFileSync(new URL('../index.html', import.meta.url)));
-});
-await new Promise(r => server.listen(0, r));
-const url = `http://127.0.0.1:${server.address().port}/`;
+const { server, url } = await serve();
 const browser = await chromium.launch();
 
 const DESK = { width: 1280, height: 800 }, TABLET = { width: 820, height: 1180 }, PHONE = { width: 390, height: 844 };
 
-async function page(viewport, colorScheme = 'light') {
+async function page(viewport, colorScheme = 'light', { intro = false } = {}) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, colorScheme });
+  // A abertura (termos de uso) só aparece no primeiro acesso; as outras fotos começam com ela já aceita.
+  if (!intro) await ctx.addInitScript(() => { try { localStorage.setItem('aceito-os-termos-intro', '1'); } catch {} });
   const p = await ctx.newPage();
   await p.goto(url);
   await p.waitForFunction(() => window.__game);
@@ -77,14 +74,20 @@ async function shot(p, name, opts = {}) {
   shots.push(name);
 }
 
-let p = await page(DESK);
-await p.evaluate(() => { localStorage.clear(); });
-await p.reload(); await p.waitForFunction(() => window.__game); await p.waitForTimeout(400);
+let p = await page(DESK, 'light', { intro: true });
+await p.waitForTimeout(400);
+await p.evaluate(() => document.activeElement?.blur());
+await shot(p, 'abertura');
+await p.click('#intro-ok');
+await p.evaluate(() => document.activeElement?.blur()); await p.waitForTimeout(200);
 await shot(p, 'principal-inicio');
 for (const era of [1, 2, 3, 4, 5]) { await midEra(p, era); await shot(p, `principal-era${era}`); }
 await midEra(p, 4);
 await p.evaluate(() => { document.querySelector('#upgrades details').open = true; });
+// No desktop a loja rola por dentro da janela e a barra de tarefas é fixa: solta a altura e esconde a barra só para esta foto.
+const unlock = await p.addStyleTag({ content: '.game{height:auto!important}.shop .win-body{overflow:visible!important}.top{visibility:hidden}' });
 await (await p.$('.shop')).screenshot({ path: new URL('decisoes-anteriores-abertas.jpg', OUT).pathname, type: 'jpeg', quality: 82 });
+await unlock.evaluate(el => el.remove());
 shots.push('decisoes-anteriores-abertas');
 await p.click('#reset-btn'); await p.waitForTimeout(200); await shot(p, 'modal-recomecar');
 await p.click('#reset-no');
@@ -94,7 +97,9 @@ await p.context().close();
 p = await page(DESK, 'dark'); await midEra(p, 3); await shot(p, 'principal-era3-escuro');
 await ending(p, 'maquinas'); await shot(p, 'final-maquinas-escuro'); await p.context().close();
 p = await page(TABLET); await midEra(p, 3); await shot(p, 'principal-tablet'); await p.context().close();
-p = await page(PHONE); await midEra(p, 3); await shot(p, 'principal-celular'); await shot(p, 'principal-celular-pagina-inteira', { fullPage: true });
+p = await page(PHONE, 'light', { intro: true }); await p.waitForTimeout(400);
+await p.evaluate(() => document.activeElement?.blur()); await shot(p, 'abertura-celular');
+await p.click('#intro-ok'); await midEra(p, 3); await shot(p, 'principal-celular'); await shot(p, 'principal-celular-pagina-inteira', { fullPage: true });
 await ending(p, 'solarpunk'); await shot(p, 'final-celular'); await p.context().close();
 
 await browser.close(); server.close();

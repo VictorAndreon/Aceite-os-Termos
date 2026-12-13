@@ -1,24 +1,22 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { serve } from '../tools/serve.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 let server, browser, url;
 before(async () => {
-  server = createServer((req, res) => {
-    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-    res.end(readFileSync(new URL('../index.html', import.meta.url)));
-  });
-  await new Promise(r => server.listen(0, r));
-  url = `http://127.0.0.1:${server.address().port}/`;
+  ({ server, url } = await serve());
   browser = await chromium.launch();
 });
 after(async () => { await browser?.close(); server?.close(); });
 
-async function open(viewport = { width: 1280, height: 800 }) {
+// Quase todos os testes pulam a abertura (os termos de uso), que só aparece no primeiro acesso.
+const skipIntro = context => context.addInitScript(() => { try { localStorage.setItem('aceito-os-termos-intro', '1'); } catch {} });
+
+async function open(viewport = { width: 1280, height: 800 }, { intro = false } = {}) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+  if (!intro) await skipIntro(context);
   const page = await context.newPage();
   page.setDefaultTimeout(5000);
   const errors = [];
@@ -62,6 +60,7 @@ test('progress survives a reload', async () => {
 
 async function openWithSave(raw) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+  await skipIntro(context);
   await context.addInitScript(v => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('aceito-os-termos-v1', v); sessionStorage.setItem('seeded', '1'); } }, raw);
   const page = await context.newPage(); page.setDefaultTimeout(5000);
   const errors = []; page.on('pageerror', e => errors.push(e.message));
@@ -200,5 +199,64 @@ test('buying an upgrade with the keyboard keeps focus in the decisions section',
   await page.keyboard.press('Enter');
   assert.equal(await S(page, () => document.activeElement.id), 'upgrades-h');
   assert.deepEqual(await S(page, () => Object.keys(window.__game.state.upgrades)), ['r_ngram']);
+  await context.close();
+});
+
+test('the first visit opens the terms, and accepting them starts the game', async () => {
+  const { page, errors, context } = await open({ width: 1280, height: 800 }, { intro: true });
+  assert.equal(await page.isVisible('#intro'), true);
+  assert.equal(await S(page, () => document.activeElement.id), 'intro-ok');
+  assert.equal(await S(page, () => document.querySelector('main').inert), true);
+  await page.waitForTimeout(300);
+  assert.equal(await S(page, () => window.__game.state.time), 0, 'o jogo fica pausado atrás dos termos');
+  await page.click('#intro-ok');
+  assert.equal(await page.isVisible('#intro'), false);
+  assert.equal(await S(page, () => document.querySelector('main').inert), false);
+  await page.click('#click-btn');
+  assert.equal(await S(page, () => window.__game.state.money > 0), true);
+  await page.reload(); await page.waitForFunction(() => window.__game);
+  assert.equal(await page.isVisible('#intro'), false);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('the shop unlocks items as the company earns', async () => {
+  const { page, context } = await open();
+  assert.equal(await page.locator('#upgrades [data-upgrade-id]:visible').count(), 0);
+  assert.match(await page.textContent('#up-next'), /próxima decisão… 0%/);
+  assert.equal(await page.isVisible('[data-gen-id="notebook"]'), true);
+  assert.equal(await page.isVisible('[data-gen-id="porao"]'), false);
+  await S(page, () => { const g = window.__game; g.state.totalEarned = 150; g.render(); });
+  assert.equal(await page.isVisible('[data-upgrade-id="r_ngram"]'), true);
+  assert.equal(await page.isVisible('[data-upgrade-id="raspagem"]'), false);
+  assert.match(await page.textContent('#up-next'), /50%/);
+  await S(page, () => { const g = window.__game; g.state.totalEarned = 1e6; g.render(); });
+  assert.equal(await page.isVisible('#up-next'), false);
+  assert.equal(await page.isVisible('#gen-next'), false);
+  assert.equal(await page.isVisible('[data-gen-id="porao"]'), true);
+  await context.close();
+});
+
+test('after the first visit the game opens and saves offline', { timeout: 30000 }, async () => {
+  const { page, errors, context } = await open();
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  // A primeira visita não passa pelo service worker; recarrega para a página ficar sob controle dele.
+  await page.reload(); await page.waitForFunction(() => navigator.serviceWorker.controller && window.__game);
+  for (let i = 0; i < 5; i++) await page.click('#click-btn');
+  await S(page, () => window.__game.save());
+  const money = await S(page, () => window.__game.state.money);
+  assert.ok(money > 0);
+
+  await context.setOffline(true);
+  await page.reload(); await page.waitForFunction(() => window.__game);
+  const fonts = await S(page, async () => {
+    for (const f of ['22px VT323', '16px Archivo', '16px Newsreader']) await document.fonts.load(f).catch(() => {});
+    return [...document.fonts].filter(f => /VT323|Archivo|Newsreader/.test(f.family) && !/fallback/.test(f.family)).map(f => `${f.family}:${f.status}`);
+  });
+  assert.deepEqual(fonts, ['VT323:loaded', 'Archivo:loaded', 'Newsreader:loaded'], 'fontes vêm do cache');
+  assert.ok(await S(page, () => window.__game.state.money) >= money, 'o save continua lá');
+  await page.click('#click-btn');
+  assert.ok(await S(page, () => window.__game.state.money) > money, 'dá para jogar sem rede');
+  assert.deepEqual(errors, []);
   await context.close();
 });

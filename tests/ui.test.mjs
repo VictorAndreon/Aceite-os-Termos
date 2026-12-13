@@ -1,18 +1,12 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { serve } from '../tools/serve.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 let server, browser, url;
 before(async () => {
-  server = createServer((req, res) => {
-    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-    res.end(readFileSync(new URL('../index.html', import.meta.url)));
-  });
-  await new Promise(r => server.listen(0, r));
-  url = `http://127.0.0.1:${server.address().port}/`;
+  ({ server, url } = await serve());
   browser = await chromium.launch();
 });
 after(async () => { await browser?.close(); server?.close(); });
@@ -240,5 +234,29 @@ test('the shop unlocks items as the company earns', async () => {
   assert.equal(await page.isVisible('#up-next'), false);
   assert.equal(await page.isVisible('#gen-next'), false);
   assert.equal(await page.isVisible('[data-gen-id="porao"]'), true);
+  await context.close();
+});
+
+test('after the first visit the game opens and saves offline', { timeout: 30000 }, async () => {
+  const { page, errors, context } = await open();
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  // A primeira visita não passa pelo service worker; recarrega para a página ficar sob controle dele.
+  await page.reload(); await page.waitForFunction(() => navigator.serviceWorker.controller && window.__game);
+  for (let i = 0; i < 5; i++) await page.click('#click-btn');
+  await S(page, () => window.__game.save());
+  const money = await S(page, () => window.__game.state.money);
+  assert.ok(money > 0);
+
+  await context.setOffline(true);
+  await page.reload(); await page.waitForFunction(() => window.__game);
+  const fonts = await S(page, async () => {
+    for (const f of ['22px VT323', '16px Archivo', '16px Newsreader']) await document.fonts.load(f).catch(() => {});
+    return [...document.fonts].filter(f => /VT323|Archivo|Newsreader/.test(f.family) && !/fallback/.test(f.family)).map(f => `${f.family}:${f.status}`);
+  });
+  assert.deepEqual(fonts, ['VT323:loaded', 'Archivo:loaded', 'Newsreader:loaded'], 'fontes vêm do cache');
+  assert.ok(await S(page, () => window.__game.state.money) >= money, 'o save continua lá');
+  await page.click('#click-btn');
+  assert.ok(await S(page, () => window.__game.state.money) > money, 'dá para jogar sem rede');
+  assert.deepEqual(errors, []);
   await context.close();
 });

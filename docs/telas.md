@@ -212,7 +212,7 @@ Direção C, "desktop pixel". Valores exatos em `design/c-desktop-pixel/README.m
 --accent-tint, --accent-ink, --accent-solid, --on-accent: derivadas de --accent (barra de título, texto na cor da era, fundos cheios)
 ```
 
-- Fontes (Google Fonts): VT323 para números, títulos de janela e preços; Archivo para a interface; Newsreader para o jornal. Uma face reserva com `size-adjust` segura a largura da VT323 enquanto ela não carrega.
+- Fontes (servidas de `fonts/`, subset latin, para o jogo abrir offline): VT323 para números, títulos de janela e preços; Archivo para a interface; Newsreader para o jornal. Uma face reserva com `size-adjust` segura a largura da VT323 enquanto ela não carrega.
 - Sem cantos arredondados. Janelas com borda de 2px e sombra pontilhada deslocada 6px; botões chanfrados.
 - Papel de parede em pixel art (640×400, ampliado por um inteiro), inline como data URI no fim do `<style>`. Gerado por `design/c-desktop-pixel/generator/`.
 - Fundo do modal: pontilhado escuro.

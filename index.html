@@ -5,9 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aceito os Termos</title>
 <meta name="claude:search" content="Aceito os Termos é um jogo clicker satírico em que você dirige a Synergetix, uma startup de IA que cresce de um script de garagem até uma infraestrutura planetária. Você clica, compra servidores e toma decisões corporativas ambíguas enquanto um jornal comenta as consequências. Cada caminho leva a um final diferente: solarpunk, tecnofeudalismo, era das máquinas e outros. Lembra jogos incrementais e idle.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323&family=Archivo:wght@400;600;800&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FFF8EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1830" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aceito">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fontes servidas junto com o jogo (subset latin), para funcionar offline. */
+@font-face{font-family:VT323;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/vt323-latin.woff2) format("woff2")}
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url(fonts/archivo-latin.woff2) format("woff2")}
+@font-face{font-family:Newsreader;font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/newsreader-latin.woff2) format("woff2")}
+</style>
 <style>
 /* VOICE: sátira seca de big tech; a interface se leva a sério, o jornal ri dela.
    IDEA: a SYN é um computador velho: cada parte do jogo é uma janela numa área de trabalho em pixel art.
@@ -1220,6 +1232,13 @@ if (!introSeen() && !state.totalEarned && !state.ending) $('intro').hidden = fal
 render(true);
 if (!$('intro').hidden) { syncInert(); $('intro-ok').focus({ preventScroll: true }); }
 }
+</script>
+<script id="pwa">
+// Instala o service worker (jogo offline) e pede para o navegador não apagar o save.
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+try { navigator.storage?.persist?.().catch(() => {}); } catch {}
 </script>
 </body>
 </html>

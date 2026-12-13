@@ -36,11 +36,12 @@ Trabalhe numa branch nova, não na main.
 
 ## Mapa de telas
 
-O jogo tem uma tela principal e duas janelas modais.
+O jogo tem uma tela principal e três janelas modais.
 
 | Tela | O que é | Elemento raiz |
 |---|---|---|
 | Principal | Onde o jogo acontece. Cabeçalho mais três colunas | `header.top` + `main.game` |
+| Abertura | Os "termos de uso" do primeiro acesso: explica o jogo em cinco cláusulas | `#intro` |
 | Recomeçar | Confirma apagar o progresso | `#reset-dialog` |
 | Final | Desfecho da partida: texto, gráfico da trajetória e o que mais pesou | `#ending` |
 
@@ -62,8 +63,8 @@ O núcleo, a loja e o jornal são janelas (`.win`) com barra de título decorati
 
 **Loja (`section.shop`)**
 - Título "Decisões" (`#upgrades-h`, recebe foco depois de uma compra).
-- `#upgrades`: decisões da era atual numa `.list`. As de eras anteriores ainda não compradas ficam num `<details>` fechado, "Decisões de eras anteriores (N)". Se a era não tem decisão nova: `<p class="empty">Nenhuma decisão nova nesta era. Por enquanto.</p>`.
-- Título "Infraestrutura" e `#generators`: os geradores (notebook, porão, rack…). A lista só cresce, nunca é recriada.
+- `#upgrades`: decisões da era atual numa `.list`, mais o aviso `#up-next` (veja "Liberação aos poucos"). As de eras anteriores ainda não compradas ficam num `<details>` fechado, "Decisões de eras anteriores (N)". Se a era não tem decisão nova: `<p class="empty">Nenhuma decisão nova nesta era. Por enquanto.</p>`.
+- Título "Infraestrutura" e `#generators`: os geradores (notebook, porão, rack…). A lista só cresce, nunca é recriada. Logo abaixo, o aviso `#gen-next`.
 
 **Jornal (`section.paper`)**
 - "O Diário do Amanhã": cabeçalho de jornal em serifa (`.masthead`), linha de edição (`#dateline`) e o feed `#feed`.
@@ -72,6 +73,13 @@ O núcleo, a loja e o jornal são janelas (`.win`) com barra de título decorati
   - `k-incident`: incidente. O rótulo vira um selo com fundo na cor da era.
   - `k-era`: virada de era. O texto vai grande e na cor da era.
 - O item mais novo fica em cima e entra com uma animação curta.
+
+### Abertura (`#intro`)
+
+Janela `termos_de_uso_v47.pdf`, no primeiro acesso, antes de qualquer coisa. Rótulo "termos de uso · versão 47", título "Bem-vindo à Synergetix", um parágrafo curto e cinco cláusulas numeradas (`ol.terms`): clicar, comprar infraestrutura, decisões que aparecem com o faturamento, o jornal e os seis finais. Fecha só pelo botão `#intro-ok` "Aceito os termos" (ou Esc); a letra miúda embaixo diz "Ninguém leu."
+
+- Aparece quando não há a chave `aceito-os-termos-intro` no `localStorage`, o save nunca faturou nada (`totalEarned` zero) e não há final. Quem já tem partida salva não vê.
+- Aceitar grava a chave e põe o foco no chip. Enquanto ela está aberta, o tempo do jogo fica parado e o resto da tela recebe `inert`.
 
 ### Recomeçar (`#reset-dialog`)
 
@@ -127,7 +135,14 @@ O final vira uma área de trabalho própria, com três janelas (`final.txt`, `tr
 
 **Movimento.** Com `prefers-reduced-motion`, o olho e o feed não animam.
 
-**Estado vazio.** No começo do jogo o feed está vazio e a infraestrutura mostra o notebook e o servidor do porão (os dois são da era 1; veja `principal-inicio.jpg`).
+**Liberação aos poucos.** A loja não mostra tudo de uma vez. Um card aparece quando o faturamento acumulado da partida (`totalEarned`, ou o dinheiro em caixa, o que for maior) chega ao preço dele, e não some mais, mesmo que o dinheiro caia depois de uma compra.
+- Geradores: o primeiro (notebook) aparece sempre; os outros, pela regra acima ou quando você já tem pelo menos um.
+- Decisões: só as da era atual seguem a regra. As de eras anteriores, no `<details>`, aparecem todas.
+- Os cards ainda escondidos ficam no DOM com o atributo `hidden` (a regra `.item[hidden]{display:none}` precisa ficar no CSS).
+- Abaixo de cada lista, um aviso tracejado com cadeado (`p.next`, ids `#up-next` e `#gen-next`) diz "Liberando próxima decisão… N%" ou "Liberando infraestrutura… N%", com uma barra. N é o faturamento sobre o preço do próximo card escondido, travado em 99. Some quando não há mais nada escondido.
+- Da era 3 em diante, o faturamento já passou do preço de tudo, então a loja da era aparece inteira de uma vez.
+
+**Estado vazio.** No começo do jogo o feed está vazio, nenhuma decisão aparece (só o aviso em 0%) e a infraestrutura mostra só o notebook, com o aviso embaixo (veja `principal-inicio.jpg`).
 
 ## Contrato com o JavaScript
 
@@ -137,7 +152,7 @@ Precisa continuar existindo:
 
 **Ids que o JS lê ou escreve**
 
-`capacity`, `click-btn`, `click-hint`, `dateline`, `ending`, `ending-influences`, `ending-plot`, `ending-text`, `ending-title`, `era-name`, `era-tag`, `feed`, `generators`, `lid-path`, `lid-shape`, `money`, `rate`, `reset-btn`, `reset-dialog`, `reset-no`, `reset-yes`, `restart-btn`, `upgrades`, `upgrades-h`.
+`capacity`, `click-btn`, `click-hint`, `dateline`, `ending`, `ending-influences`, `ending-plot`, `ending-text`, `ending-title`, `era-name`, `era-tag`, `feed`, `gen-next`, `generators`, `intro`, `intro-ok`, `lid-path`, `lid-shape`, `money`, `rate`, `reset-btn`, `reset-dialog`, `reset-no`, `reset-yes`, `restart-btn`, `up-next`, `upgrades`, `upgrades-h`.
 
 Também: `#pin` e `#lid` (usados dentro do próprio SVG do olho) e os três `<script id="content|engine|ui">` (os testes extraem os dois primeiros pelo id).
 
@@ -148,6 +163,7 @@ Também: `#pin` e `#lid` (usados dentro do próprio SVG do olho) e os três `<sc
 - `.card` dentro de `#ending`: o JS zera o `scrollTop` dele ao abrir o final. Quem rola no celular tem que ser esse elemento.
 - `#click-btn.pulse`: classe do clique.
 - `#upgrades details`: o JS lembra se estava aberto.
+- `.item[hidden]` e `.next[hidden]`: cards e avisos escondidos pela liberação aos poucos. O JS escreve o texto no primeiro filho de `.next` e a porcentagem em `--p`, que a barra (`.next i b`) usa como largura. `#up-next` é recriado com o resto de `#upgrades`; `#gen-next` é estático.
 - `data-era` e `data-ending` no `<html>`: o JS escreve a era atual a cada render e o id do final ao mostrar o final (e apaga ao recomeçar). O CSS usa os dois para escolher papel de parede, ícones e paletas.
 
 **HTML gerado pelo JS** (templates `genCard` e `upCard` no script `ui`)
@@ -207,7 +223,9 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 
 | Arquivo | Tela | Viewport |
 |---|---|---|
-| `principal-inicio.jpg` | Primeiro acesso, feed vazio | 1280×800 |
+| `abertura.jpg` | Abertura (termos de uso) no primeiro acesso | 1280×800 |
+| `abertura-celular.jpg` | Abertura no celular | 390×844 |
+| `principal-inicio.jpg` | Logo depois de aceitar: loja só com o notebook e os avisos | 1280×800 |
 | `principal-era1.jpg` … `principal-era5.jpg` | Meio de cada era | 1280×800 |
 | `principal-era3-escuro.jpg` | Era 3 no tema escuro | 1280×800 |
 | `principal-tablet.jpg` | Era 3, layout de duas colunas | 820×1180 |
@@ -221,6 +239,7 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 
 ### Principal
 
+![Abertura](telas/abertura.jpg)
 ![Primeiro acesso](telas/principal-inicio.jpg)
 ![Era 1](telas/principal-era1.jpg)
 ![Era 2](telas/principal-era2.jpg)
@@ -230,7 +249,7 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 ![Era 3, tema escuro](telas/principal-era3-escuro.jpg)
 ![Tablet](telas/principal-tablet.jpg)
 
-<img src="telas/principal-celular.jpg" alt="Celular" width="320"> <img src="telas/decisoes-anteriores-abertas.jpg" alt="Loja com decisões anteriores abertas" width="320">
+<img src="telas/abertura-celular.jpg" alt="Abertura no celular" width="320"> <img src="telas/principal-celular.jpg" alt="Celular" width="320"> <img src="telas/decisoes-anteriores-abertas.jpg" alt="Loja com decisões anteriores abertas" width="320">
 
 ### Modais
 
@@ -255,4 +274,4 @@ node tools/screenshots.mjs
 node --test
 ```
 
-O primeiro reescreve todas as imagens de `docs/telas/` a partir do `index.html` atual (precisa do Playwright com Chromium). O segundo roda os 65 testes; os 15 de interface (`tests/ui.test.mjs`) pegam a maior parte do que um redesign quebra: clique, compra, modais, foco, final no celular e rolagem horizontal em 360px.
+O primeiro reescreve todas as imagens de `docs/telas/` a partir do `index.html` atual (precisa do Playwright com Chromium). O segundo roda os 67 testes; os 17 de interface (`tests/ui.test.mjs`) pegam a maior parte do que um redesign quebra: abertura, liberação aos poucos, clique, compra, modais, foco, final no celular e rolagem horizontal em 360px.

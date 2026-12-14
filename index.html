@@ -225,6 +225,8 @@ button{font:inherit;color:inherit}
 #ending h2{margin:0 0 14px;font:var(--end-h,400 52px/.95 var(--vt));text-wrap:balance}
 #ending-text{font:400 15px/1.55 var(--ar);max-width:65ch}
 #ending-text p{margin:0 0 12px}
+#ending-tally{margin:0 0 14px;font:400 22px/1.15 var(--vt);color:var(--accent-ink)}
+#ending-tally:empty{display:none}
 .end-final .row{margin-top:6px}
 #ending-plot{display:block;width:100%;height:auto;shape-rendering:crispEdges}
 #ending-plot>rect:first-child{rx:0}
@@ -372,7 +374,9 @@ button{font:inherit;color:inherit}
       <ol class="terms">
         <li>Clique no chip para responder prompts. Cada resposta rende dinheiro.</li>
         <li>Dinheiro compra infraestrutura, que responde prompts sozinha.</li>
+        <li>As decisões vão aparecendo conforme a SYN fatura. Umas mudam a empresa; outras, o mundo. Não diremos quais.</li>
         <li>O jornal publica as consequências. Ninguém é obrigado a ler.</li>
+        <li>A partida termina em um de seis finais. A Synergetix não se responsabiliza por nenhum deles.</li>
       </ol>
       <div class="row"><button id="intro-ok" class="bevel solid">Aceito os termos</button></div>
       <p class="fine">Ao aceitar, você declara que leu tudo. Ninguém leu.</p>
@@ -425,9 +429,10 @@ button{font:inherit;color:inherit}
     <section class="win end-final">
       <div class="tb" aria-hidden="true"><i class="tb-ic" style="--ic:var(--ic-nota)"></i><span>final.txt</span><b></b><b></b></div>
       <div class="win-body">
-        <p class="kicker">Final</p>
+        <p class="kicker">Final · um de seis</p>
         <h2 id="ending-title"></h2>
         <div id="ending-text"></div>
+        <p id="ending-tally"></p>
         <div class="row"><button id="restart-btn" class="bevel solid">Jogar de novo</button></div>
       </div>
     </section>
@@ -889,6 +894,12 @@ function topInfluences(state, content, n = 5) {
     .slice(0, n);
 }
 
+// Decisões que mexem nos eixos (sem pesquisa, desligamento e o lançamento), das eras que já apareceram.
+function decisionTally(state, content) {
+  const offered = content.upgrades.filter(u => u.era <= state.era && !u.shutdown && !u.ending && (u.axes.control || u.axes.autonomy));
+  return { accepted: offered.filter(u => state.upgrades[u.id]).length, offered: offered.length };
+}
+
 function setEnding(state, ending) {
   state.ending = ending;
   pushTrajectory(state);
@@ -979,7 +990,7 @@ function deserialize(str, content) {
 globalThis.Engine = {
   K, makeRng, newState, formatMoney, formatParams, generatorCost, generatorRate, productionPerSecond,
   clickValue, click, visibleGenerators, buyGenerator, serialize, deserialize,
-  quadrantOf, availableUpgrades, buyUpgrade, tick, pickHeadline, topInfluences,
+  quadrantOf, availableUpgrades, buyUpgrade, tick, pickHeadline, topInfluences, decisionTally,
 };
 }
 </script>
@@ -1158,6 +1169,11 @@ function showEnding() {
   const e = C.endings[state.ending];
   $('ending-title').textContent = e.title;
   $('ending-text').innerHTML = e.text.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('');
+  const { accepted, offered } = E.decisionTally(state, C);
+  $('ending-tally').textContent = !offered ? ''
+    : accepted === offered ? `Você aceitou todas as ${offered} decisões que apareceram. Ninguém leu.`
+    : accepted === 0 ? `Você recusou todas as ${offered} decisões que apareceram. Também é uma decisão.`
+    : `Você aceitou ${accepted} das ${offered} decisões que apareceram.`;
   drawPlot();
   const inf = E.topInfluences(state, C, 5);
   const bought = C.upgrades.filter(u => state.upgrades[u.id]).reduce((t, u) => t + u.axes.autonomy, 0);

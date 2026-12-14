@@ -85,3 +85,10 @@ test('old saves with boolean seen flags still pick headlines', () => {
   const q = Engine.newState(FIX); q.seen = { h1: true };
   assert.equal(Engine.pickHeadline(q, FIX, Engine.makeRng(1)).id, 'h1');
 });
+
+test('decisionTally counts only decisions that move the axes, up to the current era', () => {
+  const s = Engine.newState(FIX);
+  assert.deepEqual(Engine.decisionTally(s, FIX), { accepted: 0, offered: 3 });
+  Object.assign(s.upgrades, { m1: true, r1: true, sd1: true });
+  assert.deepEqual(Engine.decisionTally(s, FIX), { accepted: 1, offered: 3 });
+});

@@ -139,6 +139,40 @@ test('buying the final upgrade shows the ending', async () => {
   await context.close();
 });
 
+test('the terms warn about decisions and the six endings without saying which', async () => {
+  const { page, context } = await open({ width: 1280, height: 800 }, { intro: true });
+  const terms = await page.locator('#intro ol.terms li').allTextContents();
+  assert.equal(terms.length, 5);
+  assert.match(terms.join(' '), /decisões.*Não diremos quais/);
+  assert.match(terms.join(' '), /seis finais/);
+  await context.close();
+});
+
+test('the ending says it is one of six and how many decisions were accepted', async () => {
+  const { page, context } = await open();
+  const tally = async ids => {
+    await page.evaluate(ids => {
+      const g = window.__game, C = g.CONTENT;
+      g.state.ending = null;
+      Object.assign(g.state, { era: 5, money: 1e30, capacity: 1e14, upgrades: {} });
+      const moral = C.upgrades.filter(u => !u.shutdown && !u.ending && (u.axes.control || u.axes.autonomy));
+      for (const u of ids === 'all' ? moral : moral.slice(0, ids)) g.state.upgrades[u.id] = true;
+      g.render(true);
+    }, ids);
+    await page.waitForTimeout(450); // a loja ignora compras a menos de 400 ms da anterior (trava de clique duplo)
+    await page.click('[data-upgrade-id="lancar_vinf"]');
+    await page.waitForSelector('#ending', { state: 'visible' });
+    return (await page.textContent('#ending-tally')).trim();
+  };
+  assert.equal(await tally('all'), 'Você aceitou todas as 28 decisões que apareceram. Ninguém leu.');
+  assert.match(await page.textContent('#ending .kicker'), /um de seis/);
+  await page.click('#restart-btn');
+  assert.equal(await tally(17), 'Você aceitou 17 das 28 decisões que apareceram.');
+  await page.click('#restart-btn');
+  assert.equal(await tally(0), 'Você recusou todas as 28 decisões que apareceram. Também é uma decisão.');
+  await context.close();
+});
+
 test('fits a 360px phone without horizontal scroll', async () => {
   const { page, context } = await open({ width: 360, height: 740 });
   assert.ok(await S(page, () => document.documentElement.scrollWidth) <= 360);

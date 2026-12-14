@@ -1,18 +1,13 @@
 // Gera as screenshots de referência de docs/telas/ (todas as telas e estados do jogo).
 // Uso: node tools/screenshots.mjs   (precisa de Playwright com Chromium)
-import { createServer } from 'node:http';
-import { readFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { serve } from './serve.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const OUT = new URL('../docs/telas/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
-const server = createServer((_, res) => {
-  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-  res.end(readFileSync(new URL('../index.html', import.meta.url)));
-});
-await new Promise(r => server.listen(0, r));
-const url = `http://127.0.0.1:${server.address().port}/`;
+const { server, url } = await serve();
 const browser = await chromium.launch();
 
 const DESK = { width: 1280, height: 800 }, TABLET = { width: 820, height: 1180 }, PHONE = { width: 390, height: 844 };

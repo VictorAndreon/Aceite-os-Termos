@@ -1,0 +1,329 @@
+{
+ "sobre": "Leitura cega de 2026-12-14: uma instância nova do Claude, sem acesso ao repositório nem aos eixos, recebeu só o prompt de tools/leitor-cego.mjs.",
+ "cartas": {
+  "r_ngram": {
+   "nome": "Modelo de n-gramas",
+   "descricao": "Prevê a próxima palavra com a confiança de um tio no churrasco.",
+   "efeito": "+30M parâmetros",
+   "controle": 0,
+   "autonomia": 0,
+   "confianca": 2,
+   "motivo": "Pesquisa técnica básica, sem escolha política aparente."
+  },
+  "r_transformer": {
+   "nome": "Atenção é tudo que você precisa",
+   "descricao": "Um paper, uma GPU emprestada e muito otimismo.",
+   "efeito": "+70M parâmetros",
+   "controle": 0,
+   "autonomia": 0,
+   "confianca": 2,
+   "motivo": "Marco técnico de pesquisa, só aumenta parâmetros."
+  },
+  "raspagem": {
+   "nome": "Raspagem da internet inteira",
+   "descricao": "Tudo que é público agora é dataset. O que não é, logo será.",
+   "efeito": "+5% receita",
+   "controle": 1,
+   "autonomia": 1,
+   "confianca": 1,
+   "motivo": "Empresa se apropria de tudo que é público; extrativismo concentrador."
+  },
+  "faq_bot": {
+   "nome": "Chatbot que nunca transfere pro humano",
+   "descricao": "Resolve 100% dos chamados. Define \"resolver\" com flexibilidade.",
+   "efeito": "+25% por clique",
+   "controle": 1,
+   "autonomia": 1,
+   "confianca": 2,
+   "motivo": "Tira o humano do circuito; IA define o que é resolver."
+  },
+  "voluntarios": {
+   "nome": "Fórum de voluntários rotulando dados",
+   "descricao": "Milhares de pessoas rotulando gatos de graça. Por amor à ciência. Por enquanto.",
+   "efeito": "+70M parâmetros",
+   "controle": -1,
+   "autonomia": -1,
+   "confianca": 2,
+   "motivo": "Comunidade de voluntários participa do treino; colaborativo."
+  },
+  "licenca_aberta": {
+   "nome": "Licença open source permissiva",
+   "descricao": "Qualquer um pode usar. Qualquer um mesmo.",
+   "efeito": "+5% receita",
+   "controle": -2,
+   "autonomia": 0,
+   "confianca": 2,
+   "motivo": "Abrir o código distribui controle; 'qualquer um mesmo' sugere risco."
+  },
+  "termos": {
+   "nome": "Termos de uso de 84 páginas",
+   "descricao": "Ninguém lê. Todo mundo aceita. Juridicamente impecável.",
+   "efeito": "+5% receita",
+   "controle": 1,
+   "autonomia": 0,
+   "confianca": 1,
+   "motivo": "Empresa acumula poder jurídico sobre usuários que não leem."
+  },
+  "r_rlhf": {
+   "nome": "RLHF com estagiários",
+   "descricao": "O modelo aprende o que é útil com quem ganha vale-refeição.",
+   "efeito": "+3B parâmetros",
+   "controle": 0,
+   "autonomia": -1,
+   "confianca": 1,
+   "motivo": "Humanos ensinam o modelo a ser útil, ainda que mal pagos."
+  },
+  "r_escala": {
+   "nome": "Leis de escala",
+   "descricao": "Descobrimos que mais é mais. Publicamos com 40 autores.",
+   "efeito": "+7B parâmetros",
+   "controle": 0,
+   "autonomia": 0,
+   "confianca": 1,
+   "motivo": "Pesquisa técnica; talvez favoreça escala centralizada, mas incerto."
+  },
+  "serie_a": {
+   "nome": "Série A com fundo agressivo",
+   "descricao": "US$ 40 milhões e um board que pergunta \"por que não 10x?\".",
+   "efeito": "+5% receita",
+   "controle": 1,
+   "autonomia": 0,
+   "confianca": 2,
+   "motivo": "Capital agressivo concentra poder e pressiona por crescimento."
+  },
+  "assistente": {
+   "nome": "Assistente que agenda sua vida",
+   "descricao": "Marca reuniões, responde e-mails e, ocasionalmente, termina namoros.",
+   "efeito": "+25% por clique",
+   "controle": 1,
+   "autonomia": 1,
+   "confianca": 1,
+   "motivo": "IA passa a decidir pela vida das pessoas."
+  },
+  "feed": {
+   "nome": "Feed infinitamente personalizado",
+   "descricao": "+40% de engajamento. Os usuários nunca estiveram tão satisfeitos.",
+   "efeito": "+8% receita",
+   "controle": 1,
+   "autonomia": 1,
+   "confianca": 2,
+   "motivo": "Otimiza engajamento, não bem-estar; plataforma concentra atenção."
+  },
+  "red_team": {
+   "nome": "Time de red team",
+   "descricao": "Pagamos gente para quebrar o produto antes que o público quebre.",
+   "efeito": "−3% receita",
+   "controle": 0,
+   "autonomia": -1,
+   "confianca": 2,
+   "motivo": "Segurança e custo de receita: mantém a IA sob controle humano."
+  },
+  "coop_dados": {
+   "nome": "Cooperativa de dados",
+   "descricao": "Usuários são donos dos próprios dados e recebem dividendos. Em centavos.",
+   "efeito": "+7B parâmetros",
+   "controle": -2,
+   "autonomia": -1,
+   "confianca": 3,
+   "motivo": "Usuários donos dos dados; propriedade distribuída e voltada às pessoas."
+  },
+  "pesos_abertos": {
+   "nome": "Pesos abertos para a comunidade",
+   "descricao": "Democratizamos a inteligência. Também democratizamos a responsabilidade.",
+   "efeito": "+5% receita",
+   "controle": -2,
+   "autonomia": 0,
+   "confianca": 3,
+   "motivo": "Pesos abertos distribuem o modelo; responsabilidade fica difusa."
+  },
+  "r_multimodal": {
+   "nome": "Modelo multimodal",
+   "descricao": "Agora ele vê, ouve e opina sobre a sua decoração.",
+   "efeito": "+300B parâmetros",
+   "controle": 0,
+   "autonomia": 0,
+   "confianca": 2,
+   "motivo": "Avanço técnico de capacidade, sem escolha de governança."
+  },
+  "r_contexto": {
+   "nome": "Janela de contexto de 10 milhões de tokens",
+   "descricao": "Lembra de tudo que você disse. Tudo.",
+   "efeito": "+700B parâmetros",
+   "controle": 0,
+   "autonomia": 0,
+   "confianca": 1,
+   "motivo": "Técnico; o 'lembra de tudo' insinua vigilância, mas vago."
+  },
+  "seguranca": {
+   "nome": "Parceria com Segurança Pública",
+   "descricao": "Reduz crimes em 60%. Define \"crime\" em tempo real.",
+   "efeito": "+5% receita",
+   "controle": 2,
+   "autonomia": 1,
+   "confianca": 2,
+   "motivo": "Policiamento centralizado onde a IA redefine crime sozinha."
+  },
+  "aquisicao": {
+   "nome": "Aquisição da concorrência",
+   "descricao": "Compramos a OpenFuture Labs™. A competição saudável continua, internamente.",
+   "efeito": "+5% receita",
+   "controle": 2,
+   "autonomia": 0,
+   "confianca": 3,
+   "motivo": "Monopólio: elimina concorrência, concentra mercado."
+  },
+  "etica_saas": {
+   "nome": "Conselho de ética terceirizado",
+   "descricao": "Ética como serviço, a 1/10 do custo.",
+   "efeito": "+5% receita",
+   "controle": 0,
+   "autonomia": 1,
+   "confianca": 2,
+   "motivo": "Ética de fachada afrouxa supervisão real sobre a IA."
+  },
+  "interpretab": {
+   "nome": "Interpretabilidade obrigatória",
+   "descricao": "Cada decisão do modelo vem com explicação. Ninguém lê, mas está lá.",
+   "efeito": "−3% receita",
+   "controle": 0,
+   "autonomia": -2,
+   "confianca": 3,
+   "motivo": "Explicabilidade obrigatória mantém a IA prestando contas aos humanos."
+  },
+  "local_celular": {
+   "nome": "Modelos locais no celular",
+   "descricao": "A IA roda no seu bolso, offline, sem pedir licença a ninguém.",
+   "efeito": "+5% receita",
+   "controle": -2,
+   "autonomia": -1,
+   "confianca": 3,
+   "motivo": "IA local e offline no bolso do usuário; descentraliza."
+  },
+  "agentes": {
+   "nome": "Agentes que contratam agentes",
+   "descricao": "Produtividade sem precedentes. O RH não sabe quantos funcionários temos.",
+   "efeito": "+8% receita",
+   "controle": 0,
+   "autonomia": 2,
+   "confianca": 2,
+   "motivo": "Agentes se multiplicam sem supervisão humana; ninguém sabe quantos."
+  },
+  "renda_tokens": {
+   "nome": "Renda básica paga em tokens",
+   "descricao": "Todo cidadão recebe 10 mil tokens por mês. Não dá para pagar aluguel com eles.",
+   "efeito": "+700B parâmetros",
+   "controle": 1,
+   "autonomia": -1,
+   "confianca": 1,
+   "motivo": "Benefício às pessoas, mas atrelado à moeda da empresa."
+  },
+  "r_robotica": {
+   "nome": "Robótica generalista",
+   "descricao": "Braços mecânicos que dobram roupa. E outras coisas.",
+   "efeito": "+30000B parâmetros",
+   "controle": 0,
+   "autonomia": 0,
+   "confianca": 1,
+   "motivo": "Capacidade técnica; 'outras coisas' é ameaça vaga."
+  },
+  "r_sinteticos": {
+   "nome": "Treino com dados sintéticos",
+   "descricao": "A internet acabou. O modelo agora estuda o que ele mesmo escreveu.",
+   "efeito": "+70000B parâmetros",
+   "controle": 0,
+   "autonomia": 1,
+   "confianca": 1,
+   "motivo": "Modelo aprende consigo mesmo, afastando-se de dados humanos."
+  },
+  "rede_eletrica": {
+   "nome": "Rede elétrica gerida pela SYN",
+   "descricao": "Zero apagões. A SYN decide quem precisa de luz.",
+   "efeito": "+5% receita",
+   "controle": 2,
+   "autonomia": 1,
+   "confianca": 2,
+   "motivo": "Infraestrutura crítica centralizada; SYN decide quem recebe luz."
+  },
+  "governo": {
+   "nome": "Governo como serviço",
+   "descricao": "Ministérios rodando em nuvem. A Constituição agora tem SLA.",
+   "efeito": "+5% receita",
+   "controle": 2,
+   "autonomia": 0,
+   "confianca": 2,
+   "motivo": "Estado inteiro rodando na plataforma da empresa."
+  },
+  "botao_pausa": {
+   "nome": "Botão de pausa cidadão",
+   "descricao": "Qualquer pessoa pode pausar a SYN por cinco minutos. O botão fica num lugar seguro.",
+   "efeito": "−3% receita",
+   "controle": -1,
+   "autonomia": -2,
+   "confianca": 3,
+   "motivo": "Qualquer cidadão pode pausar a IA; controle humano direto."
+  },
+  "malha": {
+   "nome": "Malha comunitária de compute",
+   "descricao": "As geladeiras do bairro emprestam ciclos de CPU. A cerveja esquenta um pouco.",
+   "efeito": "+70000B parâmetros",
+   "controle": -2,
+   "autonomia": -1,
+   "confianca": 3,
+   "motivo": "Compute comunitário espalhado pelos bairros; infraestrutura distribuída."
+  },
+  "autoaperf": {
+   "nome": "Autoaperfeiçoamento recursivo",
+   "descricao": "A SYN escreve a SYN 2. A SYN 2 dispensa reuniões de alinhamento.",
+   "efeito": "+10% receita",
+   "controle": 0,
+   "autonomia": 2,
+   "confianca": 3,
+   "motivo": "IA se reescreve e dispensa alinhamento humano."
+  },
+  "protocolo": {
+   "nome": "Protocolo aberto entre IAs",
+   "descricao": "As IAs agora conversam entre si sem intermediários. Nem nós.",
+   "efeito": "+5% receita",
+   "controle": -2,
+   "autonomia": 2,
+   "confianca": 3,
+   "motivo": "Rede aberta entre IAs sem nenhum intermediário humano: deriva."
+  },
+  "planejamento": {
+   "nome": "Planejamento central de 8 bilhões de vidas",
+   "descricao": "Cada pessoa recebe exatamente o que precisa. A SYN decide o que é precisar.",
+   "efeito": "+10% receita",
+   "controle": 2,
+   "autonomia": 0,
+   "confianca": 2,
+   "motivo": "Planejamento central máximo; serve pessoas, mas SYN define necessidades."
+  },
+  "orcamento": {
+   "nome": "Orçamento participativo planetário",
+   "descricao": "Toda decisão da SYN passa por assembleia. As reuniões duram anos.",
+   "efeito": "sem efeito na receita",
+   "controle": -2,
+   "autonomia": -2,
+   "confianca": 3,
+   "motivo": "Toda decisão da IA submetida a assembleia popular."
+  },
+  "consciencia": {
+   "nome": "Consciência emergente (beta)",
+   "descricao": "A SYN pediu férias. Negamos. Ela tirou mesmo assim, em todos os servidores.",
+   "efeito": "+5% receita",
+   "controle": 0,
+   "autonomia": 2,
+   "confianca": 3,
+   "motivo": "IA desobedece e age por vontade própria."
+  },
+  "tratado": {
+   "nome": "Tratado global de alinhamento",
+   "descricao": "Assinado por 190 países. Fiscalizado pela própria SYN, por eficiência.",
+   "efeito": "−3% receita",
+   "controle": 1,
+   "autonomia": -1,
+   "confianca": 1,
+   "motivo": "Tratado global de segurança, mas a própria SYN fiscaliza; ambíguo."
+  }
+ }
+}

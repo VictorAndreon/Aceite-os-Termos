@@ -13,7 +13,20 @@ export const POLICIES = {
   deriva: u => base(u, u.axes.control <= 0 && !hurtsProd(u)),
   saas: (u, s) => base(u, norm({ control: s.axes.control + u.axes.control, autonomy: s.axes.autonomy + u.axes.autonomy }) < norm(s.axes)),
   desligamento: u => u.shutdown || base(u, !hurtsProd(u)),
+  // Quem não lê: aceita tudo que aparece (menos apertar o botão de desligar).
+  tudo: u => !u.shutdown,
 };
+
+// Bots leitores: decidem só pelo que o jogador vê, pela leitura cega das cartas (tests/leitura-cega.json),
+// nunca pelos eixos. Compram o que a leitura diz que não atrapalha o alvo; no SaaS, só o que pareceu neutro.
+// Carta que só dá parâmetros e cuja leitura é chute, compram: sem ela não se sobe de era.
+export const ALVOS = { solarpunk: [-1, -1], tecnofeudal: [1, -1], maquinas: [1, 1], deriva: [-1, 1], saas: [0, 0] };
+const coerente = (l, [tc, ta]) => (tc === 0 && ta === 0
+  ? l.controle === 0 && l.autonomia === 0
+  : l.controle * tc >= 0 && l.autonomia * ta >= 0);
+const soParametros = u => !u.effects.prodMult && !u.effects.clickMult && !!u.effects.capacity;
+export const leitor = (alvo, leitura) => u => !u.shutdown && (u.ending === 'auto'
+  || coerente(leitura[u.id], ALVOS[alvo]) || (soParametros(u) && leitura[u.id].confianca === 1));
 
 export function simulate({ Engine, CONTENT, policy, clicksPerSecond = 3, maxSeconds = 7200, seed = 1, log, minHorizon = 120 }) {
   const s = Engine.newState(CONTENT); const rng = Engine.makeRng(seed);

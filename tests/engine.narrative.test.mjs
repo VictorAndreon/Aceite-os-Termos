@@ -107,3 +107,22 @@ test('decisionTally counts only decisions that move the axes, up to the current 
   Object.assign(s.upgrades, { m1: true, r1: true, sd1: true });
   assert.deepEqual(Engine.decisionTally(s, FIX), { accepted: 1, offered: 3 });
 });
+
+test('when only reprints are left the paper slows down to one every 45-75s', () => {
+  const p = Engine.newState(FIX); p.seen = { h1: 0 }; p.time = 1000; p.nextHeadlineAt = 1000.5;
+  const ev = Engine.tick(p, FIX, 1, () => 0.5);
+  assert.equal(ev.find(e => e.type === 'headline')?.text, 'h1');
+  const gap = p.nextHeadlineAt - p.time;
+  assert.ok(gap >= 45 && gap <= 75, `gap ${gap}`);
+  const fresh = Engine.newState(FIX); fresh.time = 1000; fresh.nextHeadlineAt = 1000.5;
+  Engine.tick(fresh, FIX, 1, () => 0.5);
+  assert.ok(fresh.nextHeadlineAt - fresh.time <= 25, 'inédita mantém o ritmo normal');
+});
+
+test('a purchase headline is not held back by the reprint pace', () => {
+  const p = Engine.newState(FIX); p.seen = { h1: 0, h4: 0 }; p.time = 1000; p.nextHeadlineAt = 1000.5;
+  p.money = 100; p.upgrades.m1 = true; Engine.buyUpgrade(p, FIX, 'c1'); // h_c1a sai 30 s depois
+  const ev = Engine.tick(p, FIX, 1, () => 0.5);
+  assert.ok(['h1', 'h4'].includes(ev.find(e => e.type === 'headline')?.text), 'saiu uma reprise');
+  assert.ok(p.nextHeadlineAt <= 1030, `próxima em ${p.nextHeadlineAt}`);
+});

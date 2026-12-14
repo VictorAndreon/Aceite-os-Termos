@@ -53,6 +53,6 @@ test('the paper rarely repeats for a player who buys everything, and never withi
       return ev;
     } };
     simulate({ Engine: E, CONTENT, policy: u => !u.shutdown, clicksPerSecond: 1, seed });
-    assert.ok(rep / n <= 0.15, `seed ${seed}: ${rep}/${n} repetidas`);
+    assert.ok(rep / n <= 0.12, `seed ${seed}: ${rep}/${n} repetidas`);
   }
 });

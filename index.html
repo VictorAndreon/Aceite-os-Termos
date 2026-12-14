@@ -773,7 +773,7 @@ return C;
 {
 const K = {
   COST_GROWTH: 1.15, AXIS_LIMIT: 100, CENTER_RADIUS: 15, DRIFT_BASE: 0.001, CLICK_PPS_SHARE: 0.05,
-  HEADLINE_DELAYS: [30, 75, 120], HEADLINE_GAP: [15, 25], FIRST_HEADLINE_AT: 8, HEADLINE_REPEAT_AFTER: 900,
+  HEADLINE_DELAYS: [30, 75, 120], HEADLINE_GAP: [15, 25], FIRST_HEADLINE_AT: 8, HEADLINE_REPEAT_AFTER: 900, HEADLINE_REPRINT_GAP: [45, 75],
   INCIDENT_INTERVAL: 60, INCIDENT_CHANCE: 0.25, TRAJECTORY_INTERVAL: 30, TRAJECTORY_CAP: 400,
   FEED_CAP: 40, SAVE_VERSION: 1,
 };
@@ -915,7 +915,7 @@ function pickHeadline(state, content, rng) {
   const never = ready.filter(h => !(h.id in state.seen));
   const h = pickWeighted(never.length ? never : ready, rng);
   state.seen[h.id] = state.time;
-  return h;
+  return never.length ? h : { ...h, reprint: true };
 }
 
 function topInfluences(state, content, n = 5) {
@@ -984,8 +984,11 @@ function tick(state, content, dt, rng) {
   }
   if (state.time >= state.nextHeadlineAt) {
     const h = pickHeadline(state, content, rng);
-    const [lo, hi] = K.HEADLINE_GAP;
+    // Só reprises no sorteio: o jornal desacelera, mas a manchete de uma compra sai na hora dela.
+    const [lo, hi] = h?.reprint ? K.HEADLINE_REPRINT_GAP : K.HEADLINE_GAP;
     state.nextHeadlineAt = state.time + lo + rng() * (hi - lo);
+    const due = Math.min(...state.pending.map(p => p.at));
+    if (h?.reprint && due < state.nextHeadlineAt) state.nextHeadlineAt = Math.max(due, state.time + K.HEADLINE_GAP[0]);
     if (h) { pushFeed(state, 'headline', h.text); events.push({ type: 'headline', text: h.text }); }
   }
   if (state.time >= state.nextIncidentAt) {

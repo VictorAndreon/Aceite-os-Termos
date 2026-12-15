@@ -48,6 +48,33 @@ test('rapid clicks on a buy button all count', async () => {
   await context.close();
 });
 
+test('infrastructure can be bought 1, 10, 100 at a time or as many as the money pays', async () => {
+  const { page, errors, context } = await open();
+  await S(page, () => { const g = window.__game; g.state.money = 1e5; g.state.totalEarned = 1e5; g.render(); });
+  const card = '[data-gen-id="notebook"]';
+  assert.equal(await page.textContent(card + ' .qty'), '');
+  await page.click('[data-lote="10"]');
+  assert.equal(await page.getAttribute('[data-lote="10"]', 'aria-pressed'), 'true');
+  assert.equal(await page.getAttribute('[data-lote="1"]', 'aria-pressed'), 'false');
+  const custo10 = await S(page, () => { const g = window.__game; return g.Engine.generatorCost(g.state, g.CONTENT.generators[0], 10); });
+  assert.equal(await page.textContent(card + ' .qty'), '×10');
+  assert.equal(await page.textContent(card + ' .cost'), '$ ' + await page.evaluate(c => window.__game.Engine.formatMoney(c), custo10));
+  await page.click(card);
+  assert.equal(await S(page, () => window.__game.state.generators.notebook), 10);
+  await page.click('[data-lote="max"]');
+  const max = await S(page, () => { const g = window.__game; return g.Engine.maxAffordable(g.state, g.CONTENT.generators[0]); });
+  assert.ok(max > 10, `máx: ${max}`);
+  assert.equal(await page.textContent(card + ' .qty'), `×${max}`);
+  await page.click(card);
+  assert.equal(await S(page, () => window.__game.state.generators.notebook), 10 + max);
+  await page.click('[data-lote="100"]');
+  assert.equal(await page.isDisabled(card), true, 'cem não cabem no bolso');
+  await page.reload(); await page.waitForFunction(() => window.__game);
+  assert.equal(await page.getAttribute('[data-lote="100"]', 'aria-pressed'), 'true', 'a escolha fica salva');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 test('progress survives a reload', async () => {
   const { page, context } = await open();
   await S(page, () => { window.__game.state.money = 100; window.__game.render(); });

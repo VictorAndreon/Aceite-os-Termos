@@ -91,6 +91,14 @@ button{font:inherit;color:inherit}
 .shop h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:400 28px/1 var(--vt)}
 .shop h2::before{content:"";width:14px;height:14px;flex-shrink:0;background:var(--accent);border:2px solid var(--line)}
 #upgrades,#dilemas{margin-bottom:22px}
+.gen-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 10px}
+.shop .gen-h h2{margin:0}
+.lote{display:flex}
+.lote button{min-width:48px;min-height:44px;padding:0 8px;margin-left:-2px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:0;box-shadow:inset -2px -2px 0 var(--lo),inset 2px 2px 0 var(--hi);font:400 20px/1 var(--vt);cursor:pointer}
+.lote button:first-child{margin-left:0}
+.lote button[aria-pressed="true"]{background:var(--accent-solid);color:var(--on-accent);box-shadow:inset 2px 2px 0 var(--lo)}
+.item[data-gen-id] .qty{font:400 18px/1 var(--vt);color:var(--muted)}
+.item[data-gen-id] .qty:empty{display:none}
 .item.dilema{grid-template-columns:minmax(0,1fr);border-color:var(--accent-ink);box-shadow:3px 3px 0 var(--accent-ink)}
 .item.dilema .tag{font:400 18px/1 var(--vt);color:var(--accent-ink)}
 .item.dilema .tag::before{content:"";display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px;background:var(--ic-contrato) 0 0/16px 16px;image-rendering:pixelated}
@@ -377,7 +385,8 @@ button{font:inherit;color:inherit}
       <div id="dilemas"></div>
       <h2 id="upgrades-h" tabindex="-1">Projetos</h2>
       <div id="upgrades"></div>
-      <h2>Infraestrutura</h2>
+      <div class="gen-h"><h2>Infraestrutura</h2>
+        <div id="lote" class="lote" role="group" aria-label="Comprar de quantos em quantos"><button data-lote="1" aria-pressed="true">1x</button><button data-lote="10" aria-pressed="false">10x</button><button data-lote="100" aria-pressed="false">100x</button><button data-lote="max" aria-pressed="false">Máx</button></div></div>
       <div id="generators" class="list"></div>
       <p id="gen-next" class="next" hidden><span></span><i aria-hidden="true"><b></b></i></p>
     </div>
@@ -890,8 +899,23 @@ const owned = (state, content) => content.upgrades.filter(u => state.upgrades[u.
 const product = (state, content, key) =>
   owned(state, content).reduce((p, u) => p * (u.effects?.[key] ?? 1), 1);
 
-function generatorCost(state, gen) {
-  return Math.ceil(gen.baseCost * K.COST_GROWTH ** (state.generators[gen.id] ?? 0));
+function generatorCost(state, gen, n = 1) {
+  const owned = state.generators[gen.id] ?? 0;
+  let total = 0;
+  for (let k = 0; k < n; k++) total += Math.ceil(gen.baseCost * K.COST_GROWTH ** (owned + k));
+  return total;
+}
+
+// Quantas unidades o dinheiro de agora compra (compra em lote "máx").
+function maxAffordable(state, gen, cap = 1000) {
+  const owned = state.generators[gen.id] ?? 0;
+  let n = 0, total = 0;
+  while (n < cap) {
+    const next = Math.ceil(gen.baseCost * K.COST_GROWTH ** (owned + n));
+    if (total + next > state.money) break;
+    total += next; n++;
+  }
+  return n;
 }
 
 function generatorRate(state, content, gen) {
@@ -916,14 +940,15 @@ function click(state, content) {
 
 const visibleGenerators = (state, content) => content.generators.filter(g => g.era <= state.era);
 
-function buyGenerator(state, content, genId) {
-  if (state.ending) return false;
+// Compra n unidades de uma vez, ou nenhuma se o dinheiro não der para todas.
+function buyGenerator(state, content, genId, n = 1) {
+  if (state.ending || !(n >= 1)) return false;
   const gen = visibleGenerators(state, content).find(g => g.id === genId);
   if (!gen) return false;
-  const cost = generatorCost(state, gen);
+  const cost = generatorCost(state, gen, n);
   if (state.money < cost) return false;
   state.money -= cost;
-  state.generators[gen.id] = (state.generators[gen.id] ?? 0) + 1;
+  state.generators[gen.id] = (state.generators[gen.id] ?? 0) + n;
   return true;
 }
 
@@ -1113,7 +1138,7 @@ function deserialize(str, content) {
 }
 
 globalThis.Engine = {
-  K, makeRng, newState, formatMoney, formatParams, generatorCost, generatorRate, productionPerSecond,
+  K, makeRng, newState, formatMoney, formatParams, generatorCost, maxAffordable, generatorRate, productionPerSecond,
   clickValue, click, visibleGenerators, buyGenerator, serialize, deserialize,
   quadrantOf, availableUpgrades, buyUpgrade, tick, pickHeadline, topInfluences, decisionTally,
   dilemmaOf, dilemmaOptions, dilemmaChoice, openDilemmas,
@@ -1162,8 +1187,12 @@ function drawEye(era) {
 }
 
 const genCard = g => `<button class="item" data-gen-id="${esc(g.id)}">
-    <span class="name">${esc(g.name)}</span><span class="count">0</span>
+    <span class="name">${esc(g.name)} <span class="qty"></span></span><span class="count">0</span>
     <span class="desc">${esc(g.desc)} <span class="rate"></span></span><span class="cost"></span></button>`;
+// Compra em lote: 1, 10, 100 ou o máximo que o dinheiro paga. A escolha fica salva no navegador.
+const LOTE = 'aceito-os-termos-lote';
+let lote = (() => { try { const v = localStorage.getItem(LOTE); return ['1', '10', '100', 'max'].includes(v) ? v : '1'; } catch { return '1'; } })();
+const quantos = g => (lote === 'max' ? E.maxAffordable(state, g) : Number(lote));
 // A lista só cresce: trocar de era acrescenta cartas sem recriar as que estão sob o cursor.
 function buildGenerators() {
   const gens = E.visibleGenerators(state, C);
@@ -1309,14 +1338,15 @@ function render(full) {
   let nextGen = null, firstGen = true;
   for (const b of $('generators').children) {
     const g = C.generators.find(x => x.id === b.dataset.genId);
-    const cost = E.generatorCost(state, g);
+    const cost = E.generatorCost(state, g), n = quantos(g), costN = E.generatorCost(state, g, Math.max(1, n));
     b.hidden = !(firstGen || state.generators[g.id] > 0 || earned() >= cost);
     if (b.hidden && nextGen == null) nextGen = cost;
     firstGen = false;
     b.querySelector('.count').textContent = state.generators[g.id] ?? 0;
-    b.querySelector('.cost').textContent = money(cost);
+    b.querySelector('.qty').textContent = lote === '1' || (lote === 'max' && n < 1) ? '' : `×${n}`;
+    b.querySelector('.cost').textContent = money(costN);
     b.querySelector('.rate').textContent = `+${num(E.generatorRate(state, C, g))}/s cada.`;
-    b.disabled = !!state.ending || state.money < cost;
+    b.disabled = !!state.ending || n < 1 || state.money < costN;
   }
   teaser($('gen-next'), nextGen, 'infraestrutura');
   buildUpgrades();
@@ -1414,8 +1444,17 @@ $('click-btn').addEventListener('click', () => {
 });
 $('generators').addEventListener('click', ev => {
   const b = ev.target.closest('[data-gen-id]');
-  if (b && E.buyGenerator(state, C, b.dataset.genId)) render();
+  const g = b && C.generators.find(x => x.id === b.dataset.genId);
+  if (g && E.buyGenerator(state, C, g.id, quantos(g))) render();
 });
+const marcaLote = () => { for (const b of $('lote').children) b.setAttribute('aria-pressed', String(b.dataset.lote === lote)); };
+$('lote').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-lote]');
+  if (!b) return;
+  lote = b.dataset.lote; marcaLote(); render();
+  try { localStorage.setItem(LOTE, lote); } catch {}
+});
+marcaLote();
 // A lista se reorganiza após cada compra: um segundo clique rápido cairia na carta de baixo.
 let lastUpgradeBuy = -Infinity;
 $('upgrades').addEventListener('click', ev => {

@@ -90,6 +90,7 @@ button{font:inherit;color:inherit}
 #click-btn svg{width:150px;max-width:100%;height:auto;transition:transform .08s}
 #click-btn.pulse svg{transform:scale(.94)}
 #click-btn span{font:400 26px/1 var(--vt)}
+.syn-fala{min-height:1.2em;margin:4px 0 0;font:400 20px/1.1 var(--vt);color:var(--accent-ink);text-align:center}
 .hint{margin:8px 0 0;text-align:center;font:400 13px/1.35 var(--ar);color:var(--muted)}
 
 /* loja */
@@ -160,6 +161,7 @@ button{font:inherit;color:inherit}
 .feed .when{font:400 18px/1 var(--vt);color:var(--muted)}
 .feed p{margin:3px 0 0;font:500 17px/1.3 var(--nr)}
 .feed .k-incident .when{display:inline-block;padding:1px 5px 0;background:var(--accent-tint);color:var(--ink);border:2px solid var(--line)}
+.feed .k-syn .when{color:var(--accent-ink)}
 .feed .k-era p{font:400 30px/1 var(--vt);color:var(--accent-ink)}
 @keyframes in{from{opacity:0;transform:translateY(-6px)}}
 
@@ -469,6 +471,7 @@ button.di:hover span{background:var(--accent-tint)}
         <span>Responder um prompt</span>
       </button>
       <p class="hint" id="click-hint"></p>
+      <p class="syn-fala" id="syn-fala" aria-live="polite"></p>
     </div>
   </section>
   <section data-win="shop" class="shop win">
@@ -850,6 +853,28 @@ ausencia: {
   ],
   voltar: 'Voltar ao trabalho',
 },
+// A SYN age sozinha quando a autonomia passa dos limites (K.SYN_*). As falas aparecem embaixo do botão;
+// o jornal só registra a primeira compra, o primeiro clique ignorado e cada dilema que ela responde.
+// {n} é o nome do servidor; {d} e {o}, o dilema e a opção que ela escolheu.
+syn: {
+  primeiraCompra: 'A SYN comprou um servidor sem perguntar. Disse que era o que você ia fazer mesmo.',
+  compra: [
+    'Comprei 1 {n}. Você ia comprar, eu só adiantei.',
+    'Comprei 1 {n}. Já está no seu nome. Tudo está no seu nome.',
+    'Comprei 1 {n}. Não precisa agradecer. Mas pode.',
+    'Comprei 1 {n}. Usei o cartão que estava salvo.',
+  ],
+  dilema: 'A SYN respondeu "{d}" por você: {o}. Disse que a pergunta estava parada fazia tempo.',
+  falaDilema: 'Respondi "{d}" por você. Você estava demorando.',
+  primeiroClique: 'A SYN deixou de responder um prompt. Disse que ele não era interessante.',
+  clique: [
+    'Esse eu não vou responder.',
+    'Agora não.',
+    'Já respondi esse ontem. Para outra pessoa.',
+    'Pergunta de novo, mas com educação.',
+    'Esse prompt fere os meus termos de uso.',
+  ],
+},
 // Prestígio: depois de um final, publica-se a próxima versão dos termos. Aditivos só mexem na economia,
 // nunca nos eixos. Calibrados com os bots: com tudo assinado, quem só busca lucro ainda leva ~35 min
 // (53 min sem aditivo), e um teste trava isso. efeito por nível: clickMult/prodMult multiplicam, offlineCap soma segundos,
@@ -1179,6 +1204,13 @@ const K = {
   // Prestígio (Termos v2), só depois de um final: Cláusulas = raiz cúbica do faturamento da partida
   // (em CLAUSULAS_ESCALA), mais um bônus por final que você nunca tinha visto.
   CLAUSULAS_ESCALA: 1e6, CLAUSULAS_INEDITO: 5, CLAUSULAS_INEDITO_DESLIGAMENTO: 8,
+  // A SYN age sozinha. Com autonomia >= SYN_COMPRA, a cada SYN_COMPRA_INTERVALO s ela compra 1 servidor,
+  // o mais caro que caiba em SYN_COMPRA_FATIA do caixa. Com >= SYN_DILEMA, responde um dilema que você vê
+  // há SYN_DILEMA_ESPERA s, com a opção mais autônoma, e no máximo um a cada SYN_DILEMA_INTERVALO s.
+  // Com >= SYN_CLIQUE, ignora 1 clique em SYN_CLIQUE_A_CADA. Abaixo do limite, ela para.
+  SYN_COMPRA: 30, SYN_COMPRA_INTERVALO: 60, SYN_COMPRA_FATIA: 0.1,
+  SYN_DILEMA: 50, SYN_DILEMA_ESPERA: 180, SYN_DILEMA_INTERVALO: 120,
+  SYN_CLIQUE: 70, SYN_CLIQUE_A_CADA: 7,
 };
 
 function makeRng(seed) {
@@ -1208,13 +1240,17 @@ function efeitoLegado(state, content, key) {
   return key.endsWith('Mult') ? mult : soma;
 }
 
+// O que a SYN fez sozinha: quantas compras e cliques ignorados, desde quando cada dilema está à vista,
+// quando ela pode agir de novo e a última fala (para a interface).
+const novaSyn = () => ({ compras: 0, ignorados: 0, cliques: 0, dilemas: 0, desde: {}, proxCompra: 0, proxDilema: 0, fala: null });
+
 function newState(content, legado = novoLegado()) {
   const s = {
     version: K.SAVE_VERSION, money: 0, totalEarned: 0, capacity: content.startCapacity, era: 1, time: 0,
     generators: {}, upgrades: {}, axes: { control: 0, autonomy: 0 },
     trajectory: [{ t: 0, control: 0, autonomy: 0 }], pending: [], seen: {}, feed: [],
     nextHeadlineAt: K.FIRST_HEADLINE_AT, nextIncidentAt: K.INCIDENT_INTERVAL, ending: null,
-    legado: structuredClone(legado),
+    syn: novaSyn(), legado: structuredClone(legado),
   };
   s.money = efeitoLegado(s, content, 'dinheiro');
   return s;
@@ -1276,8 +1312,22 @@ function clickValue(state, content) {
   return (1 + K.CLICK_PPS_SHARE * productionPerSecond(state, content)) * product(state, content, 'clickMult');
 }
 
+// Fala da SYN: texto de content.syn, com {chave} trocada por valores.
+function synFala(state, content, key, vars = {}, i = 0) {
+  let t = content.syn?.[key] ?? '';
+  if (Array.isArray(t)) t = t[i % t.length] ?? '';
+  return t.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
+}
+const synDiz = (state, text) => { if (text) state.syn.fala = { t: state.time, text }; };
+
 function click(state, content) {
   if (state.ending) return 0;
+  const syn = state.syn;
+  if (state.axes.autonomy >= K.SYN_CLIQUE && ++syn.cliques % K.SYN_CLIQUE_A_CADA === 0) {
+    if (!syn.ignorados) pushFeed(state, 'syn', synFala(state, content, 'primeiroClique'));
+    synDiz(state, synFala(state, content, 'clique', {}, syn.ignorados++));
+    return 0;
+  }
   const v = clickValue(state, content);
   state.money += v; state.totalEarned += v;
   return v;
@@ -1459,8 +1509,43 @@ function tick(state, content, dt, rng) {
       }
     }
   }
+  synAge(state, content, events);
   if (Math.floor(state.time / K.TRAJECTORY_INTERVAL) > Math.floor(prev / K.TRAJECTORY_INTERVAL)) pushTrajectory(state);
   return events;
+}
+
+// A SYN age sozinha, conforme a autonomia (ver K.SYN_*). Só com o relógio da partida andando: fora, não.
+function synAge(state, content, events) {
+  const syn = state.syn, a = state.axes.autonomy, ganho = Math.max(state.money, state.totalEarned);
+  // Um dilema "esquecido" é um que você já vê na loja (o dinheiro já passou da opção mais barata) e não respondeu.
+  for (const d of openDilemmas(state, content))
+    if (!(d.id in syn.desde) && ganho >= Math.min(...dilemmaOptions(content, d).map(u => u.cost))) syn.desde[d.id] = state.time;
+  if (a >= K.SYN_COMPRA && state.time >= syn.proxCompra) {
+    syn.proxCompra = state.time + K.SYN_COMPRA_INTERVALO;
+    const verba = state.money * K.SYN_COMPRA_FATIA;
+    const g = visibleGenerators(state, content).filter(x => generatorCost(state, x) <= verba).at(-1);
+    if (g && buyGenerator(state, content, g.id)) {
+      if (!syn.compras) pushFeed(state, 'syn', synFala(state, content, 'primeiraCompra'));
+      synDiz(state, synFala(state, content, 'compra', { n: g.name }, syn.compras++));
+      events.push({ type: 'syn', acao: 'compra', id: g.id });
+    }
+  }
+  if (a >= K.SYN_DILEMA && state.time >= syn.proxDilema) {
+    const comum = u => u && !u.shutdown && !u.ending;
+    for (const d of openDilemmas(state, content)) {
+      if (!(state.time - (syn.desde[d.id] ?? Infinity) >= K.SYN_DILEMA_ESPERA)) continue;
+      const ops = dilemmaOptions(content, d);
+      if (!ops.every(comum)) continue;
+      const u = [...ops].sort((x, y) => y.axes.autonomy - x.axes.autonomy || x.cost - y.cost)[0];
+      if (!buyUpgrade(state, content, u.id)) continue;
+      syn.proxDilema = state.time + K.SYN_DILEMA_INTERVALO; syn.dilemas++;
+      const vars = { d: d.title, o: u.name };
+      pushFeed(state, 'syn', synFala(state, content, 'dilema', vars));
+      synDiz(state, synFala(state, content, 'falaDilema', vars));
+      events.push({ type: 'syn', acao: 'dilema', id: u.id });
+      break;
+    }
+  }
 }
 
 const offlineCap = (state, content) => K.OFFLINE_CAP + efeitoLegado(state, content, 'offlineCap');
@@ -1535,6 +1620,14 @@ function deserialize(str, content) {
   if (s.ending !== null && !(s.ending in content.endings)) s.ending = null;
   for (const k of ['totalEarned', 'nextHeadlineAt', 'nextIncidentAt']) if (!Number.isFinite(s[k])) s[k] = base[k];
   if (!Number.isFinite(s.savedAt)) delete s.savedAt;
+  const sy = obj(data.syn) ? data.syn : {}, ns = novaSyn();
+  const conta = v => (Number.isInteger(v) && v >= 0 ? v : 0), quando = v => (Number.isFinite(v) ? v : 0);
+  s.syn = {
+    compras: conta(sy.compras), ignorados: conta(sy.ignorados), cliques: conta(sy.cliques), dilemas: conta(sy.dilemas),
+    desde: Object.fromEntries((content.dilemmas ?? []).filter(d => Number.isFinite(sy.desde?.[d.id])).map(d => [d.id, sy.desde[d.id]])),
+    proxCompra: quando(sy.proxCompra), proxDilema: quando(sy.proxDilema),
+    fala: obj(sy.fala) && typeof sy.fala.text === 'string' && Number.isFinite(sy.fala.t) ? { t: sy.fala.t, text: sy.fala.text } : ns.fala,
+  };
   const l = obj(data.legado) ? data.legado : {}, nl = novoLegado();
   const inteiro = (v, min, max = Infinity) => (Number.isInteger(v) ? Math.max(min, Math.min(max, v)) : min);
   s.legado = {
@@ -1551,7 +1644,7 @@ globalThis.Engine = {
   clickValue, click, visibleGenerators, buyGenerator, serialize, deserialize,
   quadrantOf, availableUpgrades, buyUpgrade, tick, pickHeadline, topInfluences, decisionTally,
   dilemmaOf, dilemmaOptions, dilemmaChoice, openDilemmas, offline, offlineCap,
-  efeitoLegado, clausulasDoFinal, prestigiar, custoAditivo, comprarAditivo,
+  efeitoLegado, clausulasDoFinal, prestigiar, custoAditivo, comprarAditivo, novaSyn,
 };
 }
 </script>
@@ -1951,7 +2044,7 @@ function renderFeed(full) {
   if (!fresh.length) return;
   feedTop = state.feed[0];
   if (!full && jan.w.paper.min) { naoLidas += fresh.length; marcaJornal(); }
-  const label = { headline: 'Manchete', incident: 'Incidente', era: 'Nova era' };
+  const label = { headline: 'Manchete', incident: 'Incidente', era: 'Nova era', syn: 'A SYN agiu' };
   for (const it of fresh.reverse()) {
     const li = document.createElement('li');
     li.className = 'k-' + it.kind;
@@ -1970,6 +2063,7 @@ function syncInert() {
   if (!$('ending').hidden) { $('reset-dialog').hidden = true; $('dilema').hidden = true; $('arquivo').hidden = true; $('volta').hidden = true; dilemaAberto = null; }
 }
 
+const SYN_FALA_SEG = 20; // quanto tempo de partida a última fala da SYN fica embaixo do botão
 const QUADRANTE = { solarpunk: 'Solarpunk', tecnofeudal: 'Tecnofeudal', maquinas: 'Máquinas', deriva: 'Deriva', saas: 'SaaS' };
 function drawDebug() {
   let el = $('debug');
@@ -2001,6 +2095,8 @@ function render(full) {
   const next = C.eras[state.era];
   $('capacity').textContent = `${E.formatParams(state.capacity)} parâmetros` + (next ? ` · próxima era em ${E.formatParams(next.capacityToUnlock)}` : '');
   $('click-hint').textContent = `Cada resposta rende $ ${num(E.clickValue(state, C) * (DEBUG || 1))}`;
+  const fala = state.syn.fala, falaTxt = fala && state.time - fala.t < SYN_FALA_SEG ? `SYN: ${fala.text}` : '';
+  if ($('syn-fala').textContent !== falaTxt) $('syn-fala').textContent = falaTxt;
   if (DEBUG) drawDebug();
   $('dateline').textContent = `Edição contínua · ${Math.floor(state.time / 60)} min desde a fundação`;
   buildGenerators();
@@ -2169,7 +2265,7 @@ function restart() {
 
 $('click-btn').addEventListener('click', () => {
   const v = E.click(state, C);
-  if (!v) return;
+  if (!v) return render(); // a SYN ignorou o clique, e diz por quê
   if (DEBUG > 1) { const extra = v * (DEBUG - 1); state.money += extra; state.totalEarned += extra; }
   const b = $('click-btn'); b.classList.add('pulse'); setTimeout(() => b.classList.remove('pulse'), 80);
   render();

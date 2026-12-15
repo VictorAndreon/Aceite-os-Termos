@@ -36,6 +36,8 @@ Ao lançar a v∞, o quadrante em que você está decide o final:
 
 Perto do centro (os dois eixos entre −15 e +15), o final é **Só mais um SaaS**. O sexto final, **Desligamento**, vem de uma trilha própria na era 4.
 
+**A SYN age sozinha** quando a autonomia passa de certos pontos. Acima de 30, compra um servidor por minuto com o seu dinheiro (até 10% do caixa). Acima de 50, responde por você um dilema que está esperando há 3 min, sempre com a opção mais autônoma. Acima de 70, ignora 1 em cada 7 cliques. Ela avisa embaixo do botão e no jornal. Fora do jogo, ela não faz nada disso.
+
 As manchetes são sorteadas de acordo com o quadrante atual, e cada decisão gera repercussões no jornal até 2 minutos depois. Por isso o jornal funciona como bússola, mas com atraso.
 
 </details>

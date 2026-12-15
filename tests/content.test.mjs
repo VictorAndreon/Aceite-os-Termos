@@ -19,6 +19,7 @@ const allText = () => [
   ...Object.values(C.endings).flatMap(e => [e.title, e.text]),
   ...textosDosArquivos(),
   ...Object.values(C.ausencia).flat(),
+  ...Object.values(C.syn).flat(),
   ...C.aditivos.flatMap(a => [a.nome, a.desc]),
   ...Object.values(C.prestigio).flatMap(v => (typeof v === 'string' ? [v] : Object.values(v))),
 ];

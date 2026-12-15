@@ -36,7 +36,7 @@ Trabalhe numa branch nova, não na main.
 
 ## Mapa de telas
 
-O jogo tem uma tela principal e cinco janelas modais.
+O jogo tem uma tela principal e sete janelas modais.
 
 | Tela | O que é | Elemento raiz |
 |---|---|---|
@@ -44,6 +44,8 @@ O jogo tem uma tela principal e cinco janelas modais.
 | Abertura | Os "termos de uso" do primeiro acesso: explica o jogo em cinco cláusulas | `#intro` |
 | Dilema | Uma decisão liberada: duas ou três opções, escolher uma ou decidir depois | `#dilema` |
 | Arquivo | Um arquivo da área de trabalho aberto (só no desktop) | `#arquivo` |
+| Volta | Relatório do que a SYN rendeu enquanto você esteve fora | `#volta` |
+| Termos v2 | Prestígio: depois de um final, a versão nova dos termos, com os aditivos, a galeria de finais e as cláusulas novas | `#prestigio` |
 | Recomeçar | Confirma apagar o progresso | `#reset-dialog` |
 | Final | Desfecho da partida: texto, gráfico da trajetória e o que mais pesou | `#ending` |
 
@@ -116,6 +118,20 @@ Janela com o nome do arquivo na barra de título (`#arquivo-nome`, que também r
 | `naoclique` | aviso com contador de cliques, salvo no `localStorage` (`aceito-os-termos-nao-clique`) e mantido entre partidas | `não_clique.exe` |
 
 Abre com o foco em "Fechar" (`#arquivo-fechar`). Fecha por esse botão, por Esc ou clicando fora, e o foco volta ao ícone que a abriu.
+
+### Volta (`#volta`)
+
+Abre quando você volta depois de mais de 1 min fora: jogo fechado, aba escondida ou computador dormindo. Ausência mais curta não abre nada: o jogo só alcança o relógio. Fora, o relógio da partida não anda (sem deriva, jornal ou incidentes), e a infraestrutura rende `K.OFFLINE_RATE` (50%) do ritmo, até `K.OFFLINE_CAP` (8 h).
+
+Os textos vêm de `CONTENT.ausencia`. Dois quadros (`.volta-tot`: tempo fora em `#volta-fora`, faturamento em `#volta-ganho`), a lista do que cada infraestrutura rendeu (`#volta-infra`), as notas (`#volta-notas`: o ritmo de 50%, o teto quando passou dele, as decisões esperando e as novidades que a loja liberou) e uma linha da era (`#volta-era`). Abre com o foco em "Voltar ao trabalho" (`#volta-ok`), e Esc também fecha.
+
+### Termos v2 (`#prestigio`)
+
+O prestígio. Só abre depois de um final: o botão do final (`#restart-btn`) vira "Publicar Termos v{N}" e `#ending-ganho` diz quantas Cláusulas a versão rende e quantas são pelo final inédito. Clicar começa a partida nova na garagem e abre esta janela por cima. O relógio só anda depois do aceite, e recarregar antes do aceite reabre a janela.
+
+Textos em `CONTENT.prestigio`, aditivos em `CONTENT.aditivos`. A barra de título é `termos_de_uso_v{46+versão}.pdf` (`#pr-arq`), o título "Termos de Uso v{versão}" (`#pr-title`). Depois vêm o saldo (`#pr-saldo`), os aditivos como cartas `.item[data-aditivo-id]` (nome, preço do próximo nível, descrição e nível; desabilitadas sem saldo ou no máximo), a galeria dos 6 finais (`#pr-galeria`: vistos com o título e quantas vezes, os outros tracejados com "???" e uma dica do mundo, nunca do caminho) e as cláusulas novas (`#pr-clausulas`, uma por final visto, numeradas a partir de 6, como se continuassem os termos da abertura). Fecha por "Aceito os termos (de novo)" (`#pr-ok`) ou Esc.
+
+Recomeçar no meio da partida guarda o legado, e a pergunta de `#reset-q` passa a dizer isso quando já há Cláusulas ou versão nova.
 
 ### Recomeçar (`#reset-dialog`)
 
@@ -191,7 +207,7 @@ Precisa continuar existindo:
 
 **Ids que o JS lê ou escreve**
 
-`arquivo`, `arquivo-corpo`, `arquivo-fechar`, `arquivo-ic`, `arquivo-nome`, `capacity`, `click-btn`, `click-hint`, `dateline`, `desk-dil`, `dil-next`, `dilema`, `dilema-depois`, `dilema-desc`, `dilema-kicker`, `dilema-opcoes`, `dilema-title`, `dilemas`, `dilemas-h`, `ending`, `ending-influences`, `ending-plot`, `ending-text`, `ending-title`, `era-name`, `era-tag`, `esvaziar`, `esvaziar-msg`, `feed`, `gen-next`, `generators`, `intro`, `intro-ok`, `lid-path`, `lid-shape`, `lote`, `money`, `organizar`, `rate`, `reset-btn`, `reset-dialog`, `reset-no`, `reset-yes`, `restart-btn`, `tarefas`, `up-next`, `upgrades`, `upgrades-h`.
+`arquivo`, `arquivo-corpo`, `arquivo-fechar`, `arquivo-ic`, `arquivo-nome`, `capacity`, `click-btn`, `click-hint`, `dateline`, `desk-dil`, `dil-next`, `dilema`, `dilema-depois`, `dilema-desc`, `dilema-kicker`, `dilema-opcoes`, `dilema-title`, `dilemas`, `dilemas-h`, `ending`, `ending-influences`, `ending-plot`, `ending-text`, `ending-title`, `era-name`, `era-tag`, `esvaziar`, `esvaziar-msg`, `feed`, `gen-next`, `generators`, `intro`, `intro-ok`, `lid-path`, `lid-shape`, `lote`, `money`, `organizar`, `rate`, `reset-btn`, `reset-dialog`, `reset-no`, `reset-yes`, `restart-btn`, `tarefas`, `up-next`, `upgrades`, `upgrades-h`, `volta`, `volta-arq`, `volta-era`, `volta-fora`, `volta-fora-l`, `volta-ganho`, `volta-ganho-l`, `volta-infra`, `volta-kicker`, `volta-notas`, `volta-ok`, `volta-title`, `prestigio`, `pr-arq`, `pr-kicker`, `pr-title`, `pr-intro`, `pr-saldo`, `pr-aditivos`, `pr-galeria`, `pr-galeria-h`, `pr-clausulas`, `pr-clausulas-h`, `pr-ok`, `pr-fine`, `ending-ganho`, `reset-q`.
 
 Também: `#pin` e `#lid` (usados dentro do próprio SVG do olho) e os três `<script id="content|engine|ui">` (os testes extraem os dois primeiros pelo id).
 
@@ -291,6 +307,10 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 | `janelas.jpg` | Era 3 com a loja arrastada e o jornal minimizado na barra de tarefas; o post-it "Decisões" na área de trabalho | 1280×800 |
 | `arquivo-lixeira.jpg` | A Lixeira aberta, com as opções descartadas nos dilemas | 1280×800 |
 | `arquivo-termos.jpg` | O `termos_v47.pdf` aberto | 1280×800 |
+| `volta.jpg` | Relatório de ausência depois de 11 h fora (passou do teto), era 3 | 1280×800 |
+| `volta-celular.jpg` | Relatório de ausência no celular, 3 h 25 min fora | 390×844 |
+| `termos-v2.jpg` | Termos v2 depois do Desligamento, com Máquinas e Deriva já vistos e um aditivo assinado | 1280×800 |
+| `termos-v2-celular.jpg` | Termos v2 no celular, depois do Solarpunk | 390×844 |
 | `modal-recomecar.jpg` | Janela de recomeçar | 1280×800 |
 | `final-solarpunk.jpg` … `final-desligamento.jpg` | Os seis finais | 1280×800 |
 | `final-maquinas-escuro.jpg` | Final com o sistema no tema escuro (sai igual ao claro: a tela final ignora o tema) | 1280×800 |
@@ -316,6 +336,8 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 ![Dilema](telas/dilema.jpg)
 ![Lixeira](telas/arquivo-lixeira.jpg)
 ![Termos de uso](telas/arquivo-termos.jpg)
+![Relatório de ausência](telas/volta.jpg)
+![Termos v2](telas/termos-v2.jpg)
 ![Recomeçar](telas/modal-recomecar.jpg)
 ![Final Solarpunk](telas/final-solarpunk.jpg)
 ![Final Tecnofeudal](telas/final-tecnofeudal.jpg)
@@ -325,7 +347,7 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 ![Final Desligamento](telas/final-desligamento.jpg)
 ![Final, tema escuro](telas/final-maquinas-escuro.jpg)
 
-<img src="telas/dilema-celular.jpg" alt="Dilema no celular" width="320"> <img src="telas/final-celular.jpg" alt="Final no celular" width="320">
+<img src="telas/dilema-celular.jpg" alt="Dilema no celular" width="320"> <img src="telas/volta-celular.jpg" alt="Relatório de ausência no celular" width="320"> <img src="telas/final-celular.jpg" alt="Final no celular" width="320"> <img src="telas/termos-v2-celular.jpg" alt="Termos v2 no celular" width="320">
 
 ## Regenerar e validar
 

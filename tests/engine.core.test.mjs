@@ -109,3 +109,77 @@ test('generators can be bought in bulk, all or nothing', () => {
   assert.equal(Engine.buyGenerator(s, FIX, 'g1', 0), false);
   s.money = 1e300; assert.equal(Engine.maxAffordable(s, g), 1000, 'o máximo tem teto');
 });
+
+test('offline: a infraestrutura rende a OFFLINE_RATE do ritmo, sem andar o relógio da partida', () => {
+  const s = Engine.newState(FIX);
+  s.generators.g1 = 3; s.upgrades.m1 = true; // prodMult 2
+  const t = s.time, axes = { ...s.axes };
+  const r = Engine.offline(s, FIX, 100);
+  const esperado = 3 * 1 * 2 * Engine.K.OFFLINE_RATE * 100;
+  assert.equal(r.money, esperado); assert.equal(r.counted, 100);
+  assert.deepEqual(r.byGen, [{ id: 'g1', n: 3, money: esperado }]);
+  assert.equal(s.money, esperado); assert.equal(s.totalEarned, esperado);
+  assert.equal(s.time, t); assert.deepEqual(s.axes, axes);
+});
+
+test('offline: o teto vale para a ausência inteira, e não rende depois do final', () => {
+  const s = Engine.newState(FIX); s.generators.g1 = 1;
+  const cap = Engine.K.OFFLINE_CAP;
+  const r = Engine.offline(s, FIX, cap * 3);
+  assert.equal(r.seconds, cap * 3); assert.equal(r.counted, cap);
+  assert.equal(Engine.offline(s, FIX, 500, cap - 100).counted, 100);
+  assert.equal(Engine.offline(s, FIX, 0), null);
+  s.ending = 'saas';
+  assert.equal(Engine.offline(s, FIX, 100), null);
+});
+
+test('savedAt sobrevive ao save e é descartado se não for número', () => {
+  const s = Engine.newState(FIX); s.savedAt = 1234;
+  assert.equal(Engine.deserialize(Engine.serialize(s), FIX).savedAt, 1234);
+  s.savedAt = 'ontem';
+  assert.equal('savedAt' in Engine.deserialize(Engine.serialize(s), FIX), false);
+});
+
+test('prestígio: só depois de um final, rende Cláusulas e começa de novo na garagem com o legado', () => {
+  const C = { ...FIX, aditivos: [{ id: 'cl', efeito: { clickMult: 2 }, custos: [3, 5] }, { id: 'cap', efeito: { dinheiro: [100, 900] }, custos: [1, 1] }] };
+  const s = Engine.newState(C);
+  assert.equal(Engine.prestigiar(s, C), null);
+  s.totalEarned = 8e6 * Engine.K.CLAUSULAS_ESCALA; s.ending = 'saas'; s.axes = { control: 40, autonomy: 40 };
+  assert.deepEqual(Engine.clausulasDoFinal(s, C), { receita: 200, inedito: Engine.K.CLAUSULAS_INEDITO, total: 200 + Engine.K.CLAUSULAS_INEDITO });
+  const n = Engine.prestigiar(s, C);
+  assert.equal(n.legado.versao, 2); assert.deepEqual(n.legado.finais, { saas: 1 });
+  assert.equal(n.legado.clausulas, 205);
+  assert.equal(n.ending, null); assert.equal(n.era, 1); assert.equal(n.money, 0);
+  assert.deepEqual(n.axes, { control: 0, autonomy: 0 });
+  n.ending = 'saas'; n.totalEarned = 0;
+  assert.equal(Engine.clausulasDoFinal(n, C).inedito, 0, 'final repetido não paga bônus');
+  n.ending = 'desligamento';
+  assert.equal(Engine.clausulasDoFinal(n, C).inedito, Engine.K.CLAUSULAS_INEDITO_DESLIGAMENTO);
+});
+
+test('aditivos: custam Cláusulas, sobem de nível até o máximo e valem na partida', () => {
+  const C = { ...FIX, aditivos: [{ id: 'cl', efeito: { clickMult: 2 }, custos: [3, 5] }, { id: 'cap', efeito: { dinheiro: [100, 900] }, custos: [1, 1] }] };
+  const s = Engine.newState(C, { versao: 2, clausulas: 10, aditivos: {}, finais: {} });
+  const v = Engine.clickValue(s, C);
+  assert.equal(Engine.comprarAditivo(s, C, 'cl'), true);
+  assert.equal(Engine.clickValue(s, C), v * 2);
+  assert.equal(Engine.comprarAditivo(s, C, 'cl'), true);
+  assert.equal(Engine.custoAditivo(s, C, 'cl'), null);
+  assert.equal(Engine.comprarAditivo(s, C, 'cl'), false);
+  assert.equal(s.legado.clausulas, 2);
+  assert.equal(Engine.comprarAditivo(s, C, 'cap'), true);
+  assert.equal(s.money, 100, 'capital semente vale já na partida que começa');
+  assert.equal(Engine.comprarAditivo(s, C, 'cap'), true);
+  assert.equal(s.money, 900);
+  assert.equal(Engine.newState(C, s.legado).money, 900);
+  assert.equal(Engine.comprarAditivo(s, C, 'cap'), false);
+});
+
+test('um legado estragado no save vira um legado válido', () => {
+  const C = { ...FIX, aditivos: [{ id: 'cl', efeito: { clickMult: 2 }, custos: [3, 5] }] };
+  const s = Engine.newState(C);
+  s.legado = { versao: 'x', clausulas: -3, aditivos: { cl: 99, nada: 2 }, finais: { saas: 2, inventado: 1 } };
+  assert.deepEqual(Engine.deserialize(Engine.serialize(s), C).legado, { versao: 1, clausulas: 0, aditivos: { cl: 2 }, finais: { saas: 2 } });
+  delete s.legado;
+  assert.deepEqual(Engine.deserialize(Engine.serialize(s), C).legado, { versao: 1, clausulas: 0, aditivos: {}, finais: {} });
+});

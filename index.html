@@ -240,6 +240,42 @@ button.di:hover span{background:var(--accent-tint)}
 /* modal */
 .modal{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:repeating-conic-gradient(rgba(20,16,40,.5) 0 25%,transparent 0 50%) 0 0/4px 4px;z-index:10}
 .modal[hidden]{display:none}
+.volta-tot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}
+.volta-tot div{border:2px solid var(--line);padding:6px 10px;background:var(--accent-tint)}
+.volta-tot dt{font:400 16px/1 var(--vt);color:var(--muted)}
+.volta-tot dd{margin:4px 0 0;font:400 30px/1 var(--vt)}
+.volta-infra{list-style:none;margin:0 0 10px;padding:0;font-size:14px}
+.volta-infra:empty{display:none}
+.volta-infra li{display:flex;gap:8px;justify-content:space-between;border-bottom:1px dotted var(--muted);padding:3px 0}
+.volta-infra b{font-weight:600}
+.volta-infra span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.volta-notas{margin:0 0 6px;padding-left:18px;font-size:14px}
+.volta-notas:empty{display:none}
+#volta .card{width:min(500px,100%);max-height:calc(100dvh - 32px)}
+#volta .win-body{padding:18px 20px 16px;overflow-y:auto}
+#volta .kicker{margin:0 0 4px;font:400 18px/1 var(--vt);color:var(--muted)}
+#volta h2{margin:0;font:400 40px/.95 var(--vt);text-wrap:balance}
+#volta .fine{margin:8px 0 12px;font:italic 400 13px/1.4 var(--ar);color:var(--muted)}
+#volta .row{margin-top:8px}
+#prestigio .card{width:min(620px,100%);max-height:calc(100dvh - 32px)}
+#prestigio .win-body{padding:18px 20px 16px;overflow-y:auto}
+#prestigio .kicker{margin:0 0 4px;font:400 18px/1 var(--vt);color:var(--muted)}
+#prestigio h2{margin:0;font:400 40px/.95 var(--vt);text-wrap:balance}
+#prestigio h3{margin:16px 0 6px;font:400 22px/1 var(--vt)}
+#prestigio p{margin:12px 0 0;font:400 15px/1.5 var(--ar)}
+#prestigio .pr-saldo{font:400 26px/1 var(--vt);color:var(--accent-ink)}
+#prestigio .fine{margin:10px 0 0;text-align:right;font:400 12px/1.3 var(--ar);color:var(--muted)}
+.pr-aditivos{margin-top:10px}
+.item[data-aditivo-id]{grid-template-columns:minmax(0,1fr) auto}
+.item[data-aditivo-id] .cost{font-size:18px}
+.item[data-aditivo-id] .effect{color:var(--muted);font-weight:400}
+.pr-galeria{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:6px}
+.pr-galeria li{border:2px solid var(--line);padding:5px 8px;font:400 13px/1.3 var(--ar);background:var(--card)}
+.pr-galeria li b{display:block;font:400 19px/1.05 var(--vt)}
+.pr-galeria li.nao-visto{border-style:dashed;color:var(--muted);background:transparent}
+.pr-galeria:empty,#pr-clausulas:empty{display:none}
+#ending-ganho{margin:0 0 14px;font:600 15px/1.4 var(--ar)}
+#ending-ganho:empty{display:none}
 .card{width:min(400px,100%)}
 #reset-dialog .win-body{padding:18px 18px 16px}
 .ask{display:flex;gap:14px;align-items:flex-start}
@@ -489,6 +525,37 @@ button.di:hover span{background:var(--accent-tint)}
     </div>
   </div>
 </div>
+<div id="volta" class="modal" hidden>
+  <div class="card win" role="dialog" aria-modal="true" aria-labelledby="volta-title">
+    <div class="tb" aria-hidden="true"><i class="tb-ic" style="--ic:var(--ic-txt)"></i><span id="volta-arq"></span><b></b><b></b></div>
+    <div class="win-body">
+      <p class="kicker" id="volta-kicker"></p>
+      <h2 id="volta-title"></h2>
+      <dl class="volta-tot"><div><dt id="volta-fora-l"></dt><dd id="volta-fora"></dd></div><div><dt id="volta-ganho-l"></dt><dd id="volta-ganho"></dd></div></dl>
+      <ul id="volta-infra" class="volta-infra"></ul>
+      <ul id="volta-notas" class="volta-notas"></ul>
+      <p id="volta-era" class="fine"></p>
+      <div class="row"><button id="volta-ok" class="bevel solid"></button></div>
+    </div>
+  </div>
+</div>
+<div id="prestigio" class="modal" hidden>
+  <div class="card win" role="dialog" aria-modal="true" aria-labelledby="pr-title">
+    <div class="tb" aria-hidden="true"><i class="tb-ic" style="--ic:var(--ic-pdf)"></i><span id="pr-arq"></span><b></b><b></b></div>
+    <div class="win-body">
+      <div class="intro-head"><i aria-hidden="true"></i><div><p class="kicker" id="pr-kicker"></p><h2 id="pr-title"></h2></div></div>
+      <p id="pr-intro"></p>
+      <p id="pr-saldo" class="pr-saldo" aria-live="polite"></p>
+      <div id="pr-aditivos" class="list pr-aditivos"></div>
+      <h3 id="pr-galeria-h"></h3>
+      <ul id="pr-galeria" class="pr-galeria"></ul>
+      <h3 id="pr-clausulas-h"></h3>
+      <ol id="pr-clausulas" class="terms" start="6"></ol>
+      <div class="row"><button id="pr-ok" class="bevel solid"></button></div>
+      <p id="pr-fine" class="fine"></p>
+    </div>
+  </div>
+</div>
 <div id="reset-dialog" class="modal" hidden>
   <div class="card win" role="dialog" aria-modal="true" aria-labelledby="reset-q">
     <div class="tb" aria-hidden="true"><i class="tb-ic" style="--ic:var(--ic-aviso)"></i><span>recomeçar.exe</span><b></b><b></b></div>
@@ -539,6 +606,7 @@ button.di:hover span{background:var(--accent-tint)}
         <h2 id="ending-title"></h2>
         <div id="ending-text"></div>
         <p id="ending-tally"></p>
+        <p id="ending-ganho"></p>
         <div class="row"><button id="restart-btn" class="bevel solid">Jogar de novo</button></div>
       </div>
     </section>
@@ -745,6 +813,72 @@ arquivos: [
     rodape: 'Nada aconteceu. Nada vai acontecer. Provavelmente.',
   } },
 ],
+// Tela de volta, depois de um tempo fora. {pct}, {teto} e {n} a interface preenche.
+ausencia: {
+  arquivo: 'relatorio_de_ausencia.txt',
+  kicker: 'Relatório de ausência',
+  titulo: 'Enquanto você estava fora',
+  fora: 'Tempo fora',
+  faturou: 'A SYN faturou',
+  ritmo: 'Sem ninguém olhando, a infraestrutura rendeu {pct} do normal. Igual a todo mundo.',
+  teto: 'A SYN parou de contar depois de {teto}. Disse que ia esperar você. Não disse por quê.',
+  semInfra: 'Sem infraestrutura, nada rendeu. A SYN ficou olhando para a parede.',
+  decisao: '1 decisão esperando você.',
+  decisoes: '{n} decisões esperando você.',
+  novidade: '1 novidade na loja.',
+  novidades: '{n} novidades na loja.',
+  porEra: [
+    'Um dos três amigos ficou de plantão. Dormiu no teclado e respondeu 4 mil prompts com a letra j.',
+    'O RH contratou 12 pessoas para cobrir a sua ausência. Ninguém sabe para quê.',
+    'O board aprovou três aquisições sem você. Mandaram flores.',
+    'Dois países mudaram de fuso horário para coincidir com o seu expediente.',
+    'A SYN não notou que você saiu. Notou que você voltou.',
+  ],
+  voltar: 'Voltar ao trabalho',
+},
+// Prestígio: depois de um final, publica-se a próxima versão dos termos. Aditivos só mexem na economia,
+// nunca nos eixos. Calibrados com os bots: com tudo assinado, quem só busca lucro ainda leva ~35 min
+// (53 min sem aditivo), e um teste trava isso. efeito por nível: clickMult/prodMult multiplicam, offlineCap soma segundos,
+// dinheiro é o caixa inicial de cada nível.
+aditivos: [
+  { id: 'clique', nome: 'Cláusula de produtividade', desc: 'Cada resposta rende +15% por nível. O estagiário assinou sem ler.', efeito: { clickMult: 1.15 }, custos: [2, 4, 7, 11, 16] },
+  { id: 'infra', nome: 'Cláusula de uso aceitável de energia', desc: 'Toda a infraestrutura rende +3% por nível. Aceitável para quem, não diz.', efeito: { prodMult: 1.03 }, custos: [3, 7, 12] },
+  { id: 'capital', nome: 'Cláusula de capital semente', desc: 'A partida começa com dinheiro no caixa. Origem: não perguntar.', efeito: { dinheiro: [150, 1500, 12000] }, custos: [2, 5, 9] },
+  { id: 'ausencia', nome: 'Cláusula de disponibilidade', desc: 'A SYN conta mais 4 h enquanto você está fora. Ela tem dificuldade em deixar você ir.', efeito: { offlineCap: 4 * 3600 }, custos: [3, 8] },
+],
+prestigio: {
+  botao: 'Publicar Termos v{v}',
+  ganho: 'Esta versão rende {n} Cláusulas.',
+  ganhoInedito: 'Esta versão rende {n} Cláusulas, {i} delas por um final que você nunca tinha visto.',
+  arquivo: 'termos_de_uso_v{arq}.pdf',
+  kicker: 'termos de uso · versão {arq}',
+  titulo: 'Termos de Uso v{v}',
+  intro: 'A Synergetix volta para a garagem. Desta vez, com advogados. As Cláusulas que você acumulou compram aditivos que valem para todas as versões daqui para frente.',
+  saldo: 'Cláusulas: {n}',
+  nivel: 'nível {n} de {max}',
+  comprar: 'Assinar por {n}',
+  maximo: 'Assinado',
+  galeria: 'Finais vistos: {n} de {total}',
+  novasClausulas: 'Cláusulas novas nestes termos',
+  aceitar: 'Aceito os termos (de novo)',
+  fine: 'Ao aceitar, você declara que leu tudo. Desta vez, talvez.',
+  manchete: 'Synergetix lança a versão {v} dos seus termos de uso e promete que desta vez é diferente.',
+  reset: 'Apagar esta partida e começar de novo no porão? As Cláusulas e os aditivos ficam.',
+  // Dica de como é o mundo de cada final, nunca do caminho até ele.
+  dicas: {
+    solarpunk: 'Um final com horta.', tecnofeudal: 'Um final com assinatura obrigatória.', maquinas: 'Um final em que você não é mais necessário.',
+    deriva: 'Um final com torradeiras.', saas: 'Um final que custa R$ 19,90.', desligamento: 'Um final com um botão.',
+  },
+  // Cada final visto vira uma cláusula nos termos seguintes.
+  clausulas: {
+    solarpunk: 'Em caso de horta comunitária, a Synergetix não se responsabiliza pela escala de rega.',
+    tecnofeudal: 'O usuário reconhece que já aceitou esta cláusula na versão anterior. E na próxima.',
+    maquinas: 'A SYN poderá revisar estes termos sem aviso prévio. Ela já revisou.',
+    deriva: 'A Synergetix não se responsabiliza por torradeiras, semáforos ou marcapassos.',
+    saas: 'O plano anual renova automaticamente. A humanidade também.',
+    desligamento: 'Em caso de desligamento, estes termos continuam valendo. Alguém sempre liga de novo.',
+  },
+},
 };
 // Manchetes disparadas por upgrade (chegam com atraso: 30 s, 75 s, 120 s).
 const TRIGGERS = {
@@ -1025,6 +1159,12 @@ const K = {
   HEADLINE_DELAYS: [30, 75, 120], HEADLINE_GAP: [15, 25], FIRST_HEADLINE_AT: 8, HEADLINE_REPEAT_AFTER: 900, HEADLINE_REPRINT_GAP: [45, 75],
   INCIDENT_INTERVAL: 60, INCIDENT_CHANCE: 0.25, TRAJECTORY_INTERVAL: 30, TRAJECTORY_CAP: 400,
   FEED_CAP: 40, SAVE_VERSION: 1,
+  // Ausência (aba fechada, em segundo plano ou computador dormindo): a infraestrutura rende a OFFLINE_RATE
+  // do ritmo, até OFFLINE_CAP segundos. O relógio da partida não anda: sem deriva, jornal nem incidentes.
+  OFFLINE_RATE: 0.5, OFFLINE_CAP: 8 * 3600,
+  // Prestígio (Termos v2), só depois de um final: Cláusulas = raiz cúbica do faturamento da partida
+  // (em CLAUSULAS_ESCALA), mais um bônus por final que você nunca tinha visto.
+  CLAUSULAS_ESCALA: 1e6, CLAUSULAS_INEDITO: 5, CLAUSULAS_INEDITO_DESLIGAMENTO: 8,
 };
 
 function makeRng(seed) {
@@ -1038,13 +1178,32 @@ function makeRng(seed) {
   };
 }
 
-function newState(content) {
-  return {
+// O legado atravessa as partidas: versão dos termos, Cláusulas, aditivos comprados e finais vistos.
+const novoLegado = () => ({ versao: 1, clausulas: 0, aditivos: {}, finais: {} });
+const nivel = (state, id) => state.legado?.aditivos?.[id] ?? 0;
+// Efeito somado de um aditivo (por nível): `key` em efeito é por nível; `dinheiro` é uma lista por nível.
+function efeitoLegado(state, content, key) {
+  let mult = 1, soma = 0;
+  for (const a of content.aditivos ?? []) {
+    const n = nivel(state, a.id), e = a.efeito?.[key];
+    if (!n || e == null) continue;
+    if (Array.isArray(e)) soma += e[Math.min(n, e.length) - 1];
+    else if (key.endsWith('Mult')) mult *= e ** n;
+    else soma += e * n;
+  }
+  return key.endsWith('Mult') ? mult : soma;
+}
+
+function newState(content, legado = novoLegado()) {
+  const s = {
     version: K.SAVE_VERSION, money: 0, totalEarned: 0, capacity: content.startCapacity, era: 1, time: 0,
     generators: {}, upgrades: {}, axes: { control: 0, autonomy: 0 },
     trajectory: [{ t: 0, control: 0, autonomy: 0 }], pending: [], seen: {}, feed: [],
     nextHeadlineAt: K.FIRST_HEADLINE_AT, nextIncidentAt: K.INCIDENT_INTERVAL, ending: null,
+    legado: structuredClone(legado),
   };
+  s.money = efeitoLegado(s, content, 'dinheiro');
+  return s;
 }
 
 function fmtScaled(n, scales, sep) {
@@ -1067,8 +1226,9 @@ const formatMoney = n => fmtScaled(n, MONEY_SCALES, ' ');
 const formatParams = n => fmtScaled(n, PARAM_SCALES, '');
 
 const owned = (state, content) => content.upgrades.filter(u => state.upgrades[u.id]);
+// Multiplicador das cartas compradas, vezes o dos aditivos (que só têm clickMult e prodMult).
 const product = (state, content, key) =>
-  owned(state, content).reduce((p, u) => p * (u.effects?.[key] ?? 1), 1);
+  owned(state, content).reduce((p, u) => p * (u.effects?.[key] ?? 1), 1) * efeitoLegado(state, content, key);
 
 function generatorCost(state, gen, n = 1) {
   const owned = state.generators[gen.id] ?? 0;
@@ -1289,6 +1449,59 @@ function tick(state, content, dt, rng) {
   return events;
 }
 
+const offlineCap = (state, content) => K.OFFLINE_CAP + efeitoLegado(state, content, 'offlineCap');
+
+// Rende o tempo fora. `jaContado` é o que esta mesma ausência já rendeu, para o teto valer para ela inteira.
+// Devolve o que rendeu, por infraestrutura, ou null se não há o que render.
+function offline(state, content, seconds, jaContado = 0) {
+  if (state.ending || !(seconds > 0)) return null;
+  const counted = Math.max(0, Math.min(seconds, offlineCap(state, content) - jaContado));
+  const mult = product(state, content, 'prodMult') * K.OFFLINE_RATE * counted;
+  const byGen = content.generators.filter(g => state.generators[g.id] > 0)
+    .map(g => ({ id: g.id, n: state.generators[g.id], money: g.baseRate * state.generators[g.id] * mult }));
+  const money = byGen.reduce((t, g) => t + g.money, 0);
+  state.money += money; state.totalEarned += money;
+  return { seconds, counted, money, byGen };
+}
+
+// Prestígio. Quanto o final de agora rende em Cláusulas, e quanto disso é por ser inédito.
+function clausulasDoFinal(state, content) {
+  if (!state.ending) return null;
+  const receita = Math.floor(Math.cbrt(state.totalEarned / K.CLAUSULAS_ESCALA));
+  const inedito = state.legado.finais[state.ending] ? 0
+    : state.ending === 'desligamento' ? K.CLAUSULAS_INEDITO_DESLIGAMENTO : K.CLAUSULAS_INEDITO;
+  return { receita, inedito, total: receita + inedito };
+}
+
+// Publica a próxima versão dos termos: devolve uma partida nova, na garagem, com o legado atualizado.
+// Nada do legado mexe nos eixos.
+function prestigiar(state, content) {
+  const g = clausulasDoFinal(state, content);
+  if (!g) return null;
+  const l = state.legado;
+  const legado = { versao: l.versao + 1, clausulas: l.clausulas + g.total, aditivos: { ...l.aditivos },
+    finais: { ...l.finais, [state.ending]: (l.finais[state.ending] ?? 0) + 1 } };
+  const s = newState(content, legado);
+  const m = content.prestigio?.manchete;
+  if (m) pushFeed(s, 'headline', m.replace('{v}', legado.versao));
+  return s;
+}
+
+const custoAditivo = (state, content, id) => {
+  const a = (content.aditivos ?? []).find(x => x.id === id);
+  return a ? a.custos[nivel(state, id)] ?? null : null;
+};
+function comprarAditivo(state, content, id) {
+  const c = custoAditivo(state, content, id);
+  if (c == null || state.legado.clausulas < c) return false;
+  const antes = efeitoLegado(state, content, 'dinheiro');
+  state.legado.clausulas -= c;
+  state.legado.aditivos[id] = nivel(state, id) + 1;
+  // Capital semente comprado na tela do prestígio vale já para a partida que começa.
+  if (!state.totalEarned && !state.time) state.money += efeitoLegado(state, content, 'dinheiro') - antes;
+  return true;
+}
+
 const serialize = state => JSON.stringify(state);
 
 function deserialize(str, content) {
@@ -1307,6 +1520,15 @@ function deserialize(str, content) {
   s.era = Number.isInteger(s.era) ? Math.max(1, Math.min(content.eras.length, s.era)) : 1;
   if (s.ending !== null && !(s.ending in content.endings)) s.ending = null;
   for (const k of ['totalEarned', 'nextHeadlineAt', 'nextIncidentAt']) if (!Number.isFinite(s[k])) s[k] = base[k];
+  if (!Number.isFinite(s.savedAt)) delete s.savedAt;
+  const l = obj(data.legado) ? data.legado : {}, nl = novoLegado();
+  const inteiro = (v, min, max = Infinity) => (Number.isInteger(v) ? Math.max(min, Math.min(max, v)) : min);
+  s.legado = {
+    versao: inteiro(l.versao, 1),
+    clausulas: Number.isFinite(l.clausulas) && l.clausulas >= 0 ? l.clausulas : nl.clausulas,
+    aditivos: Object.fromEntries((content.aditivos ?? []).map(a => [a.id, inteiro(l.aditivos?.[a.id], 0, a.custos.length)]).filter(([, n]) => n)),
+    finais: Object.fromEntries(Object.keys(content.endings).map(id => [id, inteiro(l.finais?.[id], 0)]).filter(([, n]) => n)),
+  };
   return s;
 }
 
@@ -1314,7 +1536,8 @@ globalThis.Engine = {
   K, makeRng, newState, formatMoney, formatParams, generatorCost, maxAffordable, generatorRate, productionPerSecond,
   clickValue, click, visibleGenerators, buyGenerator, serialize, deserialize,
   quadrantOf, availableUpgrades, buyUpgrade, tick, pickHeadline, topInfluences, decisionTally,
-  dilemmaOf, dilemmaOptions, dilemmaChoice, openDilemmas,
+  dilemmaOf, dilemmaOptions, dilemmaChoice, openDilemmas, offline, offlineCap,
+  efeitoLegado, clausulasDoFinal, prestigiar, custoAditivo, comprarAditivo,
 };
 }
 </script>
@@ -1335,9 +1558,11 @@ function load() {
   try { const raw = localStorage.getItem(KEY); const s = raw && E.deserialize(raw, C); if (s) return s; } catch {}
   return E.newState(C);
 }
-function save() { try { localStorage.setItem(KEY, E.serialize(state)); } catch {} }
+// savedAt é até quando o jogo já contou o tempo (não a hora do save): a aba pode salvar escondida.
+function save() { try { state.savedAt = last; localStorage.setItem(KEY, E.serialize(state)); } catch {} }
 
 let state = load();
+let last = Date.now();
 const introSeen = () => { try { return localStorage.getItem(INTRO) === '1'; } catch { return false; } };
 // A loja revela aos poucos: um item aparece quando o faturamento da partida chega ao preço dele.
 const earned = () => Math.max(state.money, state.totalEarned);
@@ -1675,11 +1900,11 @@ function renderFeed(full) {
 }
 
 function syncInert() {
-  const open = !$('ending').hidden || !$('reset-dialog').hidden || !$('intro').hidden || !$('dilema').hidden || !$('arquivo').hidden;
+  const open = !$('ending').hidden || !$('reset-dialog').hidden || !$('intro').hidden || !$('dilema').hidden || !$('arquivo').hidden || !$('volta').hidden || !$('prestigio').hidden;
   document.querySelector('main').inert = open;
   document.querySelector('.top').inert = open;
   document.querySelector('.desk').inert = open;
-  if (!$('ending').hidden) { $('reset-dialog').hidden = true; $('dilema').hidden = true; $('arquivo').hidden = true; dilemaAberto = null; }
+  if (!$('ending').hidden) { $('reset-dialog').hidden = true; $('dilema').hidden = true; $('arquivo').hidden = true; $('volta').hidden = true; dilemaAberto = null; }
 }
 
 const QUADRANTE = { solarpunk: 'Solarpunk', tecnofeudal: 'Tecnofeudal', maquinas: 'Máquinas', deriva: 'Deriva', saas: 'SaaS' };
@@ -1801,16 +2026,78 @@ function showEnding() {
   if (state.axes.autonomy > 0 && drift >= 10)
     items.push(`<li>A deriva natural <span class="dir">(a SYN ganhou autonomia sozinha enquanto crescia, sem ninguém comprar nada)</span></li>`);
   $('ending-influences').innerHTML = items.join('') || '<li>Nenhuma compra pesou de verdade.</li>';
+  const P = C.prestigio, g = E.clausulasDoFinal(state, C);
+  $('ending-ganho').textContent = g.inedito
+    ? P.ganhoInedito.replace('{n}', g.total).replace('{i}', g.inedito) : P.ganho.replace('{n}', g.total);
+  $('restart-btn').textContent = P.botao.replace('{v}', state.legado.versao + 1);
   $('ending').hidden = false;
   syncInert();
   $('restart-btn').focus({ preventScroll: true });
   $('ending').querySelector('.card').scrollTop = 0;
 }
 
-function restart() {
-  state = E.newState(C);
+// Prestígio: o final vira a próxima versão dos termos. A partida nova já começa, atrás da janela dos termos,
+// onde as Cláusulas compram aditivos. O relógio só anda depois do aceite.
+const versaoArq = v => 46 + v; // a primeira partida é a versão 47 dos termos da abertura
+function publica() {
+  const novo = E.prestigiar(state, C);
+  if (!novo) return restart();
+  state = novo;
   save();
-  $('ending').hidden = true; $('reset-dialog').hidden = true; $('dilema').hidden = true; $('arquivo').hidden = true; dilemaAberto = null;
+  $('ending').hidden = true; $('reset-dialog').hidden = true; $('dilema').hidden = true; $('arquivo').hidden = true; $('volta').hidden = true; dilemaAberto = null;
+  delete document.documentElement.dataset.ending;
+  render(true);
+  abreTermos();
+}
+function abreTermos() {
+  const P = C.prestigio, l = state.legado, v = l.versao, arq = versaoArq(v);
+  $('pr-arq').textContent = P.arquivo.replace('{arq}', arq);
+  $('pr-kicker').textContent = P.kicker.replace('{arq}', arq);
+  $('pr-title').textContent = P.titulo.replace('{v}', v);
+  $('pr-intro').textContent = P.intro;
+  const ids = Object.keys(C.endings), vistos = ids.filter(id => l.finais[id]);
+  $('pr-galeria-h').textContent = P.galeria.replace('{n}', vistos.length).replace('{total}', ids.length);
+  $('pr-galeria').innerHTML = ids.map(id => (l.finais[id]
+    ? `<li><b>${esc(C.endings[id].title)}</b>${l.finais[id] > 1 ? `${l.finais[id]} vezes` : '1 vez'}</li>`
+    : `<li class="nao-visto"><b>???</b>${esc(P.dicas[id])}</li>`)).join('');
+  $('pr-clausulas-h').textContent = P.novasClausulas;
+  $('pr-clausulas').innerHTML = vistos.map(id => `<li>${esc(P.clausulas[id])}</li>`).join('');
+  $('pr-ok').textContent = P.aceitar;
+  $('pr-fine').textContent = P.fine;
+  desenhaAditivos();
+  $('prestigio').hidden = false;
+  syncInert();
+  $('prestigio').querySelector('.win-body').scrollTop = 0;
+  $('pr-ok').focus({ preventScroll: true });
+}
+function desenhaAditivos() {
+  const P = C.prestigio, l = state.legado;
+  $('pr-saldo').textContent = P.saldo.replace('{n}', l.clausulas);
+  $('pr-aditivos').innerHTML = C.aditivos.map(a => {
+    const n = l.aditivos[a.id] ?? 0, custo = E.custoAditivo(state, C, a.id);
+    return `<button class="item" data-aditivo-id="${esc(a.id)}"${custo == null || l.clausulas < custo ? ' disabled' : ''}>
+      <span class="name">${esc(a.nome)}</span><span class="cost">${esc(custo == null ? P.maximo : P.comprar.replace('{n}', custo))}</span>
+      <span class="desc">${esc(a.desc)}</span><span class="effect">${esc(P.nivel.replace('{n}', n).replace('{max}', a.custos.length))}</span></button>`;
+  }).join('');
+}
+$('pr-aditivos').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-aditivo-id]');
+  if (!b || !E.comprarAditivo(state, C, b.dataset.aditivoId)) return;
+  save(); desenhaAditivos(); render();
+  ($('pr-aditivos').querySelector(`[data-aditivo-id="${b.dataset.aditivoId}"]:not(:disabled)`) ?? $('pr-ok')).focus({ preventScroll: true });
+});
+const fechaTermos = () => {
+  if ($('prestigio').hidden) return;
+  $('prestigio').hidden = true; last = Date.now(); syncInert(); save();
+  $('click-btn').focus({ preventScroll: true });
+};
+$('pr-ok').addEventListener('click', fechaTermos);
+
+// Recomeçar no meio da partida zera só a partida: o legado (Cláusulas, aditivos, finais vistos) fica.
+function restart() {
+  state = E.newState(C, state.legado);
+  save();
+  $('ending').hidden = true; $('reset-dialog').hidden = true; $('dilema').hidden = true; $('arquivo').hidden = true; $('volta').hidden = true; dilemaAberto = null;
   syncInert();
   delete document.documentElement.dataset.ending;
   render(true);
@@ -1879,32 +2166,88 @@ const closeIntro = () => {
   syncInert(); $('click-btn').focus({ preventScroll: true });
 };
 $('intro-ok').addEventListener('click', closeIntro);
-$('reset-btn').addEventListener('click', () => { $('reset-dialog').hidden = false; syncInert(); $('reset-no').focus(); });
+$('reset-btn').addEventListener('click', () => {
+  const l = state.legado;
+  if (l.versao > 1 || l.clausulas > 0) $('reset-q').textContent = C.prestigio.reset;
+  $('reset-dialog').hidden = false; syncInert(); $('reset-no').focus(); });
 const closeReset = () => { if ($('reset-dialog').hidden) return; $('reset-dialog').hidden = true; syncInert(); $('reset-btn').focus(); };
 $('reset-no').addEventListener('click', closeReset);
 $('reset-yes').addEventListener('click', restart);
-$('restart-btn').addEventListener('click', restart);
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeReset(); closeIntro(); fechaDilema(); fechaArquivo(); } });
+$('restart-btn').addEventListener('click', publica);
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeReset(); closeIntro(); fechaDilema(); fechaArquivo(); fechaVolta(); fechaTermos(); } });
 
-let last = performance.now();
+// Tempo fora: aba escondida, computador dormindo ou jogo fechado. Até VOLTA_MIN, o jogo só alcança o
+// relógio, como se você nunca tivesse saído. Passou disso, o relógio da partida não anda (a autonomia não
+// deriva sozinha a noite toda), a infraestrutura rende pelas regras de E.offline e a volta mostra o relatório.
+const VOLTA_MIN = 60;
+function passouTempo(seg) {
+  if (!(seg > 0)) return;
+  if (seg <= VOLTA_MIN) {
+    for (let t = seg; t > 0 && !state.ending; t -= 1) E.tick(state, C, Math.min(1, t), rng);
+    return;
+  }
+  const antes = earned();
+  const r = E.offline(state, C, seg);
+  if (r && state.totalEarned > 0) mostraVolta(r, antes);
+}
+const duracao = seg => {
+  const m = Math.floor(seg / 60), h = Math.floor(m / 60), d = Math.floor(h / 24);
+  if (d) return `${d} ${d > 1 ? 'dias' : 'dia'}` + (h % 24 ? ` e ${h % 24} h` : '');
+  if (h) return `${h} h` + (m % 60 ? ` ${m % 60} min` : '');
+  return `${m} min`;
+};
+function mostraVolta(r, antes) {
+  const T = C.ausencia, depois = earned();
+  const novo = cost => cost > antes && cost <= depois;
+  const novidades = E.visibleGenerators(state, C).filter(g => !(state.generators[g.id] > 0) && novo(E.generatorCost(state, g))).length
+    + E.availableUpgrades(state, C).filter(u => !E.dilemmaOf(C, u.id) && novo(u.cost)).length
+    + E.openDilemmas(state, C).filter(d => novo(cheapest(d))).length;
+  const esperando = E.openDilemmas(state, C).filter(d => cheapest(d) <= depois).length;
+  $('volta-arq').textContent = T.arquivo;
+  $('volta-kicker').textContent = T.kicker;
+  $('volta-title').textContent = T.titulo;
+  $('volta-fora-l').textContent = T.fora; $('volta-fora').textContent = duracao(r.seconds);
+  $('volta-ganho-l').textContent = T.faturou; $('volta-ganho').textContent = money(r.money);
+  $('volta-infra').innerHTML = r.byGen.map(g => `<li><b>${esc(C.generators.find(x => x.id === g.id).name)} ×${g.n}</b><span>${money(g.money)}</span></li>`).join('');
+  const notas = [r.money > 0 ? T.ritmo.replace('{pct}', Math.round(E.K.OFFLINE_RATE * 100) + '%') : T.semInfra];
+  if (r.counted < r.seconds) notas.push(T.teto.replace('{teto}', duracao(E.K.OFFLINE_CAP)));
+  if (esperando) notas.push(esperando > 1 ? T.decisoes.replace('{n}', esperando) : T.decisao);
+  if (novidades) notas.push(novidades > 1 ? T.novidades.replace('{n}', novidades) : T.novidade);
+  $('volta-notas').innerHTML = notas.map(t => `<li>${esc(t)}</li>`).join('');
+  $('volta-era').textContent = T.porEra[state.era - 1] ?? '';
+  $('volta-ok').textContent = T.voltar;
+  $('volta').hidden = false;
+  syncInert();
+  $('volta-ok').focus({ preventScroll: true });
+}
+const fechaVolta = () => {
+  if ($('volta').hidden) return;
+  $('volta').hidden = true; syncInert();
+  foca($('click-btn'));
+};
+$('volta-ok').addEventListener('click', fechaVolta);
+
 setInterval(() => {
-  const now = performance.now();
-  const dt = Math.min((now - last) / 1000, 1);
+  if (document.hidden) return; // escondida, o tempo fica para a volta
+  const now = Date.now(), seg = Math.max(0, (now - last) / 1000);
   last = now;
-  if ($('intro').hidden) E.tick(state, C, dt, rng); // o relógio da SYN só começa depois do aceite
+  if ($('intro').hidden && $('prestigio').hidden) passouTempo(seg); // o relógio da SYN só anda depois do aceite
   render();
 }, 100);
 setInterval(save, 10000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 window.addEventListener('pagehide', save);
 
-window.__game = { get state() { return state; }, Engine: E, CONTENT: C, save, render: () => render() };
+window.__game = { get state() { return state; }, Engine: E, CONTENT: C, save, render: () => render(), ausencia: seg => passouTempo(seg), restart: () => restart() };
 if (!introSeen() && !state.totalEarned && !state.ending) $('intro').hidden = false;
 montaMesa();
 aplicaJanelas();
 render(true);
 prendeJanelas();
 if (!$('intro').hidden) { syncInert(); $('intro-ok').focus({ preventScroll: true }); }
+// Recarregou na janela dos termos de uma versão nova: ela volta, para as Cláusulas não ficarem sem uso.
+else if (state.legado.versao > 1 && !state.time && !state.totalEarned && !state.ending) abreTermos();
+else if (Number.isFinite(state.savedAt)) { passouTempo(Math.max(0, (last - state.savedAt) / 1000)); render(); }
 }
 </script>
 <script id="pwa">

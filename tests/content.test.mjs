@@ -18,6 +18,9 @@ const allText = () => [
   ...C.headlines.map(h => h.text), ...C.incidents.map(i => i.text),
   ...Object.values(C.endings).flatMap(e => [e.title, e.text]),
   ...textosDosArquivos(),
+  ...Object.values(C.ausencia).flat(),
+  ...C.aditivos.flatMap(a => [a.nome, a.desc]),
+  ...Object.values(C.prestigio).flatMap(v => (typeof v === 'string' ? [v] : Object.values(v))),
 ];
 
 test('ids are unique and references resolve', () => {
@@ -184,5 +187,17 @@ test('a área de trabalho tem a lixeira e mais dois arquivos em cada era', async
   for (const t of textosDosArquivos()) {
     assert.ok(t.length <= 140, t);
     assert.doesNotMatch(t, MORALISM, t);
+  }
+});
+
+test('o relatório de ausência tem uma linha por era', () => {
+  assert.equal(C.ausencia.porEra.length, C.eras.length);
+  for (const t of C.ausencia.porEra) assert.ok(t.length <= 140, t);
+});
+
+test('o prestígio tem dica e cláusula para cada final', () => {
+  for (const id of Object.keys(C.endings)) {
+    assert.ok(C.prestigio.dicas[id], `dica de ${id}`);
+    assert.ok(C.prestigio.clausulas[id], `cláusula de ${id}`);
   }
 });

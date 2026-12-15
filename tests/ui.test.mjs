@@ -112,6 +112,58 @@ test('a save with wrong nested types still plays', async () => {
   await context.close();
 });
 
+test('voltar depois de horas mostra o relatório de ausência, com o que rendeu', async () => {
+  const doisH = 2 * 3600 * 1000;
+  const save = JSON.stringify({ version: 1, money: 0, totalEarned: 500, capacity: 1e6, time: 300, era: 1,
+    generators: { notebook: 10, porao: 2 }, upgrades: {}, axes: { control: 0, autonomy: 0 }, feed: [], pending: [], seen: {},
+    trajectory: [{ t: 0, control: 0, autonomy: 0 }], nextHeadlineAt: 400, nextIncidentAt: 360, ending: null, savedAt: Date.now() - doisH });
+  const { page, errors, context } = await openWithSave(save);
+  await page.waitForSelector('#volta:not([hidden])');
+  const esperado = (10 * 0.3 + 2 * 2) * 0.5 * 7200;
+  const st = await S(page, () => ({ money: window.__game.state.money, time: window.__game.state.time }));
+  assert.ok(Math.abs(st.money - esperado) < 50, `money ${st.money}`);
+  assert.ok(st.time < 302, 'o relógio da partida não anda fora');
+  assert.match(await page.textContent('#volta-fora'), /^2 h/);
+  assert.match(await page.textContent('#volta-infra'), /Notebook do estagiário ×10/);
+  assert.match(await page.textContent('#volta-notas'), /50%/);
+  assert.equal(await S(page, () => document.querySelector('main').inert), true);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.isHidden('#volta'), true);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('uma ausência curta não mostra relatório e o jogo só alcança o relógio', async () => {
+  const save = JSON.stringify({ version: 1, money: 0, totalEarned: 500, capacity: 1e6, time: 300, era: 1,
+    generators: { notebook: 10 }, upgrades: {}, axes: { control: 0, autonomy: 0 }, feed: [], pending: [], seen: {},
+    trajectory: [{ t: 0, control: 0, autonomy: 0 }], nextHeadlineAt: 400, nextIncidentAt: 360, ending: null, savedAt: Date.now() - 30000 });
+  const { page, context } = await openWithSave(save);
+  assert.equal(await page.isHidden('#volta'), true);
+  assert.ok(await S(page, () => window.__game.state.time) >= 330);
+  await context.close();
+});
+
+test('aba escondida não perde tempo: na volta, a ausência rende', async () => {
+  const { page, context } = await open();
+  await S(page, () => { window.__game.state.generators.notebook = 10; window.__game.state.totalEarned = 100; });
+  // Simula a aba escondida por 10 min: o loop não roda e, na volta, o intervalo inteiro conta.
+  await S(page, () => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  const antes = await S(page, () => window.__game.state.money);
+  await S(page, () => { const n = Date.now; Date.now = () => n() + 600000; });
+  await page.waitForTimeout(300);
+  assert.equal(await S(page, () => window.__game.state.money), antes, 'escondida, não rende');
+  await S(page, () => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await page.waitForSelector('#volta:not([hidden])');
+  assert.match(await page.textContent('#volta-fora'), /^10 min/);
+  await context.close();
+});
+
 test('double-clicking an upgrade buys only that upgrade', async () => {
   const { page, context } = await open();
   await S(page, () => { window.__game.state.money = 1e6; window.__game.render(); });
@@ -210,9 +262,35 @@ test('buying the final upgrade shows the ending', async () => {
   const before = await S(page, () => window.__game.state.money);
   await page.locator('#click-btn').click({ force: true }).catch(() => {});
   assert.equal(await S(page, () => window.__game.state.money), before);
+  assert.match(await page.textContent('#restart-btn'), /Publicar Termos v2/);
+  assert.match(await page.textContent('#ending-ganho'), /Cláusulas, 5 delas por um final que você nunca tinha visto/);
   await page.click('#restart-btn');
   assert.equal(await page.isVisible('#ending'), false);
   assert.equal(await S(page, () => window.__game.state.ending), null);
+  // Termos v2: a partida nova espera atrás da janela dos termos, onde as Cláusulas compram aditivos.
+  await page.waitForSelector('#prestigio:not([hidden])');
+  assert.match(await page.textContent('#pr-title'), /Termos de Uso v2/);
+  assert.match(await page.textContent('#pr-galeria'), /Solarpunk cooperativo/);
+  assert.match(await page.textContent('#pr-clausulas'), /horta comunitária/);
+  const l = await S(page, () => window.__game.state.legado);
+  assert.equal(l.versao, 2); assert.deepEqual(l.finais, { solarpunk: 1 }); assert.ok(l.clausulas >= 5);
+  await page.click('[data-aditivo-id="clique"]');
+  assert.equal(await S(page, () => window.__game.state.legado.aditivos.clique), 1);
+  assert.equal(await S(page, () => window.__game.state.time), 0, 'o relógio espera o aceite');
+  await page.click('#pr-ok');
+  assert.equal(await page.isHidden('#prestigio'), true);
+  await page.reload(); await page.waitForFunction(() => window.__game);
+  assert.equal(await S(page, () => window.__game.state.legado.aditivos.clique), 1, 'o legado sobrevive ao reload');
+  await context.close();
+});
+
+test('recomeçar no meio da partida guarda as Cláusulas e avisa', async () => {
+  const { page, context } = await open();
+  await S(page, () => { const s = window.__game.state; s.legado.versao = 3; s.legado.clausulas = 4; s.money = 500; });
+  await page.click('#reset-btn');
+  assert.match(await page.textContent('#reset-q'), /Cláusulas e os aditivos ficam/);
+  await page.click('#reset-yes');
+  assert.deepEqual(await S(page, () => [window.__game.state.money, window.__game.state.legado.clausulas]), [0, 4]);
   await context.close();
 });
 
@@ -242,11 +320,11 @@ test('the ending says it is one of six and how many decisions were answered', as
   };
   assert.equal(await tally('all'), 'Você respondeu todas as 15 decisões que apareceram.');
   assert.match(await page.textContent('#ending .kicker'), /um de seis/);
-  await page.click('#restart-btn');
+  await page.click('#restart-btn'); await page.click('#pr-ok');
   assert.equal(await tally(9), 'Você respondeu 9 das 15 decisões. As outras 6 ficaram esperando. A SYN não esperou.');
-  await page.click('#restart-btn');
+  await page.click('#restart-btn'); await page.click('#pr-ok');
   assert.equal(await tally(14), 'Você respondeu 14 das 15 decisões. A outra ficou esperando. A SYN não esperou.');
-  await page.click('#restart-btn');
+  await page.click('#restart-btn'); await page.click('#pr-ok');
   assert.equal(await tally(0), 'Você deixou as 15 decisões esperando. A SYN não esperou.');
   await context.close();
 });

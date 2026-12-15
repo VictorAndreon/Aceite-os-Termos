@@ -66,6 +66,23 @@ Das 30 manchetes novas, 7 que saem em qualquer mundo foram lidas como Máquinas 
 
 **Reprises.** Com menos manchetes de compra e partidas mais longas, o jornal repetia 12 a 16% numa partida de quem compra tudo; o limite do teste é 12%. Em vez de afrouxar o teste, entraram 22 manchetes das eras 3 e 4, e caiu para 9%. Quem mira Solarpunk continua sendo quem mais vê reprise, 20 a 23% (antes, 24 a 27%). As partidas são as mais longas e há poucas manchetes do mundo dele.
 
+## Dilemas com custo dos dois lados (15/12/2026)
+
+Três dilemas tinham um lado com custo fofo e o outro com custo distópico. O tom entregava a resposta, e a opção "boa" ainda saía mais barata. Mudou o texto de quatro cartas e o preço de duas:
+
+| Carta | Antes | Agora |
+|---|---|---|
+| Botão "falar com um humano" | "Existe. Fica no fim de um menu de 14 opções…" | Doze atendentes com meta de 300 chamados por dia: "resolvem de verdade, enquanto aguentam". Preço igual (400). |
+| Feed cronológico | "…seus amigos são chatos." · 20 mil | "Quem posta 200 vezes por dia agora manda no seu feed." · 32 mil (o personalizado custa 28 mil) |
+| Orçamento participativo | "As reuniões duram anos." · 15 mi | "Quem tem tempo para ir decide por quem não tem." · 24 mi (o planejamento custa 20 mi) |
+| Planejamento central | "…a SYN decide o que é precisar." | Ganhou o lado bom: "Fome zero em seis meses." |
+
+- **O humano não ficou mais caro que o chatbot.** Com 900, quem compra sempre o mais barato pegava o chatbot, terminava em Máquinas e via 13 a 16% de manchete repetida, acima do limite de 12% do teste.
+- **A leitura cega foi refeita por uma instância nova.** As quatro cartas mudadas foram lidas do lado certo. Nove das 40 cartas mudaram de nota, quase todas por um ponto em um eixo, e nenhuma ficou invertida. Os desvios das outras cartas são ruído do leitor.
+- **Os preços pesaram pouco.** Com o texto novo e os preços antigos, o bot que cola nos eixos do Solarpunk leva 84 min. Com os preços novos, leva 88. O leitor de cartas vai de 82 para 83 min.
+- **"Sempre a mais barata" deixou de ser previsível.** Antes dava Tecnofeudal 10 de 10, agora dá Máquinas 7 e Tecnofeudal 3, porque o planejamento central ficou mais barato que o orçamento.
+- **SaaS pelo jornal:** quem lê cartas e jornal acerta 5 de 10 (antes 7), e com a repercussão marcada acerta 10 de 10 (antes 7). Com os preços antigos e a leitura nova, os números ficam parecidos (6 e 9). A diferença vem mais da leitura refeita que dos dilemas.
+
 ## O que as leituras de 14/12/2026 mostraram (antes dos dilemas)
 
 Foram três leituras, cada uma por uma instância nova:

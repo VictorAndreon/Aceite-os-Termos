@@ -56,3 +56,26 @@ test('the paper rarely repeats for a player who buys everything, and never withi
     assert.ok(rep / n <= 0.12, `seed ${seed}: ${rep}/${n} repetidas`);
   }
 });
+
+// Prestígio: os aditivos aceleram a volta seguinte, mas a partida não vira corrida.
+const tudoAssinado = () => Object.fromEntries(CONTENT.aditivos.map(a => [a.id, a.custos.length]));
+const comLegado = aditivos => ({ ...Engine, newState: c => Engine.newState(c, { versao: 2, clausulas: 0, aditivos, finais: {} }) });
+
+test('com todos os aditivos, quem só busca lucro ainda leva pelo menos 30 min', () => {
+  const r = simulate({ Engine: comLegado(tudoAssinado()), CONTENT, policy: POLICIES.greedy });
+  assert.equal(r.ending, 'maquinas');
+  assert.ok(r.seconds >= 1800, `greedy com tudo: ${r.seconds}s`);
+});
+
+test('os aditivos não mexem nos eixos: com e sem eles, o bot que cola nos eixos acaba no mesmo final', () => {
+  for (const p of ['solarpunk', 'tecnofeudal', 'deriva', 'saas', 'desligamento']) {
+    assert.equal(simulate({ Engine: comLegado(tudoAssinado()), CONTENT, policy: POLICIES[p] }).ending, p, p);
+  }
+});
+
+test('juntar todos os aditivos pede mais Cláusulas que ver os 6 finais uma vez', () => {
+  const total = CONTENT.aditivos.reduce((t, a) => t + a.custos.reduce((x, y) => x + y, 0), 0);
+  const inedito = 5 * Engine.K.CLAUSULAS_INEDITO + Engine.K.CLAUSULAS_INEDITO_DESLIGAMENTO;
+  assert.ok(total > inedito + 6 * 7, `aditivos ${total} vs ${inedito} de inédito + ~7 por partida`);
+  for (const a of CONTENT.aditivos) assert.equal(Object.keys(a.efeito).some(k => /axes|control|autonomy|drift/i.test(k)), false, a.id);
+});

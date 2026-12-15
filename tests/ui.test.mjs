@@ -262,9 +262,35 @@ test('buying the final upgrade shows the ending', async () => {
   const before = await S(page, () => window.__game.state.money);
   await page.locator('#click-btn').click({ force: true }).catch(() => {});
   assert.equal(await S(page, () => window.__game.state.money), before);
+  assert.match(await page.textContent('#restart-btn'), /Publicar Termos v2/);
+  assert.match(await page.textContent('#ending-ganho'), /Cláusulas, 5 delas por um final que você nunca tinha visto/);
   await page.click('#restart-btn');
   assert.equal(await page.isVisible('#ending'), false);
   assert.equal(await S(page, () => window.__game.state.ending), null);
+  // Termos v2: a partida nova espera atrás da janela dos termos, onde as Cláusulas compram aditivos.
+  await page.waitForSelector('#prestigio:not([hidden])');
+  assert.match(await page.textContent('#pr-title'), /Termos de Uso v2/);
+  assert.match(await page.textContent('#pr-galeria'), /Solarpunk cooperativo/);
+  assert.match(await page.textContent('#pr-clausulas'), /horta comunitária/);
+  const l = await S(page, () => window.__game.state.legado);
+  assert.equal(l.versao, 2); assert.deepEqual(l.finais, { solarpunk: 1 }); assert.ok(l.clausulas >= 5);
+  await page.click('[data-aditivo-id="clique"]');
+  assert.equal(await S(page, () => window.__game.state.legado.aditivos.clique), 1);
+  assert.equal(await S(page, () => window.__game.state.time), 0, 'o relógio espera o aceite');
+  await page.click('#pr-ok');
+  assert.equal(await page.isHidden('#prestigio'), true);
+  await page.reload(); await page.waitForFunction(() => window.__game);
+  assert.equal(await S(page, () => window.__game.state.legado.aditivos.clique), 1, 'o legado sobrevive ao reload');
+  await context.close();
+});
+
+test('recomeçar no meio da partida guarda as Cláusulas e avisa', async () => {
+  const { page, context } = await open();
+  await S(page, () => { const s = window.__game.state; s.legado.versao = 3; s.legado.clausulas = 4; s.money = 500; });
+  await page.click('#reset-btn');
+  assert.match(await page.textContent('#reset-q'), /Cláusulas e os aditivos ficam/);
+  await page.click('#reset-yes');
+  assert.deepEqual(await S(page, () => [window.__game.state.money, window.__game.state.legado.clausulas]), [0, 4]);
   await context.close();
 });
 
@@ -294,11 +320,11 @@ test('the ending says it is one of six and how many decisions were answered', as
   };
   assert.equal(await tally('all'), 'Você respondeu todas as 15 decisões que apareceram.');
   assert.match(await page.textContent('#ending .kicker'), /um de seis/);
-  await page.click('#restart-btn');
+  await page.click('#restart-btn'); await page.click('#pr-ok');
   assert.equal(await tally(9), 'Você respondeu 9 das 15 decisões. As outras 6 ficaram esperando. A SYN não esperou.');
-  await page.click('#restart-btn');
+  await page.click('#restart-btn'); await page.click('#pr-ok');
   assert.equal(await tally(14), 'Você respondeu 14 das 15 decisões. A outra ficou esperando. A SYN não esperou.');
-  await page.click('#restart-btn');
+  await page.click('#restart-btn'); await page.click('#pr-ok');
   assert.equal(await tally(0), 'Você deixou as 15 decisões esperando. A SYN não esperou.');
   await context.close();
 });

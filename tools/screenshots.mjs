@@ -26,8 +26,8 @@ async function page(viewport, colorScheme = 'light', { intro = false } = {}) {
 // (com a primeira opção que centraliza), jornal cheio.
 async function midEra(p, era, { feed = true } = {}) {
   await p.evaluate(({ era, feed }) => {
-    // "Jogar de novo" zera o estado e o render; __game.render() sozinho não reabre um final já mostrado.
-    document.getElementById('restart-btn').click();
+    // Recomeçar zera o estado e o render; __game.render() sozinho não reabre um final já mostrado.
+    window.__game.restart();
     document.activeElement?.blur(); // restart() foca o chip; sem isso o anel de foco aparece na foto
     const g = window.__game, E = g.Engine, C = g.CONTENT, s = g.state;
     s.era = era;
@@ -122,6 +122,16 @@ for (const [id, nome] of [['lixeira', 'arquivo-lixeira'], ['termos', 'arquivo-te
 }
 await p.click('#organizar');
 for (const id of Object.keys(ENDS)) { await ending(p, id); await shot(p, `final-${id}`); }
+// Termos v2: depois do Desligamento, numa partida que já viu Máquinas e Deriva, com um aditivo assinado.
+await p.evaluate(() => {
+  const s = window.__game.state;
+  s.legado = { versao: 1, clausulas: 3, aditivos: {}, finais: { maquinas: 2, deriva: 1 } };
+  s.totalEarned = 2.9e8; window.__game.render(true);
+});
+await p.click('#restart-btn'); await p.click('[data-aditivo-id="clique"]');
+await p.evaluate(() => { document.activeElement?.blur(); document.querySelector('#prestigio .win-body').scrollTop = 0; }); await p.waitForTimeout(200);
+await shot(p, 'termos-v2');
+await p.click('#pr-ok');
 await p.context().close();
 
 p = await page(DESK, 'dark'); await midEra(p, 3); await shot(p, 'principal-era3-escuro');
@@ -137,7 +147,9 @@ await p.click('#dilema-depois');
 await p.evaluate(() => { window.__game.ausencia(3 * 3600 + 25 * 60); document.activeElement?.blur(); }); await p.waitForTimeout(200);
 await shot(p, 'volta-celular');
 await p.click('#volta-ok');
-await ending(p, 'solarpunk'); await shot(p, 'final-celular'); await p.context().close();
+await ending(p, 'solarpunk'); await shot(p, 'final-celular');
+await p.click('#restart-btn'); await p.evaluate(() => document.activeElement?.blur()); await p.waitForTimeout(200);
+await shot(p, 'termos-v2-celular'); await p.context().close();
 
 await browser.close(); server.close();
 console.log(`${shots.length} screenshots em docs/telas/:\n` + shots.join('\n'));

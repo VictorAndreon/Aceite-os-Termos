@@ -139,3 +139,47 @@ test('savedAt sobrevive ao save e é descartado se não for número', () => {
   s.savedAt = 'ontem';
   assert.equal('savedAt' in Engine.deserialize(Engine.serialize(s), FIX), false);
 });
+
+test('prestígio: só depois de um final, rende Cláusulas e começa de novo na garagem com o legado', () => {
+  const C = { ...FIX, aditivos: [{ id: 'cl', efeito: { clickMult: 2 }, custos: [3, 5] }, { id: 'cap', efeito: { dinheiro: [100, 900] }, custos: [1, 1] }] };
+  const s = Engine.newState(C);
+  assert.equal(Engine.prestigiar(s, C), null);
+  s.totalEarned = 8e6 * Engine.K.CLAUSULAS_ESCALA; s.ending = 'saas'; s.axes = { control: 40, autonomy: 40 };
+  assert.deepEqual(Engine.clausulasDoFinal(s, C), { receita: 200, inedito: Engine.K.CLAUSULAS_INEDITO, total: 200 + Engine.K.CLAUSULAS_INEDITO });
+  const n = Engine.prestigiar(s, C);
+  assert.equal(n.legado.versao, 2); assert.deepEqual(n.legado.finais, { saas: 1 });
+  assert.equal(n.legado.clausulas, 205);
+  assert.equal(n.ending, null); assert.equal(n.era, 1); assert.equal(n.money, 0);
+  assert.deepEqual(n.axes, { control: 0, autonomy: 0 });
+  n.ending = 'saas'; n.totalEarned = 0;
+  assert.equal(Engine.clausulasDoFinal(n, C).inedito, 0, 'final repetido não paga bônus');
+  n.ending = 'desligamento';
+  assert.equal(Engine.clausulasDoFinal(n, C).inedito, Engine.K.CLAUSULAS_INEDITO_DESLIGAMENTO);
+});
+
+test('aditivos: custam Cláusulas, sobem de nível até o máximo e valem na partida', () => {
+  const C = { ...FIX, aditivos: [{ id: 'cl', efeito: { clickMult: 2 }, custos: [3, 5] }, { id: 'cap', efeito: { dinheiro: [100, 900] }, custos: [1, 1] }] };
+  const s = Engine.newState(C, { versao: 2, clausulas: 10, aditivos: {}, finais: {} });
+  const v = Engine.clickValue(s, C);
+  assert.equal(Engine.comprarAditivo(s, C, 'cl'), true);
+  assert.equal(Engine.clickValue(s, C), v * 2);
+  assert.equal(Engine.comprarAditivo(s, C, 'cl'), true);
+  assert.equal(Engine.custoAditivo(s, C, 'cl'), null);
+  assert.equal(Engine.comprarAditivo(s, C, 'cl'), false);
+  assert.equal(s.legado.clausulas, 2);
+  assert.equal(Engine.comprarAditivo(s, C, 'cap'), true);
+  assert.equal(s.money, 100, 'capital semente vale já na partida que começa');
+  assert.equal(Engine.comprarAditivo(s, C, 'cap'), true);
+  assert.equal(s.money, 900);
+  assert.equal(Engine.newState(C, s.legado).money, 900);
+  assert.equal(Engine.comprarAditivo(s, C, 'cap'), false);
+});
+
+test('um legado estragado no save vira um legado válido', () => {
+  const C = { ...FIX, aditivos: [{ id: 'cl', efeito: { clickMult: 2 }, custos: [3, 5] }] };
+  const s = Engine.newState(C);
+  s.legado = { versao: 'x', clausulas: -3, aditivos: { cl: 99, nada: 2 }, finais: { saas: 2, inventado: 1 } };
+  assert.deepEqual(Engine.deserialize(Engine.serialize(s), C).legado, { versao: 1, clausulas: 0, aditivos: { cl: 2 }, finais: { saas: 2 } });
+  delete s.legado;
+  assert.deepEqual(Engine.deserialize(Engine.serialize(s), C).legado, { versao: 1, clausulas: 0, aditivos: {}, finais: {} });
+});

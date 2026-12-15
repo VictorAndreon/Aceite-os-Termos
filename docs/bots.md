@@ -27,6 +27,21 @@ Os rótulos dos eixos ficam em `ROTULOS`, no próprio leitor, e a leitura grava 
 
 O jornal tem leitura própria, em `tests/leitura-jornal.json`. Outra instância nova recebe o mesmo contexto e todas as manchetes e incidentes, embaralhados e sem ids, porque no código eles estão agrupados por mundo. Para cada item, ela diz em que mundo você parece estar quando ele sai: deriva, máquinas, solarpunk, tecnofeudal, centro ou "qualquer". Refaça com `prompt-jornal` e `salvar-jornal`; o teste avisa quando uma manchete muda.
 
+## Prestígio e ausência (15/12/2026)
+
+**Ausência.** O tempo fora não passa pelos bots: o relógio da partida fica parado e só o dinheiro entra (50% do ritmo, até 8 h). Com o bot "Só lucro" saindo uma noite inteira no meio da partida, ele termina 10 a 17 min antes dos 57 min, conforme a hora em que sai. A tabela abaixo não muda.
+
+**Aditivos.** Calibrados para a volta seguinte não virar corrida. Média de 2 seeds × 1 e 3 cliques/s:
+
+| Aditivos | Só lucro | Cola os eixos → Solarpunk | Deixa tudo esperando |
+|---|---|---|---|
+| Nenhum | 53 min | 84 min | 59 min |
+| 1 nível de clique, infraestrutura e caixa (o que a 1ª volta paga) | 50 min | 81 min | 57 min |
+| Metade (clique 3, infraestrutura 3, caixa 2) | 41 min | 72 min | 49 min |
+| Todos | 35 min | 67 min | 43 min |
+
+A primeira versão, com +25% no clique e +10% na infraestrutura por nível, levava o Só lucro a 18 min com tudo assinado. Por isso ficou +15% e +3%. Os testes travam três coisas: com tudo assinado, o Só lucro leva pelo menos 30 min; os bots que colam nos eixos chegam no mesmo final com e sem aditivos; e juntar todos os aditivos custa mais Cláusulas que ver os 6 finais uma vez.
+
 ## Depois dos dilemas (15/12/2026)
 
 As 28 decisões soltas viraram 15 dilemas, com 4 cartas novas para os lados que faltavam: "falar com um humano", Feed cronológico, Recusar o contrato de vigilância e Auditoria pública. As duas leituras foram refeitas do zero, por instâncias novas.

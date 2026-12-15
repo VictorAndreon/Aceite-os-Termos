@@ -95,16 +95,66 @@ test('double-clicking an upgrade buys only that upgrade', async () => {
   await context.close();
 });
 
-test('upgrade cards show their mechanical effect and stale decisions are tucked away', async () => {
+test('project cards show their mechanical effect and stale projects are tucked away', async () => {
   const { page, context } = await open();
-  assert.match(await page.textContent('[data-upgrade-id="raspagem"] .effect'), /\+5% receita/);
   assert.match(await page.textContent('[data-upgrade-id="r_ngram"] .effect'), /\+30M parâmetros/);
+  assert.equal(await page.locator('#upgrades [data-upgrade-id="raspagem"]').count(), 0, 'decisão não é projeto');
   assert.match(await page.textContent('#capacity'), /próxima era/);
   await S(page, () => { const g = window.__game; g.state.era = 3; g.state.capacity = 1e10; g.render(); });
-  assert.equal(await page.locator('#upgrades > .list > [data-upgrade-id="raspagem"]').count(), 0);
-  assert.equal(await page.locator('#upgrades details [data-upgrade-id="raspagem"]').count(), 1);
+  assert.equal(await page.locator('#upgrades > .list > [data-upgrade-id="r_ngram"]').count(), 0);
+  assert.equal(await page.locator('#upgrades details [data-upgrade-id="r_ngram"]').count(), 1);
   const y = await S(page, () => document.querySelector('#generators').getBoundingClientRect().top);
   assert.ok(y < 1800, `generators at ${y}px`);
+  await context.close();
+});
+
+test('a released decision opens a window, waits when postponed and keeps only the chosen option', async () => {
+  const { page, errors, context } = await open();
+  await S(page, () => { const g = window.__game; g.state.money = 400; g.state.totalEarned = 400; g.render(); });
+  const card = page.locator('[data-dilema-id="d_dados"]');
+  assert.equal(await card.isVisible(), true);
+  assert.match(await card.textContent(), /Decisão liberada[\s\S]*De onde vêm os dados\?[\s\S]*2 opções · a partir de \$ 300/);
+  await card.click();
+  assert.equal(await page.isVisible('#dilema'), true);
+  assert.equal(await S(page, () => document.activeElement.id), 'dilema-depois', 'o foco não cai numa opção');
+  assert.equal(await S(page, () => document.querySelector('main').inert), true);
+  assert.deepEqual(await page.locator('#dilema-opcoes [data-upgrade-id]').evaluateAll(bs => bs.map(b => b.dataset.upgradeId)), ['voluntarios', 'raspagem']);
+  assert.match(await page.textContent('#dilema [data-upgrade-id="raspagem"] .effect'), /\+5% receita/);
+  assert.equal(await page.isDisabled('#dilema [data-upgrade-id="voluntarios"]'), true, 'cara demais por enquanto');
+  await page.click('#dilema-depois');
+  assert.equal(await page.isVisible('#dilema'), false);
+  await page.waitForTimeout(300);
+  assert.equal(await card.isVisible(), true, 'sem resposta, ele espera');
+  await card.click();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.isVisible('#dilema'), false);
+  await card.click();
+  await page.click('#dilema [data-upgrade-id="raspagem"]');
+  assert.equal(await page.isVisible('#dilema'), false);
+  assert.deepEqual(await S(page, () => Object.keys(window.__game.state.upgrades)), ['raspagem']);
+  assert.equal(await card.count(), 0);
+  assert.equal(await S(page, () => document.activeElement.id), 'dilemas-h');
+  await S(page, () => { const g = window.__game; g.state.money = 1e6; g.render(); });
+  await page.click('[data-dilema-id="d_atendimento"]');
+  await page.dblclick('#dilema [data-upgrade-id="faq_bot"]');
+  await page.waitForTimeout(100);
+  assert.deepEqual(await S(page, () => Object.keys(window.__game.state.upgrades)), ['raspagem', 'faq_bot'], 'duplo clique escolhe uma vez só');
+  assert.match(await page.textContent('#dilemas details[data-k="done"] summary'), /Já decididas \(2\)/);
+  assert.match(await page.textContent('#dilemas .decididas'), /De onde vêm os dados\?\s*Raspagem da internet inteira/);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('unanswered decisions from past eras keep waiting in the list', async () => {
+  const { page, context } = await open();
+  await S(page, () => { const g = window.__game; Object.assign(g.state, { era: 3, capacity: 1e10, totalEarned: 1e9 }); g.render(); });
+  assert.match(await page.textContent('[data-dilema-id="d_agentes"] .tag'), /Decisão liberada/);
+  assert.equal(await page.locator('#dilemas > .list [data-dilema-id]:visible').count(), 4, 'só as da era atual ficam abertas');
+  assert.match(await page.textContent('#dilemas details[data-k="old"] summary'), /Esperando desde eras anteriores \(6\)/);
+  await page.click('#dilemas details[data-k="old"] summary');
+  assert.match(await page.textContent('[data-dilema-id="d_dados"] .tag'), /Esperando desde a era 1/);
+  await page.click('[data-dilema-id="d_dados"]');
+  assert.equal(await page.isVisible('#dilema'), true, 'e continuam respondíveis');
   await context.close();
 });
 
@@ -148,28 +198,29 @@ test('the terms warn about decisions and the six endings without saying which', 
   await context.close();
 });
 
-test('the ending says it is one of six and how many decisions were accepted', async () => {
+test('the ending says it is one of six and how many decisions were answered', async () => {
   const { page, context } = await open();
-  const tally = async ids => {
-    await page.evaluate(ids => {
+  const tally = async n => {
+    await page.evaluate(n => {
       const g = window.__game, C = g.CONTENT;
       g.state.ending = null;
       Object.assign(g.state, { era: 5, money: 1e30, capacity: 1e14, upgrades: {} });
-      const moral = C.upgrades.filter(u => !u.shutdown && !u.ending && (u.axes.control || u.axes.autonomy));
-      for (const u of ids === 'all' ? moral : moral.slice(0, ids)) g.state.upgrades[u.id] = true;
+      for (const d of C.dilemmas.slice(0, n)) g.state.upgrades[d.options[0]] = true;
       g.render(true);
-    }, ids);
+    }, n === 'all' ? 99 : n);
     await page.waitForTimeout(450); // a loja ignora compras a menos de 400 ms da anterior (trava de clique duplo)
     await page.click('[data-upgrade-id="lancar_vinf"]');
     await page.waitForSelector('#ending', { state: 'visible' });
     return (await page.textContent('#ending-tally')).trim();
   };
-  assert.equal(await tally('all'), 'Você aceitou todas as 28 decisões que apareceram. Ninguém leu.');
+  assert.equal(await tally('all'), 'Você respondeu todas as 15 decisões que apareceram.');
   assert.match(await page.textContent('#ending .kicker'), /um de seis/);
   await page.click('#restart-btn');
-  assert.equal(await tally(17), 'Você aceitou 17 das 28 decisões que apareceram.');
+  assert.equal(await tally(9), 'Você respondeu 9 das 15 decisões. As outras 6 ficaram esperando. A SYN não esperou.');
   await page.click('#restart-btn');
-  assert.equal(await tally(0), 'Você recusou todas as 28 decisões que apareceram. Também é uma decisão.');
+  assert.equal(await tally(14), 'Você respondeu 14 das 15 decisões. A outra ficou esperando. A SYN não esperou.');
+  await page.click('#restart-btn');
+  assert.equal(await tally(0), 'Você deixou as 15 decisões esperando. A SYN não esperou.');
   await context.close();
 });
 
@@ -273,15 +324,19 @@ test('the first visit opens the terms, and accepting them starts the game', asyn
 test('the shop unlocks items as the company earns', async () => {
   const { page, context } = await open();
   assert.equal(await page.locator('#upgrades [data-upgrade-id]:visible').count(), 0);
-  assert.match(await page.textContent('#up-next'), /próxima decisão… 0%/);
+  assert.equal(await page.locator('#dilemas [data-dilema-id]:visible').count(), 0);
+  assert.match(await page.textContent('#up-next'), /próximo projeto… 0%/);
+  assert.match(await page.textContent('#dil-next'), /próxima decisão… 0%/);
   assert.equal(await page.isVisible('[data-gen-id="notebook"]'), true);
   assert.equal(await page.isVisible('[data-gen-id="porao"]'), false);
   await S(page, () => { const g = window.__game; g.state.totalEarned = 150; g.render(); });
   assert.equal(await page.isVisible('[data-upgrade-id="r_ngram"]'), true);
-  assert.equal(await page.isVisible('[data-upgrade-id="raspagem"]'), false);
-  assert.match(await page.textContent('#up-next'), /50%/);
+  assert.equal(await page.isVisible('[data-dilema-id="d_dados"]'), false);
+  assert.match(await page.textContent('#up-next'), /próximo projeto… 10%/);
+  assert.match(await page.textContent('#dil-next'), /50%/);
   await S(page, () => { const g = window.__game; g.state.totalEarned = 1e6; g.render(); });
   assert.equal(await page.isVisible('#up-next'), false);
+  assert.equal(await page.isVisible('#dil-next'), false);
   assert.equal(await page.isVisible('#gen-next'), false);
   assert.equal(await page.isVisible('[data-gen-id="porao"]'), true);
   await context.close();

@@ -20,6 +20,12 @@ export const FIX = {
     { id: 'sd1', name: 'SD1', desc: '', era: 1, cost: 10, shutdown: true, axes: ax(0, 0), effects: { prodMult: 0.5 } },
     { id: 'sd2', name: 'SD2', desc: '', era: 1, cost: 10, requires: ['sd1'], shutdown: true, ending: 'desligamento', axes: ax(0, 0), effects: {} },
     { id: 'fin', name: 'FIN', desc: '', era: 5, cost: 1, ending: 'auto', axes: ax(0, 0), effects: {} },
+    { id: 'x2a', name: 'X2A', desc: '', era: 2, cost: 40, axes: ax(0, 8), effects: {} },
+    { id: 'x2b', name: 'X2B', desc: '', era: 2, cost: 5, axes: ax(0, -8), effects: {} },
+  ],
+  dilemmas: [
+    { id: 'd1', era: 1, title: 'D1', desc: '', options: ['a1', 'm1'] },
+    { id: 'd2', era: 2, title: 'D2', desc: '', options: ['x2a', 'x2b'] },
   ],
   headlines: [
     { id: 'h1', text: 'h1' },

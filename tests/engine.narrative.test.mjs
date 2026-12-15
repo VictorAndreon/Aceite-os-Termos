@@ -101,11 +101,13 @@ test('old saves with boolean seen flags still pick headlines', () => {
   assert.equal(Engine.pickHeadline(q, FIX, Engine.makeRng(1)).id, 'h1');
 });
 
-test('decisionTally counts only decisions that move the axes, up to the current era', () => {
+test('decisionTally counts answered dilemmas, up to the current era', () => {
   const s = Engine.newState(FIX);
-  assert.deepEqual(Engine.decisionTally(s, FIX), { accepted: 0, offered: 3 });
+  assert.deepEqual(Engine.decisionTally(s, FIX), { accepted: 0, offered: 1 });
   Object.assign(s.upgrades, { m1: true, r1: true, sd1: true });
-  assert.deepEqual(Engine.decisionTally(s, FIX), { accepted: 1, offered: 3 });
+  assert.deepEqual(Engine.decisionTally(s, FIX), { accepted: 1, offered: 1 });
+  s.era = 2;
+  assert.deepEqual(Engine.decisionTally(s, FIX), { accepted: 1, offered: 2 });
 });
 
 test('when only reprints are left the paper slows down to one every 45-75s', () => {

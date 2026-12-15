@@ -11,6 +11,7 @@ const allText = () => [
   ...C.eras.flatMap(e => [e.name, e.tagline]),
   ...C.generators.flatMap(g => [g.name, g.desc]),
   ...C.upgrades.flatMap(u => [u.name, u.desc]),
+  ...C.dilemmas.flatMap(d => [d.title, d.desc]),
   ...C.headlines.map(h => h.text), ...C.incidents.map(i => i.text),
   ...Object.values(C.endings).flatMap(e => [e.title, e.text]),
 ];
@@ -59,6 +60,34 @@ test('upgrade mix per era', () => {
   assert.deepEqual(chain[1].requires, ['sd_plano']); assert.deepEqual(chain[2].requires, ['sd_desativa']);
   assert.equal(chain[2].ending, 'desligamento');
   assert.equal(C.upgrades.filter(isMoral).every(u => u.axes.control || u.axes.autonomy), true);
+});
+
+test('every decision belongs to exactly one dilemma of its own era, with at least two options', () => {
+  const seen = new Map();
+  for (const d of C.dilemmas) {
+    assert.ok(d.options.length >= 2, `${d.id}: ${d.options.length} opções`);
+    assert.ok(d.title && d.desc && d.desc.length <= 140, d.id);
+    assert.doesNotMatch(d.desc, MORALISM, d.id);
+    for (const id of d.options) {
+      const u = C.upgrades.find(x => x.id === id);
+      assert.ok(u && isMoral(u), `${d.id}: ${id} não é decisão`);
+      assert.equal(u.era, d.era, `${d.id}: ${id} é da era ${u.era}`);
+      assert.ok(!seen.has(id), `${id} está em ${seen.get(id)} e em ${d.id}`);
+      seen.set(id, d.id);
+    }
+  }
+  for (const u of C.upgrades.filter(isMoral)) assert.ok(seen.has(u.id), `${u.id} sem dilema`);
+  assert.equal(new Set(C.dilemmas.map(d => d.id)).size, C.dilemmas.length);
+  for (let e = 1; e <= 5; e++) assert.ok(C.dilemmas.some(d => d.era === e), `era ${e} sem dilema`);
+});
+
+// Um dilema em que todas as opções empurram para o mesmo lado não é escolha.
+test('every dilemma has options that pull to different sides', () => {
+  for (const d of C.dilemmas) {
+    const ups = d.options.map(id => C.upgrades.find(u => u.id === id));
+    const lados = eixo => new Set(ups.map(u => Math.sign(u.axes[eixo])));
+    assert.ok(lados('control').size > 1 || lados('autonomy').size > 1, d.id);
+  }
 });
 
 test('no free lunch in the good corner', () => {

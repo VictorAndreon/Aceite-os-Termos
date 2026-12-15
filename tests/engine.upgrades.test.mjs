@@ -26,6 +26,36 @@ test('buyUpgrade applies cost, axes, capacity and clamp', () => {
   assert.equal(Engine.buyUpgrade(poor, FIX, 'm1'), false); assert.equal(poor.money, 0);
 });
 
+test('choosing one option of a dilemma discards the others', () => {
+  const s = Engine.newState(FIX); s.money = 1000;
+  assert.equal(Engine.dilemmaOf(FIX, 'm1').id, 'd1'); assert.equal(Engine.dilemmaOf(FIX, 'r1'), null);
+  assert.equal(Engine.dilemmaChoice(s, FIX, FIX.dilemmas[0]), null);
+  assert.equal(Engine.buyUpgrade(s, FIX, 'a1'), true);
+  assert.equal(Engine.dilemmaChoice(s, FIX, FIX.dilemmas[0]).id, 'a1');
+  assert.ok(!Engine.availableUpgrades(s, FIX).some(u => u.id === 'm1'));
+  assert.equal(Engine.buyUpgrade(s, FIX, 'm1'), false); assert.equal(s.money, 970);
+  assert.ok(Engine.availableUpgrades(s, FIX).some(u => u.id === 'r1'), 'o que não é dilema continua à venda');
+});
+
+test('open dilemmas wait forever, gated by era and sorted by era and cheapest option', () => {
+  const s = Engine.newState(FIX);
+  assert.deepEqual(Engine.openDilemmas(s, FIX).map(d => d.id), ['d1']);
+  for (let i = 0; i < 100; i++) Engine.tick(s, FIX, 60, never);
+  assert.deepEqual(Engine.openDilemmas(s, FIX).map(d => d.id), ['d1'], 'ninguém responde por você');
+  s.era = 2;
+  assert.deepEqual(Engine.openDilemmas(s, FIX).map(d => d.id), ['d1', 'd2']);
+  s.upgrades.x2b = true;
+  assert.deepEqual(Engine.openDilemmas(s, FIX).map(d => d.id), ['d1']);
+  s.ending = 'saas';
+  assert.deepEqual(Engine.openDilemmas(s, FIX), []);
+});
+
+test('an old save that owns two options of one dilemma counts it once', () => {
+  const s = Engine.newState(FIX); Object.assign(s.upgrades, { m1: true, a1: true });
+  assert.deepEqual(Engine.decisionTally(s, FIX), { accepted: 1, offered: 1 });
+  assert.deepEqual(Engine.openDilemmas(s, FIX), []);
+});
+
 test('quadrantOf maps axes to endings', () => {
   const q = (c, a) => Engine.quadrantOf({ control: c, autonomy: a });
   assert.equal(q(0, 0), 'saas'); assert.equal(q(14, -14), 'saas');

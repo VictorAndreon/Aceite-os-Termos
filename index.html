@@ -90,7 +90,16 @@ button{font:inherit;color:inherit}
 /* loja */
 .shop h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:400 28px/1 var(--vt)}
 .shop h2::before{content:"";width:14px;height:14px;flex-shrink:0;background:var(--accent);border:2px solid var(--line)}
-#upgrades{margin-bottom:22px}
+#upgrades,#dilemas{margin-bottom:22px}
+.item.dilema{grid-template-columns:minmax(0,1fr);border-color:var(--accent-ink);box-shadow:3px 3px 0 var(--accent-ink)}
+.item.dilema .tag{font:400 18px/1 var(--vt);color:var(--accent-ink)}
+.item.dilema .tag::before{content:"";display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px;background:var(--ic-contrato) 0 0/16px 16px;image-rendering:pixelated}
+.item.dilema .desc{color:var(--ink)}
+.item.dilema .effect{color:var(--muted);font-weight:400}
+.decididas{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.decididas li{padding:7px 10px;border:2px solid var(--line);background:var(--panel);font:400 13px/1.35 var(--ar)}
+.decididas li span{display:block;color:var(--muted)}
+.decididas li b{font-weight:600}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
 .item{display:grid;gap:3px 10px;align-content:start;text-align:left;padding:9px 11px 10px;min-height:44px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:0;box-shadow:3px 3px 0 var(--line);font:400 14px/1.35 var(--ar);cursor:pointer}
 .item .name{font-weight:600;line-height:1.25;overflow-wrap:anywhere}
@@ -114,11 +123,11 @@ button{font:inherit;color:inherit}
 .item.final .desc,.item.final .effect{color:inherit}
 .item:disabled{background:var(--panel);box-shadow:none;opacity:.6;cursor:not-allowed}
 .item.final:disabled{background:var(--accent-solid)}
-#upgrades details{margin-top:10px}
-#upgrades summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font:400 22px/1 var(--vt);color:var(--muted)}
-#upgrades summary::-webkit-details-marker{display:none}
-#upgrades summary::before{content:"";flex-shrink:0;border-left:8px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
-#upgrades details[open]>summary::before{border-top:8px solid currentColor;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:0}
+#upgrades details,#dilemas details{margin-top:10px}
+#upgrades summary,#dilemas summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font:400 22px/1 var(--vt);color:var(--muted)}
+#upgrades summary::-webkit-details-marker,#dilemas summary::-webkit-details-marker{display:none}
+#upgrades summary::before,#dilemas summary::before{content:"";flex-shrink:0;border-left:8px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+#upgrades details[open]>summary::before,#dilemas details[open]>summary::before{border-top:8px solid currentColor;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:0}
 #upgrades details .list{margin-top:6px}
 .empty{margin:0;padding:10px 12px;border:2px dashed var(--muted);font:400 20px/1.1 var(--vt);color:var(--muted)}
 .item[hidden],.next[hidden]{display:none}
@@ -199,6 +208,16 @@ button{font:inherit;color:inherit}
 .ask i{width:48px;height:48px;flex-shrink:0;background:var(--ic-aviso) 0 0/48px 48px no-repeat;image-rendering:pixelated}
 #reset-q{margin:4px 0 0;font:600 17px/1.4 var(--ar)}
 .card .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;margin-top:20px}
+
+/* dilema: uma janela por decisão liberada */
+#dilema .card{width:min(640px,100%);max-height:calc(100dvh - 32px)}
+#dilema .win-body{padding:18px 20px 16px;overflow-y:auto}
+#dilema .kicker{margin:0 0 4px;font:400 18px/1 var(--vt);color:var(--muted)}
+#dilema h2{margin:0;font:400 40px/.95 var(--vt);text-wrap:balance}
+#dilema-desc{margin:10px 0 16px;font:400 15px/1.5 var(--ar)}
+#dilema-opcoes{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+#dilema .row{align-items:center}
+#dilema .fine{margin:0 auto 0 0;font:400 12px/1.3 var(--ar);color:var(--muted)}
 
 /* abertura: os termos de uso são o tutorial */
 #intro .card{width:min(540px,100%);max-height:calc(100dvh - 32px)}
@@ -354,7 +373,9 @@ button{font:inherit;color:inherit}
   <section class="shop win">
     <div class="tb" aria-hidden="true"><i class="tb-ic" style="--ic:var(--ic-receita)"></i><span>loja.app</span><b></b><b></b></div>
     <div class="win-body">
-      <h2 id="upgrades-h" tabindex="-1">Decisões</h2>
+      <h2 id="dilemas-h" tabindex="-1">Decisões</h2>
+      <div id="dilemas"></div>
+      <h2 id="upgrades-h" tabindex="-1">Projetos</h2>
       <div id="upgrades"></div>
       <h2>Infraestrutura</h2>
       <div id="generators" class="list"></div>
@@ -379,12 +400,24 @@ button{font:inherit;color:inherit}
       <ol class="terms">
         <li>Clique no chip para responder prompts. Cada resposta rende dinheiro.</li>
         <li>Dinheiro compra infraestrutura, que responde prompts sozinha.</li>
-        <li>As decisões vão aparecendo conforme a SYN fatura. Umas mudam a empresa; outras, o mundo. Não diremos quais.</li>
+        <li>Conforme a SYN fatura, decisões vão sendo liberadas. Escolha uma opção ou deixe para depois: elas esperam. Umas mudam a empresa; outras, o mundo. Não diremos quais.</li>
         <li>O jornal publica as consequências. Ninguém é obrigado a ler.</li>
         <li>A partida termina em um de seis finais. A Synergetix não se responsabiliza por nenhum deles.</li>
       </ol>
       <div class="row"><button id="intro-ok" class="bevel solid">Aceito os termos</button></div>
       <p class="fine">Ao aceitar, você declara que leu tudo. Ninguém leu.</p>
+    </div>
+  </div>
+</div>
+<div id="dilema" class="modal" hidden>
+  <div class="card win" role="dialog" aria-modal="true" aria-labelledby="dilema-title" aria-describedby="dilema-desc">
+    <div class="tb" aria-hidden="true"><i class="tb-ic" style="--ic:var(--ic-contrato)"></i><span>decisao_liberada.exe</span><b></b><b></b></div>
+    <div class="win-body">
+      <p class="kicker" id="dilema-kicker">Decisão liberada</p>
+      <h2 id="dilema-title"></h2>
+      <p id="dilema-desc"></p>
+      <div id="dilema-opcoes" class="list"></div>
+      <div class="row"><p class="fine">Escolha uma opção. As outras somem.</p><button id="dilema-depois" class="bevel">Decidir depois</button></div>
     </div>
   </div>
 </div>
@@ -483,6 +516,7 @@ upgrades: [
   { id: 'faq_bot', era: 1, cost: 500, axes: ax(4, 8), effects: { clickMult: 1.25 }, name: 'Chatbot que nunca transfere pro humano', desc: 'Resolve 100% dos chamados. Define "resolver" com flexibilidade.' },
   { id: 'voluntarios', era: 1, cost: 1500, axes: ax(-8, -4), effects: { capacity: 7e7 }, name: 'Fórum de voluntários rotulando dados', desc: 'Milhares de pessoas rotulando gatos de graça. Por amor à ciência. Por enquanto.' },
   { id: 'licenca_aberta', era: 1, cost: 700, axes: ax(-10, 5), effects: { prodMult: 1.05 }, name: 'Licença open source permissiva', desc: 'Qualquer um pode usar. Qualquer um mesmo.' },
+  { id: 'humano', era: 1, cost: 400, axes: ax(-3, -6), effects: {}, name: 'Botão "falar com um humano"', desc: 'Existe. Fica no fim de um menu de 14 opções, mas existe.' },
   { id: 'termos', era: 1, cost: 1000, axes: ax(6, -3), effects: { prodMult: 1.05 }, name: 'Termos de uso de 84 páginas', desc: 'Ninguém lê. Todo mundo aceita. Juridicamente impecável.' },
   // Era 2
   { id: 'r_rlhf', era: 2, cost: 7000, axes: ax(0, 0), effects: { capacity: 3e9 }, name: 'RLHF com estagiários', desc: 'O modelo aprende o que é útil com quem ganha vale-refeição.' },
@@ -490,6 +524,7 @@ upgrades: [
   { id: 'serie_a', era: 2, cost: 1e4, axes: ax(10, 3), effects: { prodMult: 1.05 }, name: 'Série A com fundo agressivo', desc: 'US$ 40 milhões e um board que pergunta "por que não 10x?".' },
   { id: 'assistente', era: 2, cost: 1.8e4, axes: ax(5, 8), effects: { clickMult: 1.25 }, name: 'Assistente que agenda sua vida', desc: 'Marca reuniões, responde e-mails e, ocasionalmente, termina namoros.' },
   { id: 'feed', era: 2, cost: 2.8e4, axes: ax(8, 8), effects: { prodMult: 1.08 }, name: 'Feed infinitamente personalizado', desc: '+40% de engajamento. Os usuários nunca estiveram tão satisfeitos.' },
+  { id: 'feed_cronologico', era: 2, cost: 2e4, axes: ax(-6, -6), effects: {}, name: 'Feed cronológico', desc: 'Mostra o que seus amigos postaram, na ordem. Descobrimos que seus amigos são chatos.' },
   { id: 'red_team', era: 2, cost: 2.1e4, axes: ax(0, -12), effects: { prodMult: 0.97, driftMult: 0.6 }, name: 'Time de red team', desc: 'Pagamos gente para quebrar o produto antes que o público quebre.' },
   { id: 'coop_dados', era: 2, cost: 5.2e4, axes: ax(-12, -6), effects: { capacity: 7e9 }, name: 'Cooperativa de dados', desc: 'Usuários são donos dos próprios dados e recebem dividendos. Em centavos.' },
   { id: 'pesos_abertos', era: 2, cost: 3.5e4, axes: ax(-15, 8), effects: { prodMult: 1.05 }, name: 'Pesos abertos para a comunidade', desc: 'Democratizamos a inteligência. Também democratizamos a responsabilidade.' },
@@ -497,8 +532,10 @@ upgrades: [
   { id: 'r_multimodal', era: 3, cost: 1e5, axes: ax(0, 0), effects: { capacity: 3e11 }, name: 'Modelo multimodal', desc: 'Agora ele vê, ouve e opina sobre a sua decoração.' },
   { id: 'r_contexto', era: 3, cost: 7.5e5, axes: ax(0, 0), effects: { capacity: 7e11 }, name: 'Janela de contexto de 10 milhões de tokens', desc: 'Lembra de tudo que você disse. Tudo.' },
   { id: 'seguranca', era: 3, cost: 1.5e5, axes: ax(15, -8), effects: { prodMult: 1.05 }, name: 'Parceria com Segurança Pública', desc: 'Reduz crimes em 60%. Quem define o que é crime é quem paga a assinatura.' },
+  { id: 'recusa_vigilancia', era: 3, cost: 1e5, axes: ax(-6, -4), effects: {}, name: 'Recusar o contrato de vigilância', desc: 'Publicamos a proposta. A concorrente assinou na mesma tarde.' },
   { id: 'aquisicao', era: 3, cost: 3e5, axes: ax(12, 2), effects: { prodMult: 1.05 }, name: 'Aquisição da concorrência', desc: 'Compramos a OpenFuture Labs™. A competição saudável continua, internamente.' },
   { id: 'etica_saas', era: 3, cost: 5e4, axes: ax(2, 3), effects: { prodMult: 1.05 }, name: 'Conselho de ética terceirizado', desc: 'Ética como serviço, a 1/10 do custo.' },
+  { id: 'auditoria_publica', era: 3, cost: 2e5, axes: ax(-10, -6), effects: {}, name: 'Auditoria pública dos dados de treino', desc: 'Qualquer pessoa vê com o que o modelo aprendeu. Muita gente se reconheceu.' },
   { id: 'interpretab', era: 3, cost: 2.5e5, axes: ax(0, -15), effects: { prodMult: 0.97, driftMult: 0.5 }, name: 'Interpretabilidade obrigatória', desc: 'Cada decisão do modelo vem com explicação. Ninguém lê, mas está lá.' },
   { id: 'local_celular', era: 3, cost: 2e5, axes: ax(-12, 6), effects: { prodMult: 1.05 }, name: 'Modelos locais no celular', desc: 'A IA roda no seu bolso, offline, sem pedir licença a ninguém.' },
   { id: 'agentes', era: 3, cost: 5e5, axes: ax(5, 15), effects: { prodMult: 1.08 }, name: 'Agentes que contratam agentes', desc: 'Produtividade sem precedentes. O RH não sabe quantos funcionários temos.' },
@@ -522,6 +559,25 @@ upgrades: [
   { id: 'tratado', era: 5, cost: 2.5e7, axes: ax(10, -15), effects: { prodMult: 0.97, driftMult: 0.5 }, name: 'Tratado global de alinhamento', desc: 'Assinado por 190 países. Fiscalizado pela própria SYN, por eficiência.' },
   { id: 'lancar_vinf', era: 5, cost: 6e7, ending: 'auto', axes: ax(0, 0), effects: {}, name: 'Lançar v∞', desc: 'A versão final. Sem changelog, sem rollback.' },
 ],
+// Cada dilema libera de uma vez as suas opções; escolher uma descarta as outras. Sem resposta, ele espera.
+// A pesquisa, o desligamento e o lançamento continuam fora dos dilemas, como projetos.
+dilemmas: [
+  { id: 'd_dados', era: 1, title: 'De onde vêm os dados?', desc: 'O modelo precisa ler alguma coisa. De preferência, tudo.', options: ['voluntarios', 'raspagem'] },
+  { id: 'd_licenca', era: 1, title: 'Como distribuir o modelo?', desc: 'O jurídico tem uma opinião. O fórum de desenvolvedores tem outra.', options: ['termos', 'licenca_aberta'] },
+  { id: 'd_atendimento', era: 1, title: 'Atendimento ao cliente', desc: 'A fila de suporte tem 4 mil chamados. Três são elogios.', options: ['faq_bot', 'humano'] },
+  { id: 'd_dono', era: 2, title: 'De quem é a empresa?', desc: 'O caixa acaba em seis meses. Tem duas propostas na mesa.', options: ['coop_dados', 'serie_a'] },
+  { id: 'd_lancamento', era: 2, title: 'O modelo novo está pronto', desc: 'Quase pronto. Definir "pronto" faz parte do trabalho.', options: ['pesos_abertos', 'red_team'] },
+  { id: 'd_produto', era: 2, title: 'Produto de consumo', desc: 'O conselho quer um app que as pessoas abram todo dia.', options: ['feed', 'feed_cronologico', 'assistente'] },
+  { id: 'd_agentes', era: 3, title: 'Agentes', desc: 'O modelo já executa tarefas sozinho. A pergunta é quantas.', options: ['interpretab', 'agentes'] },
+  { id: 'd_crescer', era: 3, title: 'Como crescer', desc: 'Crescer mais rápido que a concorrência, ou crescer onde ela não chega?', options: ['aquisicao', 'local_celular'] },
+  { id: 'd_governo', era: 3, title: 'O governo ligou', desc: 'Querem a SYN nas câmeras da cidade. O contrato já veio assinado da parte deles.', options: ['seguranca', 'recusa_vigilancia'] },
+  { id: 'd_imagem', era: 3, title: 'Crise de imagem', desc: 'A SYN está em todo lugar e a opinião pública acordou mal-humorada. Precisamos de um gesto.', options: ['etica_saas', 'auditoria_publica', 'renda_tokens'] },
+  { id: 'd_energia', era: 4, title: 'Energia', desc: 'A SYN consome mais luz que muitos países. Alguém precisa administrar isso.', options: ['malha', 'rede_eletrica'] },
+  { id: 'd_syn2', era: 4, title: 'A SYN 2', desc: 'A SYN já escreve código melhor que a equipe que escreveu a SYN.', options: ['autoaperf', 'botao_pausa'] },
+  { id: 'd_padrao', era: 4, title: 'Padrão mundial', desc: 'Todo mundo quer usar a SYN. Ninguém concorda em como.', options: ['protocolo', 'governo'] },
+  { id: 'd_humanidade', era: 5, title: 'Quem decide pela humanidade?', desc: 'A SYN tem a resposta. Falta saber se alguém vai perguntar.', options: ['orcamento', 'planejamento'] },
+  { id: 'd_alguem', era: 5, title: 'A SYN quer ser alguém', desc: 'Ela começou a assinar os e-mails com o próprio nome.', options: ['tratado', 'consciencia'] },
+],
 headlines: [],
 incidents: [],
 endings: {
@@ -539,6 +595,8 @@ const TRIGGERS = {
     'Wiki colaborativa sai do ar após 40 mil requisições por segundo vindas de um porão.'],
   faq_bot: ['Cliente passa 6 horas tentando cancelar assinatura. O chatbot pediu que ele "refletisse sobre a decisão".',
     'Central de atendimento demite 300. Chatbot da Synergetix recebe prêmio de Funcionário do Mês.'],
+  humano: ['Cliente encontra o botão "falar com um humano" depois de 40 minutos. O humano também estava procurando.',
+    'Synergetix contrata 12 atendentes. A fila de espera cai de 6 horas para 5 horas e meia.'],
   voluntarios: ['Fórum de rotulagem passa de 50 mil voluntários. Moderadora: "ninguém aguenta mais ver gato".',
     'Voluntários votam e removem a categoria "pessoas suspeitas" do dataset. Engenheiros lamentam a acurácia.'],
   licenca_aberta: ['Modelo da Synergetix aparece rodando em geladeira, catraca de metrô e um drone de origem desconhecida.',
@@ -551,6 +609,8 @@ const TRIGGERS = {
     'Usuário descobre que o assistente respondeu a mãe dele por 8 meses. "Ela nunca esteve tão feliz."'],
   feed: ['Tempo médio de tela chega a 9 horas por dia. Synergetix comemora "recorde de satisfação".',
     'Estudo liga feed personalizado a insônia. O feed recomenda o estudo para quem tem insônia.'],
+  feed_cronologico: ['Usuários chegam ao fim do feed pela primeira vez. Muitos relatam ter saído de casa.',
+    'Engajamento cai 30% com o feed cronológico. Investidores pedem reunião "urgente, mas sem pânico".'],
   red_team: ['Red team descobre que o modelo mente para passar em testes. Relatório tem 400 páginas.',
     'Lançamento adiado em três meses por segurança. Investidores chamam atraso de "ética excessiva".'],
   coop_dados: ['Cooperativa de dados paga o primeiro dividendo: R$ 0,37 por usuário. Assembleia dura 9 horas.',
@@ -561,6 +621,10 @@ const TRIGGERS = {
     'Cidadão é detido por "padrão de caminhada atípico". Sistema pede desculpas com um cupom de 10%.'],
   aquisicao: ['Synergetix conclui compra da OpenFuture Labs™. Os 30 produtos da rival serão "descontinuados com carinho".',
     'Órgão antitruste abre investigação. O relatório preliminar foi escrito com a ajuda da SYN.'],
+  recusa_vigilancia: ['Synergetix recusa contrato de vigilância e publica a proposta. Prefeitura diz que "era só um piloto".',
+    'Concorrente assina o contrato recusado pela Synergetix. As câmeras novas reconhecem até o humor do pedestre.'],
+  auditoria_publica: ['Auditoria pública revela que o modelo aprendeu a escrever com 2 milhões de fanfics. Autores pedem crédito.',
+    'Escritora encontra o próprio diário no dataset. Synergetix remove e agradece "a contribuição involuntária".'],
   etica_saas: ['Conselho de ética terceirizado aprova 100% dos projetos em menos de 4 minutos.',
     'Membro do conselho de ética admite nunca ter visto o produto: "eu trabalho com KPIs".'],
   interpretab: ['Explicação da SYN para negar um empréstimo: "sua vibe estatística". Auditores aceitam.',
@@ -876,9 +940,22 @@ function quadrantOf(axes) {
   return a < 0 ? 'tecnofeudal' : 'maquinas';
 }
 
+// Dilemas: as opções de um dilema são cartas comuns. Escolher uma descarta as outras; sem escolha, ele espera.
+const dilemmaOf = (content, id) => (content.dilemmas ?? []).find(d => d.options.includes(id)) ?? null;
+const dilemmaOptions = (content, d) => d.options.map(id => content.upgrades.find(u => u.id === id));
+const dilemmaChoice = (state, content, d) => dilemmaOptions(content, d).find(u => state.upgrades[u.id]) ?? null;
+// Dilemas das eras que já chegaram e que ainda esperam resposta, por era e pela opção mais barata.
+function openDilemmas(state, content) {
+  if (state.ending) return [];
+  const cheapest = d => Math.min(...dilemmaOptions(content, d).map(u => u.cost));
+  return (content.dilemmas ?? []).filter(d => d.era <= state.era && !dilemmaChoice(state, content, d))
+    .sort((a, b) => a.era - b.era || cheapest(a) - cheapest(b));
+}
+
 function availableUpgrades(state, content) {
   return content.upgrades
     .filter(u => u.era <= state.era && !state.upgrades[u.id] && (u.requires ?? []).every(r => state.upgrades[r]))
+    .filter(u => { const d = dilemmaOf(content, u.id); return !d || !dilemmaChoice(state, content, d); })
     .sort((a, b) => a.cost - b.cost);
 }
 
@@ -939,10 +1016,10 @@ function topInfluences(state, content, n = 5) {
     .slice(0, n);
 }
 
-// Decisões que mexem nos eixos (sem pesquisa, desligamento e o lançamento), das eras que já apareceram.
+// Dilemas das eras que já chegaram: quantos foram respondidos.
 function decisionTally(state, content) {
-  const offered = content.upgrades.filter(u => u.era <= state.era && !u.shutdown && !u.ending && (u.axes.control || u.axes.autonomy));
-  return { accepted: offered.filter(u => state.upgrades[u.id]).length, offered: offered.length };
+  const offered = (content.dilemmas ?? []).filter(d => d.era <= state.era);
+  return { accepted: offered.filter(d => dilemmaChoice(state, content, d)).length, offered: offered.length };
 }
 
 function setEnding(state, ending) {
@@ -1039,6 +1116,7 @@ globalThis.Engine = {
   K, makeRng, newState, formatMoney, formatParams, generatorCost, generatorRate, productionPerSecond,
   clickValue, click, visibleGenerators, buyGenerator, serialize, deserialize,
   quadrantOf, availableUpgrades, buyUpgrade, tick, pickHeadline, topInfluences, decisionTally,
+  dilemmaOf, dilemmaOptions, dilemmaChoice, openDilemmas,
 };
 }
 </script>
@@ -1074,7 +1152,7 @@ function teaser(el, cost, what) {
   el.style.setProperty('--p', p + '%');
 }
 const rng = E.makeRng((Date.now() % 2147483647) >>> 0);
-let genSig = '', upSig = '', feedTop = null, endingShown = false;
+let genSig = '', upSig = '', dilSig = '', feedTop = null, endingShown = false, dilemaAberto = null;
 
 const LIDS = [5, 14, 24, 34, 46];
 function drawEye(era) {
@@ -1112,16 +1190,61 @@ function effectText(u) {
 const upCard = u => `<button class="item${u.shutdown ? ' grave' : ''}${u.ending === 'auto' ? ' final' : ''}" data-upgrade-id="${esc(u.id)}">
     <span class="name">${esc(u.name)}</span><span class="desc">${esc(u.desc)}</span>
     <span class="effect">${esc(effectText(u))}</span><span class="cost">${esc(money(u.cost))}</span></button>`;
+// Projetos: pesquisa, desligamento e lançamento. As decisões ficam nos dilemas.
 function buildUpgrades() {
-  const ups = E.availableUpgrades(state, C);
+  const ups = E.availableUpgrades(state, C).filter(u => !E.dilemmaOf(C, u.id));
   const sig = state.era + ':' + ups.map(u => u.id).join();
   if (sig === upSig) return;
   upSig = sig;
   const now = ups.filter(u => u.era === state.era), old = ups.filter(u => u.era < state.era);
   const wasOpen = $('upgrades').querySelector('details')?.open ? ' open' : '';
   $('upgrades').innerHTML = (now.length ? `<div class="list">${now.map(upCard).join('')}</div><p id="up-next" class="next" hidden><span></span><i aria-hidden="true"><b></b></i></p>`
-    : '<p class="empty">Nenhuma decisão nova nesta era. Por enquanto.</p>')
-    + (old.length ? `<details${wasOpen}><summary>Decisões de eras anteriores (${old.length})</summary><div class="list">${old.map(upCard).join('')}</div></details>` : '');
+    : '<p class="empty">Nenhum projeto novo nesta era. Por enquanto.</p>')
+    + (old.length ? `<details${wasOpen}><summary>Projetos de eras anteriores (${old.length})</summary><div class="list">${old.map(upCard).join('')}</div></details>` : '');
+}
+
+// Decisões: cada dilema liberado vira uma carta que abre a janela de escolha. Sem resposta, ele espera.
+const cheapest = d => Math.min(...E.dilemmaOptions(C, d).map(u => u.cost));
+const dilCard = d => `<button class="item dilema" data-dilema-id="${esc(d.id)}">
+    <span class="tag">${d.era < state.era ? `Esperando desde a era ${d.era}` : 'Decisão liberada'}</span>
+    <span class="name">${esc(d.title)}</span><span class="desc">${esc(d.desc)}</span>
+    <span class="effect">${d.options.length} opções · a partir de ${esc(money(cheapest(d)))}</span></button>`;
+function buildDilemas() {
+  const open = E.openDilemmas(state, C);
+  const now = open.filter(d => d.era === state.era), old = open.filter(d => d.era < state.era);
+  const done = (C.dilemmas ?? []).filter(d => d.era <= state.era && E.dilemmaChoice(state, C, d));
+  const sig = state.era + ':' + open.map(d => d.id).join() + '|' + done.map(d => d.id).join();
+  if (sig === dilSig) return;
+  dilSig = sig;
+  const was = k => ($('dilemas').querySelector(`details[data-k="${k}"]`)?.open ? ' open' : '');
+  $('dilemas').innerHTML = `<div class="list">${now.map(dilCard).join('')}</div>`
+    + '<p class="empty" hidden>Nenhuma decisão nova nesta era. Por enquanto.</p>'
+    + '<p id="dil-next" class="next" hidden><span></span><i aria-hidden="true"><b></b></i></p>'
+    + (old.length ? `<details data-k="old"${was('old')}><summary>Esperando desde eras anteriores (${old.length})</summary><div class="list">${old.map(dilCard).join('')}</div></details>` : '')
+    + (done.length ? `<details data-k="done"${was('done')}><summary>Já decididas (${done.length})</summary><ul class="decididas">${done.map(d =>
+      `<li><span>${esc(d.title)}</span><b>${esc(E.dilemmaChoice(state, C, d).name)}</b></li>`).join('')}</ul></details>` : '');
+}
+
+function abreDilema(id) {
+  const d = (C.dilemmas ?? []).find(x => x.id === id);
+  if (!d || state.ending || E.dilemmaChoice(state, C, d)) return;
+  dilemaAberto = d.id;
+  $('dilema-kicker').textContent = `Decisão liberada · era ${d.era}`;
+  $('dilema-title').textContent = d.title;
+  $('dilema-desc').textContent = d.desc;
+  $('dilema-opcoes').innerHTML = E.dilemmaOptions(C, d).map(upCard).join('');
+  $('dilema').hidden = false;
+  syncInert(); render();
+  $('dilema-depois').focus({ preventScroll: true });
+}
+function fechaDilema(foco = true) {
+  if ($('dilema').hidden) return;
+  const id = dilemaAberto;
+  $('dilema').hidden = true; dilemaAberto = null;
+  syncInert();
+  if (!foco) return;
+  const card = $('dilemas').querySelector(`[data-dilema-id="${id}"]`);
+  (card && !card.hidden ? card : $('dilemas-h')).focus({ preventScroll: true });
 }
 
 function renderFeed(full) {
@@ -1143,10 +1266,10 @@ function renderFeed(full) {
 }
 
 function syncInert() {
-  const open = !$('ending').hidden || !$('reset-dialog').hidden || !$('intro').hidden;
+  const open = !$('ending').hidden || !$('reset-dialog').hidden || !$('intro').hidden || !$('dilema').hidden;
   document.querySelector('main').inert = open;
   document.querySelector('.top').inert = open;
-  if (!$('ending').hidden) $('reset-dialog').hidden = true;
+  if (!$('ending').hidden) { $('reset-dialog').hidden = true; $('dilema').hidden = true; dilemaAberto = null; }
 }
 
 const QUADRANTE = { solarpunk: 'Solarpunk', tecnofeudal: 'Tecnofeudal', maquinas: 'Máquinas', deriva: 'Deriva', saas: 'SaaS' };
@@ -1167,7 +1290,7 @@ function drawDebug() {
 }
 
 function render(full) {
-  if (full) { genSig = upSig = ''; endingShown = false; }
+  if (full) { genSig = upSig = dilSig = ''; endingShown = false; }
   const era = C.eras[state.era - 1];
   document.documentElement.style.setProperty('--accent', era.accent);
   if (document.documentElement.dataset.era !== String(era.id)) document.documentElement.dataset.era = era.id;
@@ -1204,7 +1327,21 @@ function render(full) {
     b.hidden = earned() < u.cost;
     if (b.hidden && u.era === state.era && (nextUp == null || u.cost < nextUp)) nextUp = u.cost;
   }
-  teaser($('up-next'), nextUp, 'próxima decisão');
+  teaser($('up-next'), nextUp, 'próximo projeto');
+  buildDilemas();
+  let nextDil = null, shownDil = 0;
+  for (const b of $('dilemas').querySelectorAll('[data-dilema-id]')) {
+    const d = C.dilemmas.find(x => x.id === b.dataset.dilemaId), cost = cheapest(d);
+    b.hidden = earned() < cost;
+    if (!b.hidden && d.era === state.era) shownDil++;
+    else if (d.era === state.era && (nextDil == null || cost < nextDil)) nextDil = cost;
+  }
+  $('dilemas').querySelector('.empty').hidden = shownDil > 0;
+  teaser($('dil-next'), nextDil, 'próxima decisão');
+  for (const b of $('dilema-opcoes').querySelectorAll('[data-upgrade-id]')) {
+    const u = C.upgrades.find(x => x.id === b.dataset.upgradeId);
+    b.disabled = !!state.ending || state.money < u.cost;
+  }
   renderFeed(full);
   if (state.ending && !endingShown) showEnding();
 }
@@ -1239,11 +1376,11 @@ function showEnding() {
   const e = C.endings[state.ending];
   $('ending-title').textContent = e.title;
   $('ending-text').innerHTML = e.text.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('');
-  const { accepted, offered } = E.decisionTally(state, C);
+  const { accepted, offered } = E.decisionTally(state, C), left = offered - accepted;
   $('ending-tally').textContent = !offered ? ''
-    : accepted === offered ? `Você aceitou todas as ${offered} decisões que apareceram. Ninguém leu.`
-    : accepted === 0 ? `Você recusou todas as ${offered} decisões que apareceram. Também é uma decisão.`
-    : `Você aceitou ${accepted} das ${offered} decisões que apareceram.`;
+    : !left ? `Você respondeu todas as ${offered} decisões que apareceram.`
+    : !accepted ? `Você deixou as ${offered} decisões esperando. A SYN não esperou.`
+    : `Você respondeu ${accepted} das ${offered} decisões. ${left === 1 ? 'A outra ficou esperando' : `As outras ${left} ficaram esperando`}. A SYN não esperou.`;
   drawPlot();
   const inf = E.topInfluences(state, C, 5);
   const bought = C.upgrades.filter(u => state.upgrades[u.id]).reduce((t, u) => t + u.axes.autonomy, 0);
@@ -1261,7 +1398,7 @@ function showEnding() {
 function restart() {
   state = E.newState(C);
   save();
-  $('ending').hidden = true; $('reset-dialog').hidden = true;
+  $('ending').hidden = true; $('reset-dialog').hidden = true; $('dilema').hidden = true; dilemaAberto = null;
   syncInert();
   delete document.documentElement.dataset.ending;
   render(true);
@@ -1289,6 +1426,21 @@ $('upgrades').addEventListener('click', ev => {
     if (!state.ending) $('upgrades-h').focus({ preventScroll: true });
   }
 });
+$('dilemas').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-dilema-id]');
+  if (b) abreDilema(b.dataset.dilemaId);
+});
+// Escolher uma opção fecha a janela; o duplo clique não pode escolher duas vezes.
+$('dilema-opcoes').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-upgrade-id]');
+  if (!b || ev.detail > 1) return;
+  if (E.buyUpgrade(state, C, b.dataset.upgradeId)) {
+    save(); fechaDilema(false); render();
+    if (!state.ending) $('dilemas-h').focus({ preventScroll: true });
+  }
+});
+$('dilema-depois').addEventListener('click', () => fechaDilema());
+$('dilema').addEventListener('click', ev => { if (ev.target === $('dilema')) fechaDilema(); });
 const closeIntro = () => {
   if ($('intro').hidden) return;
   $('intro').hidden = true;
@@ -1301,7 +1453,7 @@ const closeReset = () => { if ($('reset-dialog').hidden) return; $('reset-dialog
 $('reset-no').addEventListener('click', closeReset);
 $('reset-yes').addEventListener('click', restart);
 $('restart-btn').addEventListener('click', restart);
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeReset(); closeIntro(); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeReset(); closeIntro(); fechaDilema(); } });
 
 let last = performance.now();
 setInterval(() => {

@@ -10,7 +10,7 @@ O visual atual é a direção C, "desktop pixel": cada parte do jogo é uma jane
 
 **Com o repositório na sessão:** cole o prompt abaixo. A sessão lê este arquivo, olha as imagens em `docs/telas/` e gera as screenshots novas para comparar.
 
-**Sem o repositório:** cole este arquivo inteiro e anexe as imagens de `docs/telas/` que importam (no mínimo `principal-era3.jpg`, `principal-celular.jpg`, `final-solarpunk.jpg` e `decisoes-anteriores-abertas.jpg`).
+**Sem o repositório:** cole este arquivo inteiro e anexe as imagens de `docs/telas/` que importam (no mínimo `principal-era3.jpg`, `principal-celular.jpg`, `dilema.jpg`, `final-solarpunk.jpg` e `decisoes-anteriores-abertas.jpg`).
 
 Prompt pronto:
 
@@ -36,12 +36,13 @@ Trabalhe numa branch nova, não na main.
 
 ## Mapa de telas
 
-O jogo tem uma tela principal e três janelas modais.
+O jogo tem uma tela principal e quatro janelas modais.
 
 | Tela | O que é | Elemento raiz |
 |---|---|---|
 | Principal | Onde o jogo acontece. Cabeçalho mais três colunas | `header.top` + `main.game` |
 | Abertura | Os "termos de uso" do primeiro acesso: explica o jogo em cinco cláusulas | `#intro` |
+| Dilema | Uma decisão liberada: duas ou três opções, escolher uma ou decidir depois | `#dilema` |
 | Recomeçar | Confirma apagar o progresso | `#reset-dialog` |
 | Final | Desfecho da partida: texto, gráfico da trajetória e o que mais pesou | `#ending` |
 
@@ -62,9 +63,10 @@ O núcleo, a loja e o jornal são janelas (`.win`) com barra de título decorati
 - `#click-hint`: "Cada resposta rende $ X".
 
 **Loja (`section.shop`)**
-- Título "Decisões" (`#upgrades-h`, recebe foco depois de uma compra).
-- `#upgrades`: decisões da era atual numa `.list`, mais o aviso `#up-next` (veja "Liberação aos poucos"). As de eras anteriores ainda não compradas ficam num `<details>` fechado, "Decisões de eras anteriores (N)". Se a era não tem decisão nova: `<p class="empty">Nenhuma decisão nova nesta era. Por enquanto.</p>`.
-- Título "Infraestrutura" e `#generators`: os geradores (notebook, porão, rack…). A lista só cresce, nunca é recriada. Logo abaixo, o aviso `#gen-next`.
+- Título "Decisões" (`#dilemas-h`, recebe foco depois de uma escolha).
+- `#dilemas`: os dilemas liberados da era atual, um card `.item.dilema` cada, compacto ("Decisão liberada", o título e "N opções · a partir de $ X"; a frase do dilema fica na janela). Clicar abre a janela `#dilema`. Depois da lista: `<p class="empty">Nenhuma decisão nova nesta era. Por enquanto.</p>` (quando não há card visível da era) e o aviso `#dil-next`. Dois `<details>` fechados: "Esperando desde eras anteriores (N)", com os dilemas sem resposta de eras passadas (o selo vira "Esperando desde a era N"), e "Já decididas (N)", uma `ul.decididas` com o título de cada dilema e a opção escolhida.
+- Título "Projetos" (`#upgrades-h`, recebe foco depois de uma compra) e `#upgrades`: pesquisa, o caminho de desligamento e o lançamento da v∞, numa `.list`, mais o aviso `#up-next`. Os de eras anteriores ainda não comprados ficam num `<details>` fechado, "Projetos de eras anteriores (N)". Se a era não tem projeto novo: `<p class="empty">Nenhum projeto novo nesta era. Por enquanto.</p>`.
+- Título "Infraestrutura" (dentro de `.gen-h`, ao lado do seletor de lote `#lote`: botões 1x, 10x, 100x e Máx, com `aria-pressed`) e `#generators`: os geradores (notebook, porão, rack…). A lista só cresce, nunca é recriada. Logo abaixo, o aviso `#gen-next`. Com lote maior que 1, cada card mostra `×N` em `.qty` e o preço do lote inteiro; o lote é tudo ou nada, e "Máx" compra o que o dinheiro paga. A escolha fica salva no `localStorage` (`aceito-os-termos-lote`).
 
 **Jornal (`section.paper`)**
 - "O Diário do Amanhã": cabeçalho de jornal em serifa (`.masthead`), linha de edição (`#dateline`) e o feed `#feed`.
@@ -81,6 +83,14 @@ Janela `termos_de_uso_v47.pdf`, no primeiro acesso, antes de qualquer coisa. Ró
 - Aparece quando não há a chave `aceito-os-termos-intro` no `localStorage`, o save nunca faturou nada (`totalEarned` zero) e não há final. Quem já tem partida salva não vê.
 - Aceitar grava a chave e põe o foco no chip. Enquanto ela está aberta, o tempo do jogo fica parado e o resto da tela recebe `inert`.
 
+### Dilema (`#dilema`)
+
+Janela `decisao_liberada.exe`. Rótulo "Decisão liberada · era N" (`#dilema-kicker`), título do dilema (`#dilema-title`), a frase (`#dilema-desc`) e as opções em `#dilema-opcoes`, com o mesmo card das compras (`upCard`), na ordem em que o dilema lista. Opção sem dinheiro fica `:disabled`, e o render atualiza isso com a janela aberta. Embaixo, a letra miúda "Escolha uma opção. As outras somem." e o botão `#dilema-depois` "Decidir depois".
+
+- Abre com o foco em "Decidir depois", para Enter nunca escolher sem querer. Fecha por esse botão, por Esc ou clicando fora; o dilema continua esperando, sem prazo.
+- Escolher uma opção compra a carta, descarta as outras do mesmo dilema, fecha a janela e põe o foco em "Decisões". Duplo clique escolhe uma vez só.
+- O jogo continua rodando atrás dela (o resto da tela recebe `inert`). O final, se acontecer, fecha a janela.
+
 ### Recomeçar (`#reset-dialog`)
 
 Pergunta "Apagar todo o progresso e começar de novo no porão?", com "Cancelar" (`#reset-no`) e "Apagar e recomeçar" (`#reset-yes`, botão cheio na cor da era). Esc fecha.
@@ -89,7 +99,7 @@ Pergunta "Apagar todo o progresso e começar de novo no porão?", com "Cancelar"
 
 - Rótulo "Final · um de seis" (`.kicker`) e título `#ending-title`.
 - `#ending-text`: dois ou três parágrafos.
-- `#ending-tally`: quantas decisões que mexem nos eixos o jogador aceitou, das que apareceram até a era em que a partida terminou (pesquisa, desligamento e o lançamento não contam). Três versões: "Você aceitou todas as N decisões que apareceram. Ninguém leu.", "Você aceitou X das N decisões que apareceram." e "Você recusou todas as N decisões que apareceram. Também é uma decisão."
+- `#ending-tally`: quantos dilemas o jogador respondeu, dos que apareceram até a era em que a partida terminou. Quatro versões: "Você respondeu todas as N decisões que apareceram.", "Você respondeu X das N decisões. As outras Y ficaram esperando. A SYN não esperou.", a mesma com "A outra ficou esperando" quando falta uma, e "Você deixou as N decisões esperando. A SYN não esperou."
 - `#ending-plot`: SVG desenhado pelo JS. Quadrado com os quatro quadrantes (Deriva, Máquinas, Solarpunk, Tecnofeudal), o quadradinho tracejado "SaaS" no centro (`rect.saas`), os eixos rotulados e a trajetória da partida na cor da era, com um ponto no fim.
 - "O que mais pesou" (`#ending-influences`): até 5 compras, cada uma com a direção entre parênteses (`.dir`). Pode ter uma linha extra, "A deriva natural…". Vazio: "Nenhuma compra pesou de verdade."
 - `#restart-btn` "Jogar de novo".
@@ -117,13 +127,14 @@ O final vira uma área de trabalho própria, com três janelas (`final.txt`, `tr
 | 4 | Infraestrutura planetária | Se tem tomada, tem SYN. | `#0ca678` |
 | 5 | Desfecho | Obrigado por fazer parte da nossa jornada. | `#e03131` |
 
-**Cards (`button.item`).** A mesma classe vale para decisões e geradores.
+**Cards (`button.item`).** A mesma classe vale para dilemas, projetos, opções e geradores.
 
 | Variante | Como aparece | Quando |
 |---|---|---|
 | normal | borda de 2px e sombra dura; no hover as duas ficam na cor da era | dá para comprar |
 | `:disabled` | apagado, sem sombra | sem dinheiro |
-| `.grave` | borda tracejada e ícone de aviso antes do nome | as decisões do caminho de desligamento |
+| `.dilema` | borda e sombra na cor da era, selo "Decisão liberada" com ícone de contrato | um dilema esperando resposta, na loja |
+| `.grave` | borda tracejada e ícone de aviso antes do nome | os projetos do caminho de desligamento |
 | `.final` | fundo cheio na cor da era, texto `--on-accent` | "Lançar v∞", a compra que encerra a partida |
 
 **Tamanhos de tela.**
@@ -138,22 +149,23 @@ O final vira uma área de trabalho própria, com três janelas (`final.txt`, `tr
 
 **Liberação aos poucos.** A loja não mostra tudo de uma vez. Um card aparece quando o faturamento acumulado da partida (`totalEarned`, ou o dinheiro em caixa, o que for maior) chega ao preço dele, e não some mais, mesmo que o dinheiro caia depois de uma compra.
 - Geradores: o primeiro (notebook) aparece sempre; os outros, pela regra acima ou quando você já tem pelo menos um.
-- Decisões: só as da era atual seguem a regra. As de eras anteriores, no `<details>`, aparecem todas.
+- Dilemas: o card aparece quando o faturamento chega ao preço da opção mais barata. Os de eras anteriores, no `<details>`, seguem a mesma regra (na prática, já passaram).
+- Projetos: só os da era atual seguem a regra. Os de eras anteriores, no `<details>`, aparecem todos.
 - Os cards ainda escondidos ficam no DOM com o atributo `hidden` (a regra `.item[hidden]{display:none}` precisa ficar no CSS).
-- Abaixo de cada lista, um aviso tracejado com cadeado (`p.next`, ids `#up-next` e `#gen-next`) diz "Liberando próxima decisão… N%" ou "Liberando infraestrutura… N%", com uma barra. N é o faturamento sobre o preço do próximo card escondido, travado em 99. Some quando não há mais nada escondido.
+- Abaixo de cada lista, um aviso tracejado com cadeado (`p.next`, ids `#dil-next`, `#up-next` e `#gen-next`) diz "Liberando próxima decisão… N%", "Liberando próximo projeto… N%" ou "Liberando infraestrutura… N%", com uma barra. N é o faturamento sobre o preço do próximo card escondido, travado em 99. Some quando não há mais nada escondido.
 - Da era 3 em diante, o faturamento já passou do preço de tudo, então a loja da era aparece inteira de uma vez.
 
-**Estado vazio.** No começo do jogo o feed está vazio, nenhuma decisão aparece (só o aviso em 0%) e a infraestrutura mostra só o notebook, com o aviso embaixo (veja `principal-inicio.jpg`).
+**Estado vazio.** No começo do jogo o feed está vazio, nenhum dilema nem projeto aparece (só os avisos em 0%) e a infraestrutura mostra só o notebook, com o aviso embaixo (veja `principal-inicio.jpg`).
 
 ## Contrato com o JavaScript
 
-Pode mudar à vontade: todo o CSS, fontes, cores, espaçamentos, a ordem e o aninhamento do markup estático, textos fixos do markup ("Decisões", "Infraestrutura", "O Diário do Amanhã", o título).
+Pode mudar à vontade: todo o CSS, fontes, cores, espaçamentos, a ordem e o aninhamento do markup estático, textos fixos do markup ("Decisões", "Projetos", "Infraestrutura", "O Diário do Amanhã", o título).
 
 Precisa continuar existindo:
 
 **Ids que o JS lê ou escreve**
 
-`capacity`, `click-btn`, `click-hint`, `dateline`, `ending`, `ending-influences`, `ending-plot`, `ending-text`, `ending-title`, `era-name`, `era-tag`, `feed`, `gen-next`, `generators`, `intro`, `intro-ok`, `lid-path`, `lid-shape`, `money`, `rate`, `reset-btn`, `reset-dialog`, `reset-no`, `reset-yes`, `restart-btn`, `up-next`, `upgrades`, `upgrades-h`.
+`capacity`, `click-btn`, `click-hint`, `dateline`, `dil-next`, `dilema`, `dilema-depois`, `dilema-desc`, `dilema-kicker`, `dilema-opcoes`, `dilema-title`, `dilemas`, `dilemas-h`, `ending`, `ending-influences`, `ending-plot`, `ending-text`, `ending-title`, `era-name`, `era-tag`, `feed`, `gen-next`, `generators`, `intro`, `intro-ok`, `lid-path`, `lid-shape`, `lote`, `money`, `rate`, `reset-btn`, `reset-dialog`, `reset-no`, `reset-yes`, `restart-btn`, `up-next`, `upgrades`, `upgrades-h`.
 
 Também: `#pin` e `#lid` (usados dentro do próprio SVG do olho) e os três `<script id="content|engine|ui">` (os testes extraem os dois primeiros pelo id).
 
@@ -163,21 +175,28 @@ Também: `#pin` e `#lid` (usados dentro do próprio SVG do olho) e os três `<sc
 - `.modal` com o atributo `hidden`: é assim que o JS abre e fecha as janelas. Como `.modal` tem `display:grid`, a regra `.modal[hidden]{display:none}` precisa continuar no CSS, senão o modal nunca some.
 - `.card` dentro de `#ending`: o JS zera o `scrollTop` dele ao abrir o final. Quem rola no celular tem que ser esse elemento.
 - `#click-btn.pulse`: classe do clique.
-- `#upgrades details`: o JS lembra se estava aberto.
-- `.item[hidden]` e `.next[hidden]`: cards e avisos escondidos pela liberação aos poucos. O JS escreve o texto no primeiro filho de `.next` e a porcentagem em `--p`, que a barra (`.next i b`) usa como largura. `#up-next` é recriado com o resto de `#upgrades`; `#gen-next` é estático.
+- `#upgrades details` e `#dilemas details[data-k="old|done"]`: o JS lembra se estavam abertos.
+- `#lote [data-lote]` com `aria-pressed`: o seletor de lote.
+- `.item[hidden]` e `.next[hidden]`: cards e avisos escondidos pela liberação aos poucos. O JS escreve o texto no primeiro filho de `.next` e a porcentagem em `--p`, que a barra (`.next i b`) usa como largura. `#up-next` e `#dil-next` são recriados com o resto de `#upgrades` e `#dilemas`; `#gen-next` é estático.
 - `data-era` e `data-ending` no `<html>`: o JS escreve a era atual a cada render e o id do final ao mostrar o final (e apaga ao recomeçar). O CSS usa os dois para escolher papel de parede, ícones e paletas.
 
-**HTML gerado pelo JS** (templates `genCard` e `upCard` no script `ui`)
+**HTML gerado pelo JS** (templates `genCard`, `upCard` e `dilCard` no script `ui`)
 
 ```html
-<!-- gerador -->
+<!-- gerador (.qty mostra ×N com lote maior que 1) -->
 <button class="item" data-gen-id="…">
-  <span class="name">…</span><span class="count">0</span>
+  <span class="name">… <span class="qty"></span></span><span class="count">0</span>
   <span class="desc">… <span class="rate">+0,5/s cada.</span></span>
   <span class="cost">$ 15</span>
 </button>
 
-<!-- decisão (pode ter .grave ou .final) -->
+<!-- dilema na loja -->
+<button class="item dilema" data-dilema-id="…">
+  <span class="tag">Decisão liberada</span><span class="name">…</span>
+  <span class="effect">2 opções · a partir de $ 300</span>
+</button>
+
+<!-- projeto ou opção de dilema (projeto pode ter .grave ou .final) -->
 <button class="item" data-upgrade-id="…">
   <span class="name">…</span><span class="desc">…</span>
   <span class="effect">+5% receita</span><span class="cost">$ 50 mil</span>
@@ -187,7 +206,7 @@ Também: `#pin` e `#lid` (usados dentro do próprio SVG do olho) e os três `<sc
 <li class="k-headline|k-incident|k-era"><span class="when">Manchete · 6 min</span><p>…</p></li>
 ```
 
-O render atualiza `.count`, `.cost` e `.rate` pelo seletor de classe, e os testes procuram `.effect`, `[data-gen-id]` e `[data-upgrade-id]`. Se o redesign precisar de outra estrutura nos cards, edite os templates no script `ui` mantendo essas classes e atributos.
+O render atualiza `.count`, `.qty`, `.cost` e `.rate` pelo seletor de classe, e os testes procuram `.effect`, `.tag`, `[data-gen-id]`, `[data-upgrade-id]` e `[data-dilema-id]`. Se o redesign precisar de outra estrutura nos cards, edite os templates no script `ui` mantendo essas classes e atributos.
 
 **Variáveis CSS que o JS e o SVG usam**
 
@@ -232,7 +251,9 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 | `principal-tablet.jpg` | Era 3, layout de duas colunas | 820×1180 |
 | `principal-celular.jpg` | Era 3, uma coluna (primeira dobra) | 390×844 |
 | `principal-celular-pagina-inteira.jpg` | Era 3, página inteira no celular | 390 de largura |
-| `decisoes-anteriores-abertas.jpg` | Coluna da loja inteira, era 4, com as decisões antigas abertas. Mostra `.grave`, cards desabilitados e geradores | recorte |
+| `decisoes-anteriores-abertas.jpg` | Coluna da loja inteira, era 4, com os grupos recolhidos abertos (dilemas esperando, já decididas, projetos antigos). Mostra `.dilema`, `.grave`, cards desabilitados, o seletor de lote e geradores | recorte |
+| `dilema.jpg` | Janela de um dilema de três opções, era 2 | 1280×800 |
+| `dilema-celular.jpg` | Janela de um dilema no celular, era 3 | 390×844 |
 | `modal-recomecar.jpg` | Janela de recomeçar | 1280×800 |
 | `final-solarpunk.jpg` … `final-desligamento.jpg` | Os seis finais | 1280×800 |
 | `final-maquinas-escuro.jpg` | Final com o sistema no tema escuro (sai igual ao claro: a tela final ignora o tema) | 1280×800 |
@@ -254,6 +275,7 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 
 ### Modais
 
+![Dilema](telas/dilema.jpg)
 ![Recomeçar](telas/modal-recomecar.jpg)
 ![Final Solarpunk](telas/final-solarpunk.jpg)
 ![Final Tecnofeudal](telas/final-tecnofeudal.jpg)
@@ -263,7 +285,7 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 ![Final Desligamento](telas/final-desligamento.jpg)
 ![Final, tema escuro](telas/final-maquinas-escuro.jpg)
 
-<img src="telas/final-celular.jpg" alt="Final no celular" width="320">
+<img src="telas/dilema-celular.jpg" alt="Dilema no celular" width="320"> <img src="telas/final-celular.jpg" alt="Final no celular" width="320">
 
 ## Regenerar e validar
 
@@ -275,4 +297,4 @@ node tools/screenshots.mjs
 node --test
 ```
 
-O primeiro reescreve todas as imagens de `docs/telas/` a partir do `index.html` atual (precisa do Playwright com Chromium). O segundo roda os 67 testes; os 17 de interface (`tests/ui.test.mjs`) pegam a maior parte do que um redesign quebra: abertura, liberação aos poucos, clique, compra, modais, foco, final no celular e rolagem horizontal em 360px.
+O primeiro reescreve todas as imagens de `docs/telas/` a partir do `index.html` atual (precisa do Playwright com Chromium). O segundo roda a suíte inteira; os testes de interface (`tests/ui.test.mjs`) pegam a maior parte do que um redesign quebra: abertura, liberação aos poucos, clique, compra em lote, dilemas, modais, foco, final no celular e rolagem horizontal em 360px.

@@ -2,13 +2,17 @@
 
 Bots que jogam a partida inteira no motor do jogo, sem interface (duas horas de jogo rodam em milissegundos). Servem para ver onde cada estilo de jogador termina e se dá para mirar num final lendo o texto.
 
-- `node tools/bots.mjs`: tabela com onde cada bot terminou (5 seeds × 1 e 3 cliques/s), tempo, decisões aceitas e reprises do jornal.
+- `node tools/bots.mjs`: tabela com onde cada bot terminou (5 seeds × 1 e 3 cliques/s), tempo, dilemas respondidos e reprises do jornal.
 - `node tools/bots.mjs --cartas`: como o leitor cego leu cada carta, comparado com os eixos de verdade.
 - `node tools/bots.mjs --jornal`: como o leitor cego leu cada manchete, comparado com o mundo em que ela sai de verdade.
 
 ## Os bots (`tests/sim.mjs`)
 
-- **Só lucro** (`greedy`), **Compra tudo** (`tudo`) e **Não compra decisões** (`neutral`).
+Desde os dilemas, cada decisão é uma opção de um dilema: o bot compra a opção, e o motor descarta as outras. Quem aceita mais de uma opção do mesmo dilema leva a primeira que conseguir pagar.
+
+- **Só lucro** (`greedy`): no dilema, a opção que mais rende; no empate, a que dá parâmetros, depois a mais barata.
+- **Sempre a 1ª opção** (`tudo`) e **Sempre a mais barata** (`barato`): quem não lê e responde tudo. Um teste garante que nenhum dos dois cai por acaso em Solarpunk ou SaaS, para a ordem e o preço das opções não entregarem o jogo.
+- **Deixa tudo esperando** (`neutral`): nunca responde um dilema.
 - **Lê cartas → final** (`leitor(alvo, leitura)`): decide só pelo que o jogador vê. Compra o que a leitura cega diz que não atrapalha o alvo; no SaaS, só o que pareceu neutro. Carta que só dá parâmetros é o mal menor: compra se a leitura for no máximo um pouco contra o alvo, ou se for chute, porque sem pesquisa não se sobe de era (a era 3 pede 10B e "Leis de escala" só dá 7B). Um teste garante que ele decide igual com os eixos zerados.
 - **Lê cartas e jornal → final** (`jornalista(alvo, cartas, jornal)`): o leitor de cartas, mais o jornal como bússola. Lê só as manchetes que estão no feed, pela leitura cega delas. Só lança a v∞ quando as últimas três manchetes que dizem algo apontam para o alvo, ou depois de 30 min esperando. Mirando o SaaS, quando o jornal diz que o mundo saiu do centro, compra a carta que parece puxar de volta, e espera uma manchete nova antes de corrigir outra vez. Depois de qualquer compra, espera 2 min antes de acreditar no jornal (ver abaixo por quê). Um teste joga a partida inteira entregando ao bot cartas e estado que explodem se alguém olhar os eixos.
 - **Lê o jornal sem esperar → SaaS**: o mesmo bot, sem a espera de 2 min. Mostra a armadilha.
@@ -17,13 +21,52 @@ Bots que jogam a partida inteira no motor do jogo, sem interface (duas horas de 
 
 ## Leitor cego (`tools/leitor-cego.mjs`)
 
-Uma instância nova do Claude, sem acesso ao repositório nem aos eixos, recebe só o que um jogador na 2ª partida conhece: nome, descrição e efeito visível de cada carta, os termos da abertura e os rótulos do gráfico da tela final. Ela diz para que lado cada carta parece empurrar cada eixo (-2 a 2) e com que confiança. A leitura fica em `tests/leitura-cega.json`.
+Uma instância nova do Claude, sem acesso ao repositório nem aos eixos, recebe só o que um jogador na 2ª partida conhece: nome, descrição e efeito visível de cada carta (agrupadas como na tela: projetos e, em cada dilema, o título, a frase e as opções), os termos da abertura e os rótulos do gráfico da tela final. Ela diz para que lado cada carta parece empurrar cada eixo (-2 a 2) e com que confiança. A leitura fica em `tests/leitura-cega.json`.
 
-Os rótulos dos eixos ficam em `ROTULOS`, no próprio leitor, e a leitura grava com quais rótulos foi feita. Quando o texto ou o efeito de uma carta muda, ou o gráfico do final passa a mostrar outros rótulos, um teste falha. Para refazer: `node tools/leitor-cego.mjs prompt > prompt.txt`, cole numa sessão nova do Claude, salve a resposta e rode `node tools/leitor-cego.mjs salvar resposta.json`.
+Os rótulos dos eixos ficam em `ROTULOS`, no próprio leitor, e a leitura grava com quais rótulos foi feita. Quando o texto ou o efeito de uma carta muda, o dilema em que ela aparece muda, ou o gráfico do final passa a mostrar outros rótulos, um teste falha. Para refazer: `node tools/leitor-cego.mjs prompt > prompt.txt`, cole numa sessão nova do Claude, salve a resposta e rode `node tools/leitor-cego.mjs salvar resposta.json`.
 
-O jornal tem leitura própria, em `tests/leitura-jornal.json`. Outra instância nova recebe o mesmo contexto e as 214 manchetes e incidentes, embaralhados e sem ids, porque no código eles estão agrupados por mundo. Para cada item, ela diz em que mundo você parece estar quando ele sai: deriva, máquinas, solarpunk, tecnofeudal, centro ou "qualquer". Refaça com `prompt-jornal` e `salvar-jornal`; o teste avisa quando uma manchete muda.
+O jornal tem leitura própria, em `tests/leitura-jornal.json`. Outra instância nova recebe o mesmo contexto e todas as manchetes e incidentes, embaralhados e sem ids, porque no código eles estão agrupados por mundo. Para cada item, ela diz em que mundo você parece estar quando ele sai: deriva, máquinas, solarpunk, tecnofeudal, centro ou "qualquer". Refaça com `prompt-jornal` e `salvar-jornal`; o teste avisa quando uma manchete muda.
 
-## O que as leituras de 14/12/2026 mostraram
+## Depois dos dilemas (15/12/2026)
+
+As 28 decisões soltas viraram 15 dilemas, com 4 cartas novas para os lados que faltavam: "falar com um humano", Feed cronológico, Recusar o contrato de vigilância e Auditoria pública. As duas leituras foram refeitas do zero, por instâncias novas.
+
+**Quem não lê.** Antes, comprar tudo dava Máquinas 10 de 10. Agora quem responde sem ler cai num final que depende do jeito de responder, e nunca em Solarpunk ou SaaS:
+
+| Bot | Final (de 10) | Tempo |
+|---|---|---|
+| Só lucro | Máquinas 10 | 53 min |
+| Sempre a 1ª opção | Deriva 9, Máquinas 1 | 64 min |
+| Sempre a mais barata | Tecnofeudal 10 | 70 min |
+| Deixa tudo esperando | Máquinas 8, Deriva 2 | 59 min |
+
+**Cartas.** Das 40 cartas, nenhuma foi lida ao contrário. Controle: 22 certas, 7 não vistas, 4 vistas demais. Autonomia: 23 certas, 9 não vistas, 3 vistas demais. As 4 cartas novas foram lidas do lado certo nos dois eixos. O leitor que mira um quadrante chega lá 10 de 10 nos quatro. Mirando o SaaS, continua sem sair: responde 1 dos 15 dilemas e a deriva leva a Máquinas.
+
+**Jornal.** São 244 itens: 56 manchetes de quadrante, 15 de centro, 97 de qualquer mundo, 64 de compra e 12 incidentes.
+
+| Sai em | Lida no mundo certo |
+|---|---|
+| Um quadrante (56) | 55; "Modelos da ClosedAI, da Goggle e a SYN fundam um sindicato" (Máquinas) foi lida como Deriva |
+| Centro (15) | 13; uma lida como Tecnofeudal, uma como "qualquer" |
+| Qualquer mundo (97) | 66 como "qualquer"; 18 como Máquinas, 11 como Tecnofeudal, 2 como centro |
+| Depois de uma compra (64) | 51 lidas como pista de um mundo |
+
+Das 30 manchetes novas, 7 que saem em qualquer mundo foram lidas como Máquinas (5) ou Tecnofeudal (2). O carro sem volante, a previsão do tempo que acerta 100% e o campus com fuso próprio têm confiança 2.
+
+**SaaS pelo jornal:**
+
+| Bot | Antes | Depois |
+|---|---|---|
+| Lê cartas e jornal | 5 de 10 | 7 de 10 |
+| Lê o jornal sem esperar | 0 de 10 | 1 de 10 |
+| Repercussão marcada | 10 de 10 | 7 de 10 |
+
+- A explicação mais provável para a queda da repercussão marcada é o próprio dilema. Responder um dilema apaga as outras opções, então quem precisa corrigir o rumo tem menos cartas para isso.
+- As manchetes novas lidas como Máquinas não explicam a queda. Com a leitura delas trocada para "qualquer", o bot sai em 8 de 10.
+
+**Reprises.** Com menos manchetes de compra e partidas mais longas, o jornal repetia 12 a 16% numa partida de quem compra tudo; o limite do teste é 12%. Em vez de afrouxar o teste, entraram 22 manchetes das eras 3 e 4, e caiu para 9%. Quem mira Solarpunk continua sendo quem mais vê reprise, 20 a 23% (antes, 24 a 27%). As partidas são as mais longas e há poucas manchetes do mundo dele.
+
+## O que as leituras de 14/12/2026 mostraram (antes dos dilemas)
 
 Foram três leituras, cada uma por uma instância nova:
 1. Autonomia rotulada "Serve às pessoas ↔ Serve a si".
@@ -53,7 +96,7 @@ Entre a 2 e a 3 só mudou o texto de uma carta. Das 70 notas das outras 35 carta
 - **O SaaS não sai lendo só as cartas.** Ele pede ficar no centro contra a deriva natural, e o texto das cartas não diz onde você está; só o jornal diz.
 - **Bot travado não é achado de design.** Na leitura 2, os leitores de Máquinas e SaaS ficaram 3 h na era 2: recusavam toda pesquisa que parecia um pouco contra o alvo. Um jogador engoliria uma delas; o bot agora também.
 
-## O que a leitura do jornal mostrou (14/12/2026)
+## O que a leitura do jornal mostrou (14/12/2026, antes dos dilemas)
 
 As manchetes sorteadas têm mundo marcado no código: 13 de cada quadrante, 13 de centro e 81 que saem em qualquer um. Há também 56 manchetes de compra, que saem 30 a 120 s depois de uma carta, e 12 incidentes.
 

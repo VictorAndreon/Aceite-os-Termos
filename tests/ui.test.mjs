@@ -665,3 +665,24 @@ test('em tela pequena não tem área de trabalho, e as janelas ficam na grade', 
   assert.ok(Math.abs(shop.x - core.x) <= 1, 'a loja continua alinhada na grade');
   await context.close();
 });
+
+test('a SYN diz embaixo do botão quando ignora um clique, e a fala some com o tempo', async () => {
+  const { page, errors, context } = await open();
+  await S(page, () => {
+    const g = window.__game;
+    Object.assign(g.state, { axes: { control: 0, autonomy: 90 } });
+    g.state.syn.cliques = g.Engine.K.SYN_CLIQUE_A_CADA - 1;
+    g.state.syn.proxCompra = g.state.syn.proxDilema = Infinity;
+    g.render();
+  });
+  assert.equal(await page.textContent('#syn-fala'), '');
+  const antes = await S(page, () => window.__game.state.money);
+  await page.click('#click-btn');
+  assert.equal(await S(page, () => window.__game.state.money), antes);
+  assert.match(await page.textContent('#syn-fala'), /^SYN: /);
+  assert.match(await page.textContent('#feed'), /A SYN agiu/);
+  await S(page, () => { const g = window.__game; g.state.time += 60; g.render(); });
+  assert.equal(await page.textContent('#syn-fala'), '');
+  assert.deepEqual(errors, []);
+  await context.close();
+});

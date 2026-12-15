@@ -74,6 +74,7 @@ O núcleo, a loja e o jornal são janelas (`.win`, com `data-win="core|shop|pape
 - Linha de apoio: `#rate` (receita por segundo) e `#capacity` (parâmetros e quanto falta para a próxima era).
 - `#click-btn`: o botão de clicar. É o chip "SYN" com um olho. O olho abre um pouco mais a cada era (o JS troca a forma de `#lid-path` e `#lid-shape`); a íris usa `--accent`. Ganha a classe `pulse` por 80 ms a cada clique.
 - `#click-hint`: "Cada resposta rende $ X".
+- `#syn-fala` (`aria-live="polite"`): a última fala da SYN quando ela age sozinha ("SYN: Comprei 1 Rack…", "SYN: Agora não."), por 20 s de partida; vazia no resto do tempo, mas guarda a altura de uma linha para o botão não pular.
 
 **Loja (`section.shop`)**
 - Título "Decisões" (`#dilemas-h`, recebe foco depois de uma escolha).
@@ -83,9 +84,10 @@ O núcleo, a loja e o jornal são janelas (`.win`, com `data-win="core|shop|pape
 
 **Jornal (`section.paper`)**
 - "O Diário do Amanhã": cabeçalho de jornal em serifa (`.masthead`), linha de edição (`#dateline`) e o feed `#feed`.
-- Três tipos de item no feed, pela classe do `<li>`:
+- Quatro tipos de item no feed, pela classe do `<li>`:
   - `k-headline`: manchete comum.
   - `k-incident`: incidente. O rótulo vira um selo com fundo na cor da era.
+  - `k-syn`: "A SYN agiu", quando ela comprou o primeiro servidor, ignorou o primeiro clique ou respondeu um dilema sozinha. O rótulo sai na cor da era.
   - `k-era`: virada de era. O texto vai grande e na cor da era.
 - O item mais novo fica em cima e entra com uma animação curta.
 
@@ -207,7 +209,7 @@ Precisa continuar existindo:
 
 **Ids que o JS lê ou escreve**
 
-`arquivo`, `arquivo-corpo`, `arquivo-fechar`, `arquivo-ic`, `arquivo-nome`, `capacity`, `click-btn`, `click-hint`, `dateline`, `desk-dil`, `dil-next`, `dilema`, `dilema-depois`, `dilema-desc`, `dilema-kicker`, `dilema-opcoes`, `dilema-title`, `dilemas`, `dilemas-h`, `ending`, `ending-influences`, `ending-plot`, `ending-text`, `ending-title`, `era-name`, `era-tag`, `esvaziar`, `esvaziar-msg`, `feed`, `gen-next`, `generators`, `intro`, `intro-ok`, `lid-path`, `lid-shape`, `lote`, `money`, `organizar`, `rate`, `reset-btn`, `reset-dialog`, `reset-no`, `reset-yes`, `restart-btn`, `tarefas`, `up-next`, `upgrades`, `upgrades-h`, `volta`, `volta-arq`, `volta-era`, `volta-fora`, `volta-fora-l`, `volta-ganho`, `volta-ganho-l`, `volta-infra`, `volta-kicker`, `volta-notas`, `volta-ok`, `volta-title`, `prestigio`, `pr-arq`, `pr-kicker`, `pr-title`, `pr-intro`, `pr-saldo`, `pr-aditivos`, `pr-galeria`, `pr-galeria-h`, `pr-clausulas`, `pr-clausulas-h`, `pr-ok`, `pr-fine`, `ending-ganho`, `reset-q`.
+`arquivo`, `arquivo-corpo`, `arquivo-fechar`, `arquivo-ic`, `arquivo-nome`, `capacity`, `click-btn`, `click-hint`, `syn-fala`, `dateline`, `desk-dil`, `dil-next`, `dilema`, `dilema-depois`, `dilema-desc`, `dilema-kicker`, `dilema-opcoes`, `dilema-title`, `dilemas`, `dilemas-h`, `ending`, `ending-influences`, `ending-plot`, `ending-text`, `ending-title`, `era-name`, `era-tag`, `esvaziar`, `esvaziar-msg`, `feed`, `gen-next`, `generators`, `intro`, `intro-ok`, `lid-path`, `lid-shape`, `lote`, `money`, `organizar`, `rate`, `reset-btn`, `reset-dialog`, `reset-no`, `reset-yes`, `restart-btn`, `tarefas`, `up-next`, `upgrades`, `upgrades-h`, `volta`, `volta-arq`, `volta-era`, `volta-fora`, `volta-fora-l`, `volta-ganho`, `volta-ganho-l`, `volta-infra`, `volta-kicker`, `volta-notas`, `volta-ok`, `volta-title`, `prestigio`, `pr-arq`, `pr-kicker`, `pr-title`, `pr-intro`, `pr-saldo`, `pr-aditivos`, `pr-galeria`, `pr-galeria-h`, `pr-clausulas`, `pr-clausulas-h`, `pr-ok`, `pr-fine`, `ending-ganho`, `reset-q`.
 
 Também: `#pin` e `#lid` (usados dentro do próprio SVG do olho) e os três `<script id="content|engine|ui">` (os testes extraem os dois primeiros pelo id).
 
@@ -304,6 +306,7 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 | `decisoes-anteriores-abertas.jpg` | Coluna da loja inteira, era 4, com os grupos recolhidos abertos (dilemas esperando, já decididas, projetos antigos). Mostra `.dilema`, `.grave`, cards desabilitados, o seletor de lote e geradores | recorte |
 | `dilema.jpg` | Janela de um dilema de três opções, era 2 | 1280×800 |
 | `dilema-celular.jpg` | Janela de um dilema no celular, era 3 | 390×844 |
+| `syn-age.jpg` | Era 4 com autonomia alta: a SYN respondeu um dilema esquecido, comprou um servidor e ignorou um clique (fala embaixo do botão, "A SYN agiu" no jornal) | 1280×800 |
 | `janelas.jpg` | Era 3 com a loja arrastada e o jornal minimizado na barra de tarefas; o post-it "Decisões" na área de trabalho | 1280×800 |
 | `arquivo-lixeira.jpg` | A Lixeira aberta, com as opções descartadas nos dilemas | 1280×800 |
 | `arquivo-termos.jpg` | O `termos_v47.pdf` aberto | 1280×800 |
@@ -328,6 +331,7 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 ![Era 3, tema escuro](telas/principal-era3-escuro.jpg)
 ![Tablet](telas/principal-tablet.jpg)
 ![Janelas fora da grade](telas/janelas.jpg)
+![A SYN agindo sozinha](telas/syn-age.jpg)
 
 <img src="telas/abertura-celular.jpg" alt="Abertura no celular" width="320"> <img src="telas/principal-celular.jpg" alt="Celular" width="320"> <img src="telas/decisoes-anteriores-abertas.jpg" alt="Loja com decisões anteriores abertas" width="320">
 

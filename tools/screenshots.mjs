@@ -104,6 +104,18 @@ await midEra(p, 3);
 await p.evaluate(() => { window.__game.ausencia(11 * 3600); document.activeElement?.blur(); }); await p.waitForTimeout(200);
 await shot(p, 'volta');
 await p.click('#volta-ok');
+// A SYN agindo sozinha: autonomia alta na era 4, um dilema esquecido respondido por ela e um clique ignorado.
+await midEra(p, 4);
+await p.evaluate(() => {
+  const g = window.__game, E = g.Engine, C = g.CONTENT, s = g.state;
+  s.axes = { control: 30, autonomy: 90 }; s.money *= 50;
+  for (const d of E.openDilemmas(s, C)) s.syn.desde[d.id] = s.time - 600;
+  s.syn.proxCompra = s.syn.proxDilema = 0; s.syn.cliques = E.K.SYN_CLIQUE_A_CADA - 1;
+  const rng = E.makeRng(3); E.tick(s, C, 1, rng); E.click(s, C);
+  g.render(); document.activeElement?.blur();
+});
+await p.waitForTimeout(200);
+await shot(p, 'syn-age');
 await p.click('#reset-btn'); await p.waitForTimeout(200); await shot(p, 'modal-recomecar');
 await p.click('#reset-no');
 // Área de trabalho: janelas fora da grade (loja arrastada, jornal minimizado) e dois arquivos abertos.

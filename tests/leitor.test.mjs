@@ -62,8 +62,15 @@ test('o leitor nunca olha os eixos: decide igual com os eixos zerados', () => {
   }
 });
 
-const joga = (alvo, seed, clicksPerSecond = 3) =>
-  simulate({ Engine, CONTENT, policy: leitor(alvo, LEITURA), clicksPerSecond, seed, maxSeconds: 10800 });
+// Estes testes medem se as cartas se leem, então a SYN não responde dilema por ninguém aqui. Com ela, o leitor
+// que deixa "Quem decide pela humanidade?" esperando às vezes ganha um Planejamento central e vai da Deriva
+// para Máquinas (1 em 10 nos bots, ver docs/bots.md). Isso é a mecânica funcionando, não carta mal lida.
+const joga = (alvo, seed, clicksPerSecond = 3) => {
+  const antes = Engine.K.SYN_DILEMA;
+  Engine.K.SYN_DILEMA = Infinity;
+  try { return simulate({ Engine, CONTENT, policy: leitor(alvo, LEITURA), clicksPerSecond, seed, maxSeconds: 10800 }); }
+  finally { Engine.K.SYN_DILEMA = antes; }
+};
 
 // O controle se lê bem: quem mira um quadrante termina sempre do lado certo do eixo horizontal.
 test('lendo só as cartas, o jogador acerta o lado do controle', () => {

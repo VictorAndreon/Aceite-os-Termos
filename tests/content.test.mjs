@@ -7,6 +7,9 @@ const isAudit = u => isMoral(u) && u.axes.autonomy < 0 && (u.effects.driftMult ?
 export const inEra = (x, e) => { const [lo, hi] = x.eras ?? [1, 5]; return e >= lo && e <= hi; };
 const BRANDS = /\b(OpenAI|Google|Meta|Microsoft|Amazon|Apple|Nvidia|NVIDIA|Anthropic|Claude|ChatGPT|Gemini|Tesla|xAI|Grok|Musk|Zuckerberg|Altman|Bezos|Facebook|Instagram|TikTok|Twitter)\b/;
 const MORALISM = /do bem|do mal|her[óo]i|vil[ãa]o/i;
+const textosDosArquivos = () => (C.arquivos ?? []).flatMap(a => [
+  a.nome, ...(a.linhas ?? []).flat(), ...(a.slides ?? []).flat(), a.texto, ...Object.values(a.textos ?? {}),
+]).filter(Boolean);
 const allText = () => [
   ...C.eras.flatMap(e => [e.name, e.tagline]),
   ...C.generators.flatMap(g => [g.name, g.desc]),
@@ -14,6 +17,7 @@ const allText = () => [
   ...C.dilemmas.flatMap(d => [d.title, d.desc]),
   ...C.headlines.map(h => h.text), ...C.incidents.map(i => i.text),
   ...Object.values(C.endings).flatMap(e => [e.title, e.text]),
+  ...textosDosArquivos(),
 ];
 
 test('ids are unique and references resolve', () => {
@@ -161,4 +165,24 @@ test('parody rivals show up in every era without naming real people', () => {
     assert.ok(pool.filter(h => inEra(h, e) && (h.quadrant ?? 'any') === 'any').length >= 2, `era ${e}`);
   for (const q of ['solarpunk', 'tecnofeudal', 'maquinas', 'deriva', 'saas'])
     assert.ok(pool.some(h => h.quadrant === q), q);
+});
+
+test('a área de trabalho tem a lixeira e mais dois arquivos em cada era', async () => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const ids = C.arquivos.map(a => a.id);
+  assert.equal(new Set(ids).size, ids.length, 'ids repetidos');
+  for (let e = 1; e <= 5; e++) {
+    const da = C.arquivos.filter(a => inEra(a, e));
+    assert.equal(da.length, 3, `era ${e}`);
+    assert.ok(da.some(a => a.tipo === 'lixeira'), `era ${e} sem lixeira`);
+  }
+  for (const a of C.arquivos) {
+    assert.ok(['texto', 'slides', 'planilha', 'hex', 'lixeira', 'naoclique'].includes(a.tipo), a.id);
+    assert.ok(html.includes(`--ic-${a.icone}:url(`), `${a.id}: ícone ${a.icone} não existe`);
+  }
+  for (const t of textosDosArquivos()) {
+    assert.ok(t.length <= 140, t);
+    assert.doesNotMatch(t, MORALISM, t);
+  }
 });

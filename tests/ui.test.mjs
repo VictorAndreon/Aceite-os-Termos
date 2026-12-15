@@ -423,3 +423,167 @@ test('?debug=50 multiplica o clique por 50', async () => {
   assert.equal(await S(page, () => window.__game.state.money), 50);
   await context.close();
 });
+
+// ===== área de trabalho: arquivos, post-it das decisões e janelas (só no desktop) =====
+
+const visivel = (page, sel) => page.locator(sel).first().isVisible();
+const caixa = (page, sel) => page.locator(sel).boundingBox();
+async function arrasta(page, sel, dx, dy) {
+  const b = await caixa(page, `${sel} > .tb`);
+  await page.mouse.move(b.x + 60, b.y + 12);
+  await page.mouse.down();
+  await page.mouse.move(b.x + 60 + dx, b.y + 12 + dy, { steps: 6 });
+  await page.mouse.up();
+}
+
+test('os arquivos da área de trabalho abrem, mostram o conteúdo e devolvem o foco', async () => {
+  const { page, errors, context } = await open();
+  const lixeira = '.desk [data-for="1"] [data-arquivo="lixeira"]';
+  assert.equal(await page.locator('.desk [data-for="1"] .di').count(), 3);
+  await page.click(lixeira);
+  assert.equal(await page.isVisible('#arquivo'), true);
+  assert.equal(await page.textContent('#arquivo-nome'), 'Lixeira');
+  assert.match(await page.textContent('#arquivo-corpo'), /A lixeira está vazia/);
+  assert.equal(await S(page, () => document.activeElement.id), 'arquivo-fechar');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.isVisible('#arquivo'), false);
+  assert.equal(await S(page, () => document.activeElement.dataset.arquivo), 'lixeira');
+
+  // a lixeira guarda a opção que perdeu no dilema; esvaziar não esvazia
+  await S(page, () => { const g = window.__game; g.state.money = 1e9; g.state.totalEarned = 1e9; g.render(); });
+  await page.click('[data-dilema-id="d_dados"]');
+  await page.click('#dilema-opcoes [data-upgrade-id="raspagem"]');
+  const voluntarios = await S(page, () => window.__game.CONTENT.upgrades.find(u => u.id === 'voluntarios').name);
+  await page.click(lixeira);
+  assert.match(await page.textContent('#arquivo-corpo'), new RegExp(voluntarios));
+  assert.match(await page.textContent('#arquivo-corpo'), /Descartada em "De onde vêm os dados\?"/);
+  await page.click('#esvaziar');
+  assert.match(await page.textContent('#esvaziar-msg'), /treino do modelo/);
+  assert.equal(await page.locator('#arquivo-corpo .lixo li').count(), 1);
+  await page.click('#arquivo-fechar');
+
+  // todo arquivo de toda era abre com conteúdo; a planilha troca {infra} pelo número
+  for (let era = 1; era <= 5; era++) {
+    await page.evaluate(e => { window.__game.state.era = e; window.__game.render(); }, era);
+    const ids = await page.locator(`.desk [data-for="${era}"] [data-arquivo]`).evaluateAll(bs => bs.map(b => b.dataset.arquivo));
+    assert.equal(ids.length, 3, `era ${era}`);
+    for (const id of ids) {
+      await page.click(`.desk [data-for="${era}"] [data-arquivo="${id}"]`);
+      const txt = await page.textContent('#arquivo-corpo');
+      assert.ok(txt.length > 20, `${id}: ${txt}`);
+      assert.doesNotMatch(txt, /\{infra\}|\{n\}|\{dilema\}|undefined/, id);
+      await page.click('#arquivo-fechar');
+    }
+  }
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('o não_clique.exe conta os cliques, mesmo entre partidas', async () => {
+  const { page, context } = await open();
+  await S(page, () => { window.__game.state.era = 5; window.__game.render(); });
+  const exe = '.desk [data-for="5"] [data-arquivo="naoclique"]';
+  await page.click(exe);
+  assert.match(await page.textContent('#arquivo-corpo'), /^Você clicou\./);
+  await page.click('#arquivo-fechar');
+  await page.click(exe);
+  assert.match(await page.textContent('#arquivo-corpo'), /Você clicou 2 vezes/);
+  await context.close();
+});
+
+test('o post-it da área de trabalho conta as decisões esperando e abre a primeira', async () => {
+  const { page, errors, context } = await open();
+  assert.equal(await page.isVisible('#desk-dil'), false, 'sem decisão liberada, sem post-it');
+  await S(page, () => { const g = window.__game; g.state.money = 1e9; g.state.totalEarned = 1e9; g.render(); });
+  assert.equal(await page.textContent('#desk-dil b'), '3');
+  assert.equal(await page.getAttribute('#desk-dil', 'aria-label'), 'Decisões esperando: 3');
+  const primeira = await S(page, () => { const g = window.__game; return g.Engine.openDilemmas(g.state, g.CONTENT)[0].title; });
+  await page.click('#desk-dil');
+  assert.equal(await page.textContent('#dilema-title'), primeira);
+  await page.click('#dilema-opcoes [data-upgrade-id]');
+  assert.equal(await page.textContent('#desk-dil b'), '2');
+  assert.equal(await S(page, () => document.activeElement.id), 'desk-dil', 'o foco volta para o post-it');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('as janelas arrastam pela barra de título, não somem da tela e lembram onde ficaram', async () => {
+  const { page, errors, context } = await open();
+  const antes = await caixa(page, '[data-win="shop"]');
+  assert.equal(await page.isVisible('#organizar'), false);
+  await arrasta(page, '[data-win="shop"]', 200, 100);
+  const depois = await caixa(page, '[data-win="shop"]');
+  assert.ok(Math.abs(depois.x - antes.x - 200) <= 1 && Math.abs(depois.y - antes.y - 100) <= 1, JSON.stringify({ antes, depois }));
+  assert.equal(await page.locator('[data-win="shop"]').evaluate(w => getComputedStyle(w).zIndex), '3', 'a janela arrastada vem para a frente');
+  assert.equal(await page.isVisible('#organizar'), true);
+
+  // jogada para longe, a barra de título continua alcançável
+  await arrasta(page, '[data-win="paper"]', -3000, -3000);
+  const tb = await caixa(page, '[data-win="paper"] > .tb');
+  assert.ok(tb.y >= 0 && tb.x + tb.width >= 70, JSON.stringify(tb)); // 80 px da janela, menos a borda
+  await arrasta(page, '[data-win="core"]', 3000, 3000);
+  const tb2 = await caixa(page, '[data-win="core"] > .tb');
+  assert.ok(tb2.x <= 1280 - 70 && tb2.y + tb2.height <= 800 - 46 + 2, JSON.stringify(tb2)); // acima da barra de tarefas
+
+  await page.reload();
+  await page.waitForFunction(() => window.__game);
+  const recarregada = await caixa(page, '[data-win="shop"]');
+  assert.ok(Math.abs(recarregada.x - depois.x) <= 1 && Math.abs(recarregada.y - depois.y) <= 1, 'a posição fica salva');
+
+  await page.click('#organizar');
+  const organizada = await caixa(page, '[data-win="shop"]');
+  assert.ok(Math.abs(organizada.x - antes.x) <= 1 && Math.abs(organizada.y - antes.y) <= 1);
+  assert.equal(await page.isVisible('#organizar'), false);
+  assert.equal(await S(page, () => document.activeElement.id), 'click-btn');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('as janelas minimizam para a barra de tarefas e voltam', async () => {
+  const { page, errors, context } = await open();
+  await page.click('[data-win="paper"] .tb-min');
+  assert.equal(await page.isVisible('[data-win="paper"]'), false);
+  const tarefa = '#tarefas [data-restaura="paper"]';
+  assert.equal(await page.textContent(tarefa), 'jornal.html');
+  assert.equal(await S(page, () => document.activeElement.dataset.restaura), 'paper', 'o foco vai para a barra de tarefas');
+
+  // manchete nova com o jornal minimizado vira um contador
+  await S(page, () => { const s = window.__game.state; s.feed.unshift({ t: s.time, text: 'Teste', kind: 'headline' }); window.__game.render(); });
+  assert.equal(await page.textContent(tarefa), 'jornal.html (1)');
+
+  await page.reload();
+  await page.waitForFunction(() => window.__game);
+  assert.equal(await page.isVisible('[data-win="paper"]'), false, 'continua minimizado depois de recarregar');
+  await page.click(tarefa);
+  assert.equal(await page.isVisible('[data-win="paper"]'), true);
+  assert.equal(await page.locator('#tarefas button').count(), 0);
+  assert.equal(await S(page, () => document.activeElement.closest('[data-win]')?.dataset.win), 'paper');
+  assert.equal(await page.isVisible('#organizar'), false);
+
+  // com a loja minimizada, decidir pelo post-it não perde o foco
+  await page.click('[data-win="shop"] .tb-min');
+  await S(page, () => { const g = window.__game; g.state.money = 1e9; g.state.totalEarned = 1e9; g.render(); });
+  await page.click('#desk-dil');
+  await page.click('#dilema-opcoes [data-upgrade-id]');
+  assert.notEqual(await S(page, () => document.activeElement.tagName), 'BODY');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('em tela pequena não tem área de trabalho, e as janelas ficam na grade', async () => {
+  const context = await browser.newContext({ viewport: { width: 800, height: 1000 }, deviceScaleFactor: 1 });
+  await skipIntro(context);
+  await context.addInitScript(() => localStorage.setItem('aceito-os-termos-janelas',
+    JSON.stringify({ w: { shop: { x: 300, y: 200 }, paper: { min: true } }, ordem: ['shop', 'paper', 'core'] })));
+  const page = await context.newPage();
+  await page.goto(url);
+  await page.waitForFunction(() => window.__game);
+  assert.equal(await visivel(page, '.desk'), false);
+  assert.equal(await visivel(page, '.tb-min'), false);
+  assert.equal(await visivel(page, '#tarefas'), false);
+  assert.equal(await visivel(page, '#organizar'), false);
+  assert.equal(await page.isVisible('[data-win="paper"]'), true, 'minimizar no desktop não esconde no tablet');
+  const shop = await caixa(page, '[data-win="shop"]'), core = await caixa(page, '[data-win="core"]');
+  assert.ok(Math.abs(shop.x - core.x) <= 1, 'a loja continua alinhada na grade');
+  await context.close();
+});

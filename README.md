@@ -13,6 +13,8 @@ Clicker satírico sobre uma startup de IA. Você leva a Synergetix de um script 
 3. **As decisões** chegam como dilemas: "Decisão liberada", duas ou três opções, e você paga e escolhe uma (as outras somem). Ou deixa para depois: o dilema espera para sempre. Cada escolha empurra o mundo para algum lado, e o jogo não mostra para onde: quem conta é o texto das opções e as manchetes do *Diário do Amanhã*.
 4. **Na última era você lança a v∞**, e o mundo que você construiu vira um dos **6 finais**. Se preferir, dá para desligar tudo antes.
 
+No computador, é uma área de trabalho de verdade: as janelas arrastam pela barra de título e minimizam para a barra de baixo, e os arquivos da mesa abrem (comece pela Lixeira, que guarda as opções que você descartou). O post-it "Decisões" mostra quantos dilemas estão esperando.
+
 > Primeira partida clicando na primeira opção de tudo? Normal. A graça está na segunda, quando você lê os termos.
 
 <details>

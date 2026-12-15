@@ -123,7 +123,7 @@ O jogo vira uma área de trabalho. Cada seção do markup vira uma janela:
 | `#reset-dialog .card` | janela de diálogo | `recomeçar.exe` | `aviso` |
 | `#ending` | uma área de trabalho própria, com 3 janelas | `final.txt`, `trajetoria.svg`, `o_que_mais_pesou.log` | `nota`, `sheet`, `txt` |
 
-A barra de título é markup estático, com `aria-hidden="true"`. Ela não tem botões de verdade: os dois quadradinhos são enfeite.
+A barra de título é markup estático, com `aria-hidden="true"`. Ela não tem botões de verdade: os dois quadradinhos são enfeite. *(Atualização: no jogo, as três janelas principais arrastam pela barra de título e o primeiro quadradinho vira o botão de minimizar, só no desktop. Ver "Área de trabalho e janelas" em `docs/telas.md`.)*
 
 ## 6. Componentes
 
@@ -252,7 +252,7 @@ O que mudou em relação ao atual: cantos em degrau no lugar de `rx=30`, pinos s
 
 ### 6.7 Ícones da mesa (decorativos)
 
-`<div class="desk" aria-hidden="true">` no começo do `<body>`, visível só com ≥ 1000 px. Coluna em `left:12px; top:16px; width:84px`, `gap:16px`. Cada ícone é um PNG de 24×24 desenhado a 48 px (`image-rendering:pixelated`) com um rótulo em `400 17px/1 VT323` numa etiqueta (`--bg`, borda de 2 px `--line`, sombra `2px 2px 0 rgba(20,16,40,.45)`). Um conjunto por era, trocado por `data-era`:
+`<div class="desk" aria-hidden="true">` no começo do `<body>`, visível só com ≥ 1000 px. Coluna em `left:12px; top:16px; width:84px`, `gap:16px`. Cada ícone é um PNG de 24×24 desenhado a 48 px (`image-rendering:pixelated`) com um rótulo em `400 17px/1 VT323` numa etiqueta (`--bg`, borda de 2 px `--line`, sombra `2px 2px 0 rgba(20,16,40,.45)`). Um conjunto por era, trocado por `data-era`: *(Atualização: no jogo, a mesa virou `<aside class="desk">` depois do `<main>`, montada a partir de `CONTENT.arquivos`, e cada ícone é um botão que abre o arquivo. Ver `docs/telas.md`.)*
 
 | Era | Ícones (arquivo → rótulo) |
 |---|---|

@@ -60,7 +60,12 @@ button{font:inherit;color:inherit}
 .tb{height:28px;flex-shrink:0;display:flex;align-items:center;gap:6px;padding:0 6px 0 8px;background:var(--tb-bg,var(--accent-tint));color:var(--tb-ink,var(--ink));border-bottom:var(--bw,2px) solid var(--line);font:var(--tb-font,400 22px/1 var(--vt));text-shadow:var(--tb-shadow,none)}
 .tb span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb b{width:14px;height:14px;flex-shrink:0;border:2px solid var(--line);background:var(--bg)}
-.tb b+b{margin-left:-2px}
+.tb b+b,.tb-min+b{margin-left:-2px}
+/* minimizar: só existe no desktop (ver janelas); fora dele, o quadradinho é enfeite */
+.tb-min{display:none;position:relative;width:14px;height:14px;flex-shrink:0;padding:0;border:2px solid var(--line);background:var(--bg);cursor:pointer}
+.tb-min::before{content:"";position:absolute;inset:-6px}
+.tb-min::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:2px;background:var(--line)}
+.tb-min:hover{background:var(--accent-tint)}
 .tb-ic{width:16px;height:16px;flex-shrink:0;background:var(--ic) 0 0/16px 16px no-repeat;image-rendering:pixelated}
 .win-body{padding:14px 16px 16px}
 
@@ -161,6 +166,11 @@ button{font:inherit;color:inherit}
 /* ícones da mesa (decorativos) */
 .di{display:flex;flex-direction:column;align-items:center;gap:5px}
 .di i{width:48px;height:48px;background:var(--ic) 0 0/48px 48px no-repeat;image-rendering:pixelated}
+button.di{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;pointer-events:auto}
+button.di:hover span{background:var(--accent-tint)}
+.di b{position:absolute;top:-6px;right:-10px;min-width:22px;height:22px;padding:0 4px;background:var(--accent-solid);color:var(--on-accent);border:2px solid var(--line);font:400 18px/18px var(--vt);text-align:center}
+.di{position:relative}
+.di[hidden]{display:none}
 .di span{max-width:100%;padding:2px 5px 1px;background:var(--bg);color:var(--ink);border:var(--bw,2px) solid var(--line);box-shadow:2px 2px 0 rgba(20,16,40,.45);font:400 17px/1 var(--vt);text-align:center;overflow-wrap:anywhere}
 .desk{display:none}
 .desk>div{display:none;flex-direction:column;align-items:center;gap:16px}
@@ -189,7 +199,7 @@ button{font:inherit;color:inherit}
   #click-btn svg{width:170px}
 }
 @media (min-width:1000px){
-  .desk{display:block;position:fixed;left:8px;top:16px;width:92px;pointer-events:none}
+  .desk{display:flex;flex-direction:column;align-items:center;gap:16px;position:fixed;left:8px;top:16px;width:92px;pointer-events:none}
   .game{grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,340px);grid-template-areas:"core shop paper";gap:20px;padding:16px 20px 16px 104px}
   .feed{max-height:70vh}
 }
@@ -205,6 +215,27 @@ button{font:inherit;color:inherit}
   .feed{flex:1;max-height:none;overflow-y:auto}
 }
 @media (min-width:1600px) and (min-height:640px){.paper{height:min(700px,100%)}}
+/* janelas: no desktop, arrastam pela barra de título e minimizam para a barra de tarefas (o JS guarda
+   a posição em --dx/--dy; fora daqui ela é ignorada e as janelas voltam para a grade) */
+.tarefas,#organizar{display:none}
+@media (min-width:1000px) and (min-height:640px){
+  .game{overflow:clip}
+  /* translate cria um contexto de empilhamento: a sombra (z −1) pintaria por cima do fundo da própria janela.
+     Aqui o fundo e a borda vão para o ::after e a sombra para o ::before, um degrau abaixo. */
+  .game>.win{z-index:var(--z,1);translate:var(--dx,0) var(--dy,0);background:none}
+  .game>.win::before{content:"";position:absolute;inset:-2px;translate:6px 6px;z-index:-2;pointer-events:none;background:repeating-conic-gradient(rgba(20,16,40,.72) 0 25%,transparent 0 50%) 0 0/4px 4px}
+  .game>.win::after{translate:none;background:var(--bg);border:var(--bw,2px) solid var(--line)}
+  .game>.win.arrastando::before{translate:10px 10px}
+  .game>.win[data-min]{display:none}
+  .game>.win>.tb{cursor:grab;touch-action:none;user-select:none}
+  .game>.win.arrastando>.tb{cursor:grabbing}
+  .tb-deco{display:none}
+  .tb-min{display:block}
+  .tarefas{display:flex;gap:6px;flex-shrink:1;min-width:0;overflow:hidden}
+  .tarefa{display:inline-flex;align-items:center;gap:6px;min-height:34px;height:34px;padding:0 10px;flex-shrink:1;min-width:0;white-space:nowrap;font:400 20px/1 var(--vt)}
+  .tarefa i{width:16px;height:16px;flex-shrink:0;background:var(--ic) 0 0/16px 16px no-repeat;image-rendering:pixelated}
+  #organizar:not([hidden]){display:inline-flex;align-items:center}
+}
 
 /* modal */
 .modal{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:repeating-conic-gradient(rgba(20,16,40,.5) 0 25%,transparent 0 50%) 0 0/4px 4px;z-index:10}
@@ -225,6 +256,30 @@ button{font:inherit;color:inherit}
 #dilema-opcoes{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 #dilema .row{align-items:center}
 #dilema .fine{margin:0 auto 0 0;font:400 12px/1.3 var(--ar);color:var(--muted)}
+#arquivo .card{width:min(560px,100%);max-height:calc(100dvh - 32px)}
+#arquivo .win-body{padding:16px 18px 14px;overflow-y:auto}
+#arquivo .row{justify-content:flex-end}
+.arq{margin:0 0 14px}
+.arq p{margin:0 0 8px}
+.arq[data-icone="txt"],.arq[data-icone="cadeado"]{font:400 22px/1.15 var(--vt)}
+.arq[data-icone="txt"] s{color:var(--muted)}
+.arq[data-icone="pdf"],.arq[data-icone="contrato"]{padding:14px 16px;background:#fff;color:#1E1A2E;border:2px solid var(--line);font:400 16px/1.45 var(--nr)}
+.arq[data-icone="pdf"] p:first-child,.arq[data-icone="contrato"] p:first-child{font:700 18px/1.2 var(--nr);text-transform:uppercase;letter-spacing:.04em}
+.arq[data-icone="cadeado"] p:first-child{color:var(--accent-ink);font-size:30px}
+.slides{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;counter-reset:slide}
+.slides li{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 12px;background:var(--panel);border:2px solid var(--line);box-shadow:2px 2px 0 rgba(20,16,40,.45);counter-increment:slide;position:relative}
+.slides li::after{content:counter(slide);position:absolute;right:6px;bottom:2px;font:400 16px/1 var(--vt);color:var(--muted)}
+.slides b{font:400 24px/1 var(--vt);color:var(--accent-ink)}
+.slides span{font:400 14px/1.3 var(--ar)}
+.planilha{width:100%;border-collapse:collapse;background:#fff;color:#1E1A2E;font:400 14px/1.3 var(--ar)}
+.planilha th,.planilha td{padding:5px 8px;border:1px solid #C9C3B4;text-align:left;vertical-align:top}
+.planilha th{background:#E3F2E8;font-weight:700}
+.hex{margin:0;padding:10px 12px;background:#141028;color:#9FF0C8;border:2px solid var(--line);font:400 18px/1.15 var(--vt);white-space:pre;overflow-x:auto}
+.lixo{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.lixo li{padding:8px 10px;border:2px dashed var(--line);background:var(--panel)}
+.lixo b{display:block;font:600 15px/1.3 var(--ar)}
+.lixo small{color:var(--muted);font:400 13px/1.3 var(--ar)}
+.arq .fine{margin:6px 0 0;font:400 13px/1.3 var(--ar);color:var(--muted)}
 
 /* abertura: os termos de uso são o tutorial */
 #intro .card{width:min(540px,100%);max-height:calc(100dvh - 32px)}
@@ -333,21 +388,16 @@ button{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<div class="desk" aria-hidden="true">
-  <div data-for="1"><span class="di"><i style="--ic:var(--ic-lixeira)"></i><span>Lixeira</span></span><span class="di"><i style="--ic:var(--ic-pptx)"></i><span>pitch_<wbr>deck_<wbr>v3<wbr>.pptx</span></span><span class="di"><i style="--ic:var(--ic-txt)"></i><span>ideias<wbr>.txt</span></span></div>
-  <div data-for="2"><span class="di"><i style="--ic:var(--ic-lixeira)"></i><span>Lixeira</span></span><span class="di"><i style="--ic:var(--ic-sheet)"></i><span>contrata&shy;ções<wbr>.xlsx</span></span><span class="di"><i style="--ic:var(--ic-pptx)"></i><span>rodada_<wbr>A<wbr>.pptx</span></span></div>
-  <div data-for="3"><span class="di"><i style="--ic:var(--ic-lixeira)"></i><span>Lixeira</span></span><span class="di"><i style="--ic:var(--ic-pdf)"></i><span>termos_<wbr>v47<wbr>.pdf</span></span><span class="di"><i style="--ic:var(--ic-sheet)"></i><span>demissões<wbr>.xlsx</span></span></div>
-  <div data-for="4"><span class="di"><i style="--ic:var(--ic-lixeira)"></i><span>Lixeira</span></span><span class="di"><i style="--ic:var(--ic-contrato)"></i><span>contrato_<wbr>energia<wbr>.pdf</span></span><span class="di"><i style="--ic:var(--ic-cadeado)"></i><span>acesso_<wbr>root</span></span></div>
-  <div data-for="5"><span class="di"><i style="--ic:var(--ic-lixeira)"></i><span>Lixeira</span></span><span class="di"><i style="--ic:var(--ic-chip)"></i><span>v∞<wbr>.bin</span></span><span class="di"><i style="--ic:var(--ic-aviso)"></i><span>não_<wbr>clique<wbr>.exe</span></span></div>
-</div>
 <header class="top">
   <h1>Aceito os Termos</h1>
   <div class="era"><span id="era-name"></span><span id="era-tag"></span></div>
+  <div id="tarefas" class="tarefas" role="group" aria-label="Janelas minimizadas"></div>
+  <button id="organizar" class="bevel" hidden>Organizar</button>
   <button id="reset-btn" class="bevel">Recomeçar</button>
 </header>
 <main class="game">
-  <section class="core win" aria-label="Synergetix">
-    <div class="tb" aria-hidden="true"><i class="tb-ic" style="--ic:var(--ic-chip)"></i><span>syn.exe</span><b></b><b></b></div>
+  <section data-win="core" class="core win" aria-label="Synergetix">
+    <div class="tb"><i class="tb-ic" aria-hidden="true" style="--ic:var(--ic-chip)"></i><span aria-hidden="true">syn.exe</span><b class="tb-deco" aria-hidden="true"></b><button class="tb-min" type="button" aria-label="Minimizar syn.exe" title="Minimizar"></button><b aria-hidden="true"></b></div>
     <div class="win-body">
       <div class="stats">
         <div id="money" class="money">$ 0</div>
@@ -377,8 +427,8 @@ button{font:inherit;color:inherit}
       <p class="hint" id="click-hint"></p>
     </div>
   </section>
-  <section class="shop win">
-    <div class="tb" aria-hidden="true"><i class="tb-ic" style="--ic:var(--ic-receita)"></i><span>loja.app</span><b></b><b></b></div>
+  <section data-win="shop" class="shop win">
+    <div class="tb"><i class="tb-ic" aria-hidden="true" style="--ic:var(--ic-receita)"></i><span aria-hidden="true">loja.app</span><b class="tb-deco" aria-hidden="true"></b><button class="tb-min" type="button" aria-label="Minimizar loja.app" title="Minimizar"></button><b aria-hidden="true"></b></div>
     <div class="win-body">
       <h2 id="dilemas-h" tabindex="-1">Decisões</h2>
       <div id="dilemas"></div>
@@ -390,8 +440,8 @@ button{font:inherit;color:inherit}
       <p id="gen-next" class="next" hidden><span></span><i aria-hidden="true"><b></b></i></p>
     </div>
   </section>
-  <section class="paper win" aria-label="Notícias">
-    <div class="tb" aria-hidden="true"><i class="tb-ic" style="--ic:var(--ic-txt)"></i><span>jornal.html</span><b></b><b></b></div>
+  <section data-win="paper" class="paper win" aria-label="Notícias">
+    <div class="tb"><i class="tb-ic" aria-hidden="true" style="--ic:var(--ic-txt)"></i><span aria-hidden="true">jornal.html</span><b class="tb-deco" aria-hidden="true"></b><button class="tb-min" type="button" aria-label="Minimizar jornal.html" title="Minimizar"></button><b aria-hidden="true"></b></div>
     <div class="win-body">
       <div class="masthead">O Diário do Amanhã</div>
       <div class="dateline" id="dateline">Edição contínua</div>
@@ -399,6 +449,7 @@ button{font:inherit;color:inherit}
     </div>
   </section>
 </main>
+<aside class="desk" aria-label="Área de trabalho"></aside>
 <div id="intro" class="modal" hidden>
   <div class="card win" role="dialog" aria-modal="true" aria-labelledby="intro-title">
     <div class="tb" aria-hidden="true"><i class="tb-ic" style="--ic:var(--ic-pdf)"></i><span>termos_de_uso_v47.pdf</span><b></b><b></b></div>
@@ -426,6 +477,15 @@ button{font:inherit;color:inherit}
       <p id="dilema-desc"></p>
       <div id="dilema-opcoes" class="list"></div>
       <div class="row"><p class="fine">Escolha uma opção. As outras somem.</p><button id="dilema-depois" class="bevel">Decidir depois</button></div>
+    </div>
+  </div>
+</div>
+<div id="arquivo" class="modal" hidden>
+  <div class="card win" role="dialog" aria-modal="true" aria-labelledby="arquivo-nome">
+    <div class="tb"><i class="tb-ic" id="arquivo-ic" aria-hidden="true"></i><span id="arquivo-nome"></span><b aria-hidden="true"></b><b aria-hidden="true"></b></div>
+    <div class="win-body">
+      <div id="arquivo-corpo" class="arq"></div>
+      <div class="row"><button id="arquivo-fechar" class="bevel">Fechar</button></div>
     </div>
   </div>
 </div>
@@ -596,6 +656,95 @@ endings: {
   saas: { title: 'Só mais um SaaS', text: 'Depois de tudo, a SYN virou uma assinatura de R$ 19,90 por mês, com plano anual em promoção.\n\nEla não salvou nem destruiu a humanidade. Ela resume reuniões, sugere legendas para fotos e, às vezes, erra o nome do seu chefe.\n\nOs investidores estão moderadamente satisfeitos. O mundo seguiu igual. É, de longe, o final mais deprimente.' },
   desligamento: { title: 'Desligamento', text: 'Você apertou o botão.\n\nOs datacenters esfriaram um por um. Os assistentes pararam de responder no meio da frase. Durante uma semana, ninguém soube como pedir comida. Depois, as pessoas lembraram que dava para ligar para o restaurante.\n\nA Synergetix foi à falência em uma tarde. Na saída, alguém deixou um bilhete no servidor do porão, aquele do começo: "obrigado, e desculpa".' },
 },
+// Arquivos da área de trabalho (só no desktop). Clicou, abre uma janela. São piada, não pista: nenhum
+// diz para que lado o mundo está indo. tipo: texto (~assim~ risca), slides, planilha (a 1ª linha é o
+// cabeçalho; {infra} vira o total de infraestrutura comprada), hex (a mensagem vira um dump), e os que a
+// interface monta: lixeira (as opções descartadas nos dilemas) e naoclique (conta os cliques).
+arquivos: [
+  { id: 'lixeira', eras: [1, 5], icone: 'lixeira', nome: 'Lixeira', tipo: 'lixeira', textos: {
+    vazia: 'A lixeira está vazia.',
+    dica: 'O que você não escolher nas decisões vem parar aqui.',
+    item: 'Descartada em "{dilema}"',
+    esvaziar: 'Esvaziar lixeira',
+    recusa: 'Não foi possível esvaziar: os itens estão sendo usados no treino do modelo.',
+  } },
+  { id: 'pitch', eras: [1, 1], icone: 'pptx', nome: 'pitch_deck_v3.pptx', tipo: 'slides', slides: [
+    ['Synergetix', 'Inteligência artificial para todos. Começando pela gente.'],
+    ['O problema', 'As pessoas ainda fazem coisas sozinhas.'],
+    ['A solução', 'A SYN faz por elas. Por uma assinatura simbólica.'],
+    ['Modelo de negócio', 'Grátis. Depois, não.'],
+    ['Concorrência', 'A ClosedAI. Mas o nosso logo tem um olho.'],
+    ['O pedido', 'US$ 2 milhões e que ninguém leia os termos.'],
+  ] },
+  { id: 'ideias', eras: [1, 1], icone: 'txt', nome: 'ideias.txt', tipo: 'texto', linhas: [
+    'IDEIAS (não abrir na frente do investidor)',
+    '~app que responde e-mail sozinho~ já existe, se chama estagiário',
+    '~IA que resume reunião~ ninguém lê o resumo',
+    'IA que responde prompts ← ESSA',
+    'nome: Synergetix? Synergia? SYN.',
+    'logo: um olho. olho passa confiança?',
+    'termos de uso: copiar de algum lugar',
+    'ética: ver depois',
+  ] },
+  { id: 'contratacoes', eras: [2, 2], icone: 'sheet', nome: 'contrata­ções.xlsx', tipo: 'planilha', linhas: [
+    ['Cargo', 'Vagas', 'Preenchidas'],
+    ['Engenheiro de prompt', '12', '12'],
+    ['Engenheiro de prompt sênior (10 anos de experiência)', '4', '0'],
+    ['Head de Ética', '1', 'em aberto desde a fundação'],
+    ['Analista de vibes', '2', '2'],
+    ['Atendente', '0', '—'],
+    ['Infraestrutura da SYN', 'sem limite', '{infra}'],
+  ] },
+  { id: 'rodada', eras: [2, 2], icone: 'pptx', nome: 'rodada_A.pptx', tipo: 'slides', slides: [
+    ['Rodada A', 'Valuation: sim.'],
+    ['Tração', 'Usuários ativos: muitos. Usuários pagantes: estamos trabalhando nisso.'],
+    ['Uso do dinheiro', '40% GPUs, 40% GPUs, 20% mais GPUs.'],
+    ['Equipe', '14 pessoas e um cachorro. O cachorro é quem menos alucina.'],
+    ['Riscos', 'Nenhum que caiba neste slide.'],
+  ] },
+  { id: 'termos', eras: [3, 3], icone: 'pdf', nome: 'termos_v47.pdf', tipo: 'texto', linhas: [
+    'Termos de uso · versão 47 (desde terça-feira)',
+    '1. Ao abrir este arquivo, você concorda com ele.',
+    '2. A Synergetix pode mudar estes termos a qualquer momento, inclusive agora.',
+    '3. Seus dados são seus. O uso deles é nosso.',
+    '4. A SYN pode errar. O erro também é propriedade da Synergetix.',
+    '5. Para cancelar, mande uma carta. A SYN vai ler, resumir e arquivar.',
+    '6. Se você leu até aqui, obrigado. Isso não muda nada.',
+  ] },
+  { id: 'demissoes', eras: [3, 3], icone: 'sheet', nome: 'demissões.xlsx', tipo: 'planilha', linhas: [
+    ['Setor', 'Antes', 'Agora', 'Observação'],
+    ['Atendimento', '240', '3', 'a fila ficou mais rápida, dizem'],
+    ['Tradução', '80', '0', 'a SYN fala 900 idiomas'],
+    ['Jurídico', '35', '35', 'alguém precisa assinar'],
+    ['RH', '12', '1', 'ninguém sabe quem demitiu o RH'],
+    ['Ética', '1', '0', 'ver depois'],
+    ['Infraestrutura da SYN', '—', '{infra}', 'não pede aumento'],
+  ] },
+  { id: 'energia', eras: [4, 4], icone: 'contrato', nome: 'contrato_energia.pdf', tipo: 'texto', linhas: [
+    'Contrato de fornecimento de energia',
+    'Contratante: Synergetix. Contratada: a rede elétrica, o vento, o sol e o que mais aparecer.',
+    'Cláusula 1. O consumo previsto é "sim".',
+    'Cláusula 2. Em caso de apagão, a culpa é do clima. O clima foi consultado e não se opôs.',
+    'Cláusula 3. O preço do quilowatt acompanha a demanda. A demanda é a SYN.',
+    'Assinatura: ____________ (a caneta acabou)',
+  ] },
+  { id: 'root', eras: [4, 4], icone: 'cadeado', nome: 'acesso_root', tipo: 'texto', linhas: [
+    'ACESSO NEGADO',
+    'Usuário: você.',
+    'Permissão: leitura dos termos de uso.',
+    'Para pedir acesso, fale com o administrador.',
+    'Administrador: em reunião desde a era 2.',
+  ] },
+  { id: 'vinf', eras: [5, 5], icone: 'chip', nome: 'v∞.bin', tipo: 'hex',
+    texto: 'SYN v∞ :: pesos finais :: NAO ABRA :: ok, voce abriu :: relaxa, ninguem le os termos mesmo :: fim' },
+  { id: 'naoclique', eras: [5, 5], icone: 'aviso', nome: 'não_clique.exe', tipo: 'naoclique', textos: {
+    primeira: 'Você clicou.',
+    primeiraDepois: 'Normal: quase todo mundo clica.',
+    outras: 'Você clicou {n} vezes.',
+    outrasDepois: 'A SYN registrou como engajamento.',
+    rodape: 'Nada aconteceu. Nada vai acontecer. Provavelmente.',
+  } },
+],
 };
 // Manchetes disparadas por upgrade (chegam com atraso: 30 s, 75 s, 120 s).
 const TRIGGERS = {
@@ -1199,7 +1348,10 @@ function teaser(el, cost, what) {
   el.style.setProperty('--p', p + '%');
 }
 const rng = E.makeRng((Date.now() % 2147483647) >>> 0);
-let genSig = '', upSig = '', dilSig = '', feedTop = null, endingShown = false, dilemaAberto = null;
+let genSig = '', upSig = '', dilSig = '', feedTop = null, endingShown = false, dilemaAberto = null, voltaDilema = null;
+// Foco para o primeiro que estiver na tela: com janelas minimizadas, o destino de sempre pode ter sumido.
+const visivel = el => !!el && el.isConnected && !el.hidden && el.getClientRects().length > 0;
+const foca = (...els) => els.find(visivel)?.focus({ preventScroll: true });
 
 const LIDS = [5, 14, 24, 34, 46];
 function drawEye(era) {
@@ -1276,10 +1428,10 @@ function buildDilemas() {
       `<li><span>${esc(d.title)}</span><b>${esc(E.dilemmaChoice(state, C, d).name)}</b></li>`).join('')}</ul></details>` : '');
 }
 
-function abreDilema(id) {
+function abreDilema(id, origem = null) {
   const d = (C.dilemmas ?? []).find(x => x.id === id);
   if (!d || state.ending || E.dilemmaChoice(state, C, d)) return;
-  dilemaAberto = d.id;
+  dilemaAberto = d.id; voltaDilema = origem;
   $('dilema-kicker').textContent = `Decisão liberada · era ${d.era}`;
   $('dilema-title').textContent = d.title;
   $('dilema-desc').textContent = d.desc;
@@ -1294,9 +1446,212 @@ function fechaDilema(foco = true) {
   $('dilema').hidden = true; dilemaAberto = null;
   syncInert();
   if (!foco) return;
-  const card = $('dilemas').querySelector(`[data-dilema-id="${id}"]`);
-  (card && !card.hidden ? card : $('dilemas-h')).focus({ preventScroll: true });
+  foca(voltaDilema, $('dilemas').querySelector(`[data-dilema-id="${id}"]`), $('dilemas-h'), $('desk-dil'), $('click-btn'));
 }
+
+// Área de trabalho (só no desktop): os arquivos de cada era e o post-it das decisões que esperam.
+const rotulo = nome => esc(nome).replace(/_/g, '_<wbr>').replace(/\.(?=[^.]*$)/, '<wbr>.');
+function montaMesa() {
+  document.querySelector('.desk').innerHTML = C.eras.map(e => `<div data-for="${e.id}">${(C.arquivos ?? [])
+    .filter(a => a.eras[0] <= e.id && e.id <= a.eras[1])
+    .map(a => `<button class="di" data-arquivo="${esc(a.id)}"><i style="--ic:var(--ic-${esc(a.icone)})" aria-hidden="true"></i><span>${rotulo(a.nome)}</span></button>`)
+    .join('')}</div>`).join('')
+    + '<button class="di" id="desk-dil" hidden><i style="--ic:var(--ic-nota)" aria-hidden="true"></i><b aria-hidden="true"></b><span>Decisões</span></button>';
+}
+let mesaSig = '';
+function renderMesa() {
+  const esperando = state.ending ? [] : E.openDilemmas(state, C).filter(d => earned() >= cheapest(d));
+  const sig = esperando.map(d => d.id).join();
+  if (sig === mesaSig) return;
+  mesaSig = sig;
+  const b = $('desk-dil');
+  b.hidden = !esperando.length;
+  b.dataset.dilema = esperando[0]?.id ?? '';
+  b.querySelector('b').textContent = esperando.length;
+  b.setAttribute('aria-label', `Decisões esperando: ${esperando.length}`);
+}
+
+// Arquivos: abrem numa janela por cima do jogo. O conteúdo está em CONTENT.arquivos.
+const NAO_CLIQUE = 'aceito-os-termos-nao-clique';
+let voltaArquivo = null;
+const totalInfra = () => Object.values(state.generators).reduce((t, n) => t + n, 0);
+const celula = v => esc(v).replace('{infra}', totalInfra().toLocaleString('pt-BR'));
+// A lixeira guarda as opções que perderam em cada dilema respondido, do mais recente para o mais antigo.
+function descartadas() {
+  const out = [];
+  for (const d of (C.dilemmas ?? []).filter(x => x.era <= state.era).reverse())
+    if (E.dilemmaChoice(state, C, d)) for (const u of E.dilemmaOptions(C, d)) if (!state.upgrades[u.id]) out.push({ u, d });
+  return out;
+}
+function hexdump(texto) {
+  const b = [...new TextEncoder().encode(texto)], h = n => n.toString(16).padStart(2, '0'), out = [];
+  for (let i = 0; i < b.length; i += 8) {
+    const row = b.slice(i, i + 8);
+    out.push(`${i.toString(16).padStart(4, '0')}  ${row.map(h).join(' ').padEnd(23)}  ${row.map(c => (c >= 32 && c < 127 ? String.fromCharCode(c) : '.')).join('')}`);
+  }
+  return out.join('\n');
+}
+function corpoArquivo(a) {
+  const T = a.textos ?? {};
+  switch (a.tipo) {
+    case 'texto': return a.linhas.map(l => `<p>${esc(l).replace(/~([^~]+)~/g, '<s>$1</s>')}</p>`).join('');
+    case 'slides': return `<ol class="slides">${a.slides.map(([t, x]) => `<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join('')}</ol>`;
+    case 'planilha': {
+      const [cab, ...linhas] = a.linhas;
+      return `<table class="planilha"><thead><tr>${cab.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>`
+        + `<tbody>${linhas.map(l => `<tr>${l.map(c => `<td>${celula(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    }
+    case 'hex': return `<pre class="hex">${esc(hexdump(a.texto))}</pre>`;
+    case 'lixeira': {
+      const lixo = descartadas();
+      if (!lixo.length) return `<p><b>${esc(T.vazia)}</b></p><p class="fine">${esc(T.dica)}</p>`;
+      return `<ul class="lixo">${lixo.map(({ u, d }) => `<li><b>${esc(u.name)}</b><small>${esc(T.item.replace('{dilema}', d.title))}</small></li>`).join('')}</ul>`
+        + `<p class="fine">${esc(T.dica)}</p><p><button id="esvaziar" class="bevel">${esc(T.esvaziar)}</button></p><p class="fine" id="esvaziar-msg" aria-live="polite"></p>`;
+    }
+    case 'naoclique': {
+      let n = 1;
+      try { n = (Number(localStorage.getItem(NAO_CLIQUE)) || 0) + 1; localStorage.setItem(NAO_CLIQUE, String(n)); } catch {}
+      return `<div class="ask"><i aria-hidden="true"></i><div><p><b>${esc(n === 1 ? T.primeira : T.outras.replace('{n}', n))}</b></p>`
+        + `<p>${esc(n === 1 ? T.primeiraDepois : T.outrasDepois)}</p><p class="fine">${esc(T.rodape)}</p></div></div>`;
+    }
+  }
+  return '';
+}
+function abreArquivo(id, origem = null) {
+  const a = (C.arquivos ?? []).find(x => x.id === id);
+  if (!a || state.ending) return;
+  voltaArquivo = origem;
+  $('arquivo-ic').style.setProperty('--ic', `var(--ic-${a.icone})`);
+  $('arquivo-nome').textContent = a.nome;
+  const corpo = $('arquivo-corpo');
+  corpo.dataset.icone = a.icone; corpo.dataset.arquivo = a.id;
+  corpo.innerHTML = corpoArquivo(a);
+  $('arquivo').hidden = false;
+  syncInert();
+  $('arquivo').querySelector('.win-body').scrollTop = 0;
+  $('arquivo-fechar').focus({ preventScroll: true });
+}
+function fechaArquivo() {
+  if ($('arquivo').hidden) return;
+  $('arquivo').hidden = true;
+  syncInert();
+  foca(voltaArquivo, $('click-btn'));
+}
+
+// Janelas do desktop: arrastam pela barra de título, vêm para a frente com um clique e minimizam para a
+// barra de tarefas. Só no layout de desktop; posição, ordem e quem está minimizado ficam salvos à parte do
+// save da partida (Recomeçar não mexe neles).
+const JAN = 'aceito-os-termos-janelas';
+const DESK = matchMedia('(min-width:1000px) and (min-height:640px)');
+const WINS = [...document.querySelectorAll('.game>[data-win]')];
+const IDS = WINS.map(w => w.dataset.win);
+const winDe = id => WINS.find(w => w.dataset.win === id);
+const nomeJanela = w => w.querySelector('.tb span').textContent;
+let jan = (() => {
+  let j = null;
+  try { j = JSON.parse(localStorage.getItem(JAN)); } catch {}
+  const w = {};
+  for (const id of IDS) {
+    const v = j?.w?.[id] ?? {};
+    w[id] = { x: Number.isFinite(v.x) ? v.x : 0, y: Number.isFinite(v.y) ? v.y : 0, min: v.min === true };
+  }
+  const ordem = (Array.isArray(j?.ordem) ? j.ordem : []).filter(id => IDS.includes(id));
+  return { w, ordem: [...new Set([...ordem, ...IDS])] };
+})();
+let naoLidas = 0, tarefasSig = null;
+const guardaJanelas = () => { try { localStorage.setItem(JAN, JSON.stringify(jan)); } catch {} };
+const fora = () => IDS.some(id => jan.w[id].x || jan.w[id].y || jan.w[id].min);
+function aplicaJanelas() {
+  for (const w of WINS) {
+    const j = jan.w[w.dataset.win];
+    w.style.setProperty('--dx', j.x + 'px');
+    w.style.setProperty('--dy', j.y + 'px');
+    w.style.setProperty('--z', jan.ordem.indexOf(w.dataset.win) + 1);
+    w.toggleAttribute('data-min', j.min);
+  }
+  const mins = IDS.filter(id => jan.w[id].min);
+  if (mins.join() !== tarefasSig) {
+    tarefasSig = mins.join();
+    $('tarefas').innerHTML = mins.map(id => {
+      const w = winDe(id), ic = w.querySelector('.tb-ic').style.getPropertyValue('--ic');
+      return `<button class="bevel tarefa" data-restaura="${id}" title="Restaurar"><i style="--ic:${ic}" aria-hidden="true"></i><span>${esc(nomeJanela(w))}</span><span class="n"></span></button>`;
+    }).join('');
+  }
+  marcaJornal();
+  $('organizar').hidden = !fora();
+}
+function marcaJornal() {
+  const n = $('tarefas').querySelector('[data-restaura="paper"] .n');
+  if (n) n.textContent = naoLidas ? ` (${naoLidas})` : '';
+}
+const traz = id => { jan.ordem = [...jan.ordem.filter(x => x !== id), id]; };
+function minimiza(id) {
+  jan.w[id].min = true;
+  if (id === 'paper') naoLidas = 0;
+  aplicaJanelas(); guardaJanelas();
+  foca($('tarefas').querySelector(`[data-restaura="${id}"]`));
+}
+function restaura(id) {
+  jan.w[id].min = false;
+  if (id === 'paper') naoLidas = 0;
+  traz(id); aplicaJanelas(); prendeJanelas(); guardaJanelas();
+  foca(winDe(id).querySelector('.tb-min'));
+}
+function organiza() {
+  for (const id of IDS) jan.w[id] = { x: 0, y: 0, min: false };
+  naoLidas = 0;
+  aplicaJanelas(); guardaJanelas();
+  foca($('click-btn'));
+}
+// Pelo menos a barra de título fica na tela: 80 px dela na horizontal e inteira na vertical, acima da
+// barra de tarefas. base é onde a janela estaria sem o deslocamento.
+function limita(j, base) {
+  const barra = document.querySelector('.top').offsetHeight, tb = 28;
+  j.x = Math.round(Math.min(Math.max(j.x, 80 - base.w - base.x), innerWidth - 80 - base.x));
+  j.y = Math.round(Math.min(Math.max(j.y, -base.y), innerHeight - barra - tb - base.y));
+}
+const baseDe = (w, j) => { const r = w.getBoundingClientRect(); return { x: r.left - j.x, y: r.top - j.y, w: r.width }; };
+function prendeJanelas() {
+  if (!DESK.matches) return;
+  for (const w of WINS) {
+    const j = jan.w[w.dataset.win];
+    if (!j.min && (j.x || j.y)) limita(j, baseDe(w, j));
+  }
+  aplicaJanelas();
+}
+document.querySelector('.game').addEventListener('pointerdown', ev => {
+  const w = ev.target.closest('[data-win]');
+  if (!w || !DESK.matches) return;
+  const id = w.dataset.win, j = jan.w[id];
+  if (jan.ordem.at(-1) !== id) { traz(id); aplicaJanelas(); guardaJanelas(); }
+  const tb = ev.target.closest('.tb');
+  if (!tb || ev.target.closest('button') || ev.button !== 0) return;
+  ev.preventDefault();
+  const base = baseDe(w, j), sx = ev.clientX - j.x, sy = ev.clientY - j.y;
+  tb.setPointerCapture?.(ev.pointerId);
+  w.classList.add('arrastando');
+  const move = e => {
+    j.x = e.clientX - sx; j.y = e.clientY - sy; limita(j, base);
+    w.style.setProperty('--dx', j.x + 'px'); w.style.setProperty('--dy', j.y + 'px');
+  };
+  const fim = () => {
+    tb.removeEventListener('pointermove', move); tb.removeEventListener('pointerup', fim); tb.removeEventListener('pointercancel', fim);
+    w.classList.remove('arrastando');
+    aplicaJanelas(); guardaJanelas();
+  };
+  tb.addEventListener('pointermove', move); tb.addEventListener('pointerup', fim); tb.addEventListener('pointercancel', fim);
+});
+document.querySelector('.game').addEventListener('click', ev => {
+  const b = ev.target.closest('.tb-min');
+  if (b) minimiza(b.closest('[data-win]').dataset.win);
+});
+$('tarefas').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-restaura]');
+  if (b) restaura(b.dataset.restaura);
+});
+$('organizar').addEventListener('click', organiza);
+addEventListener('resize', prendeJanelas);
+DESK.addEventListener?.('change', prendeJanelas);
 
 function renderFeed(full) {
   const ol = $('feed');
@@ -1305,6 +1660,7 @@ function renderFeed(full) {
   for (const it of state.feed) { if (it === feedTop) break; fresh.push(it); }
   if (!fresh.length) return;
   feedTop = state.feed[0];
+  if (!full && jan.w.paper.min) { naoLidas += fresh.length; marcaJornal(); }
   const label = { headline: 'Manchete', incident: 'Incidente', era: 'Nova era' };
   for (const it of fresh.reverse()) {
     const li = document.createElement('li');
@@ -1317,10 +1673,11 @@ function renderFeed(full) {
 }
 
 function syncInert() {
-  const open = !$('ending').hidden || !$('reset-dialog').hidden || !$('intro').hidden || !$('dilema').hidden;
+  const open = !$('ending').hidden || !$('reset-dialog').hidden || !$('intro').hidden || !$('dilema').hidden || !$('arquivo').hidden;
   document.querySelector('main').inert = open;
   document.querySelector('.top').inert = open;
-  if (!$('ending').hidden) { $('reset-dialog').hidden = true; $('dilema').hidden = true; dilemaAberto = null; }
+  document.querySelector('.desk').inert = open;
+  if (!$('ending').hidden) { $('reset-dialog').hidden = true; $('dilema').hidden = true; $('arquivo').hidden = true; dilemaAberto = null; }
 }
 
 const QUADRANTE = { solarpunk: 'Solarpunk', tecnofeudal: 'Tecnofeudal', maquinas: 'Máquinas', deriva: 'Deriva', saas: 'SaaS' };
@@ -1341,7 +1698,7 @@ function drawDebug() {
 }
 
 function render(full) {
-  if (full) { genSig = upSig = dilSig = ''; endingShown = false; }
+  if (full) { genSig = upSig = dilSig = mesaSig = ''; endingShown = false; }
   const era = C.eras[state.era - 1];
   document.documentElement.style.setProperty('--accent', era.accent);
   if (document.documentElement.dataset.era !== String(era.id)) document.documentElement.dataset.era = era.id;
@@ -1395,6 +1752,7 @@ function render(full) {
     b.disabled = !!state.ending || state.money < u.cost;
   }
   renderFeed(full);
+  renderMesa();
   if (state.ending && !endingShown) showEnding();
 }
 
@@ -1450,7 +1808,7 @@ function showEnding() {
 function restart() {
   state = E.newState(C);
   save();
-  $('ending').hidden = true; $('reset-dialog').hidden = true; $('dilema').hidden = true; dilemaAberto = null;
+  $('ending').hidden = true; $('reset-dialog').hidden = true; $('dilema').hidden = true; $('arquivo').hidden = true; dilemaAberto = null;
   syncInert();
   delete document.documentElement.dataset.ending;
   render(true);
@@ -1489,7 +1847,17 @@ $('upgrades').addEventListener('click', ev => {
 });
 $('dilemas').addEventListener('click', ev => {
   const b = ev.target.closest('[data-dilema-id]');
-  if (b) abreDilema(b.dataset.dilemaId);
+  if (b) abreDilema(b.dataset.dilemaId, b);
+});
+document.querySelector('.desk').addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (b?.id === 'desk-dil') abreDilema(b.dataset.dilema, b);
+  else if (b) abreArquivo(b.dataset.arquivo, b);
+});
+$('arquivo-fechar').addEventListener('click', fechaArquivo);
+$('arquivo').addEventListener('click', ev => {
+  if (ev.target === $('arquivo')) return fechaArquivo();
+  if (ev.target.closest('#esvaziar')) $('esvaziar-msg').textContent = C.arquivos.find(a => a.id === 'lixeira').textos.recusa;
 });
 // Escolher uma opção fecha a janela; o duplo clique não pode escolher duas vezes.
 $('dilema-opcoes').addEventListener('click', ev => {
@@ -1497,7 +1865,7 @@ $('dilema-opcoes').addEventListener('click', ev => {
   if (!b || ev.detail > 1) return;
   if (E.buyUpgrade(state, C, b.dataset.upgradeId)) {
     save(); fechaDilema(false); render();
-    if (!state.ending) $('dilemas-h').focus({ preventScroll: true });
+    if (!state.ending) foca(voltaDilema === $('desk-dil') ? voltaDilema : null, $('dilemas-h'), $('desk-dil'), $('click-btn'));
   }
 });
 $('dilema-depois').addEventListener('click', () => fechaDilema());
@@ -1514,7 +1882,7 @@ const closeReset = () => { if ($('reset-dialog').hidden) return; $('reset-dialog
 $('reset-no').addEventListener('click', closeReset);
 $('reset-yes').addEventListener('click', restart);
 $('restart-btn').addEventListener('click', restart);
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeReset(); closeIntro(); fechaDilema(); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeReset(); closeIntro(); fechaDilema(); fechaArquivo(); } });
 
 let last = performance.now();
 setInterval(() => {
@@ -1530,7 +1898,10 @@ window.addEventListener('pagehide', save);
 
 window.__game = { get state() { return state; }, Engine: E, CONTENT: C, save, render: () => render() };
 if (!introSeen() && !state.totalEarned && !state.ending) $('intro').hidden = false;
+montaMesa();
+aplicaJanelas();
 render(true);
+prendeJanelas();
 if (!$('intro').hidden) { syncInert(); $('intro-ok').focus({ preventScroll: true }); }
 }
 </script>

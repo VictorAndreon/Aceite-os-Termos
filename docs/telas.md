@@ -36,13 +36,14 @@ Trabalhe numa branch nova, não na main.
 
 ## Mapa de telas
 
-O jogo tem uma tela principal e quatro janelas modais.
+O jogo tem uma tela principal e cinco janelas modais.
 
 | Tela | O que é | Elemento raiz |
 |---|---|---|
 | Principal | Onde o jogo acontece. Cabeçalho mais três colunas | `header.top` + `main.game` |
 | Abertura | Os "termos de uso" do primeiro acesso: explica o jogo em cinco cláusulas | `#intro` |
 | Dilema | Uma decisão liberada: duas ou três opções, escolher uma ou decidir depois | `#dilema` |
+| Arquivo | Um arquivo da área de trabalho aberto (só no desktop) | `#arquivo` |
 | Recomeçar | Confirma apagar o progresso | `#reset-dialog` |
 | Final | Desfecho da partida: texto, gráfico da trajetória e o que mais pesou | `#ending` |
 
@@ -52,9 +53,19 @@ O jogo tem uma tela principal e quatro janelas modais.
 - Fica presa embaixo da tela a partir de 600px e em cima, rolando com a página, no celular.
 - Título fixo "Aceito os Termos", com cara de botão Iniciar.
 - Era atual: `#era-name` ("Era 3 de 5: Big Tech", num chip cheio na cor da era) e `#era-tag` (o slogan da era).
+- No desktop: `#tarefas`, um botão por janela minimizada (ícone e nome; o do jornal conta as manchetes que chegaram enquanto ele estava minimizado, "jornal.html (3)"), e `#organizar` "Organizar", que só aparece quando alguma janela saiu do lugar ou foi minimizada.
 - Botão `#reset-btn` "Recomeçar" (`.bevel`, botão chanfrado).
 
-O núcleo, a loja e o jornal são janelas (`.win`) com barra de título decorativa (`syn.exe`, `loja.app`, `jornal.html`). Atrás de tudo fica o papel de parede da era e, a partir de 1000px, uma coluna de ícones decorativos (`.desk`).
+O núcleo, a loja e o jornal são janelas (`.win`, com `data-win="core|shop|paper"`) com barra de título (`syn.exe`, `loja.app`, `jornal.html`). Atrás de tudo fica o papel de parede da era e, a partir de 1000px, a área de trabalho (`.desk`), com os arquivos da era.
+
+**Área de trabalho e janelas (desktop: 1000px de largura e 640px de altura ou mais)**
+- **Arrastar:** pela barra de título. Clicar em qualquer parte de uma janela a traz para a frente. A barra de título nunca sai da tela: fica inteira acima da barra de tarefas e com pelo menos 80px visíveis na horizontal. O que passa da borda é cortado (`.game{overflow:clip}`), sem rolagem.
+- **Minimizar:** o primeiro quadradinho da barra de título vira o botão `.tb-min`. A janela some e vira um botão em `#tarefas`, que recebe o foco; clicar nele restaura a janela e devolve o foco ao `.tb-min` dela.
+- **Organizar:** `#organizar` devolve todas as janelas à grade e restaura as minimizadas.
+- **Salvo:** posição, ordem e quem está minimizado ficam no `localStorage` (`aceito-os-termos-janelas`), à parte do save da partida: "Recomeçar" não mexe neles. Ao abrir e ao redimensionar, as posições são presas de novo à tela.
+- **Abaixo desse tamanho** nada disso existe: os quadradinhos voltam a ser enfeite, as janelas ficam na grade (deslocamento e minimizado salvos são ignorados) e a área de trabalho some.
+- **Arquivos:** três por era, gerados de `CONTENT.arquivos` (a Lixeira em todas e mais dois). Cada ícone é um botão que abre a janela `#arquivo`. São piada, não pista: nenhum diz para que lado o mundo vai.
+- **Post-it "Decisões" (`#desk-dil`):** aparece embaixo dos arquivos quando há dilema liberado esperando resposta (desta era ou de antes), com o número num selo. Clicar abre o primeiro deles na janela `#dilema`. Serve para decidir com a loja minimizada.
 
 **Núcleo (`section.core`)**
 - `#money`: o dinheiro, o número grande da tela.
@@ -88,8 +99,23 @@ Janela `termos_de_uso_v47.pdf`, no primeiro acesso, antes de qualquer coisa. Ró
 Janela `decisao_liberada.exe`. Rótulo "Decisão liberada · era N" (`#dilema-kicker`), título do dilema (`#dilema-title`), a frase (`#dilema-desc`) e as opções em `#dilema-opcoes`, com o mesmo card das compras (`upCard`), na ordem em que o dilema lista. Opção sem dinheiro fica `:disabled`, e o render atualiza isso com a janela aberta. Embaixo, a letra miúda "Escolha uma opção. As outras somem." e o botão `#dilema-depois` "Decidir depois".
 
 - Abre com o foco em "Decidir depois", para Enter nunca escolher sem querer. Fecha por esse botão, por Esc ou clicando fora; o dilema continua esperando, sem prazo.
-- Escolher uma opção compra a carta, descarta as outras do mesmo dilema, fecha a janela e põe o foco em "Decisões". Duplo clique escolhe uma vez só.
+- Escolher uma opção compra a carta, descarta as outras do mesmo dilema, fecha a janela e põe o foco em "Decisões". Se ela foi aberta pelo post-it da área de trabalho, o foco volta para o post-it. Com a loja minimizada, o foco vai para o primeiro destino que estiver na tela. Duplo clique escolhe uma vez só.
 - O jogo continua rodando atrás dela (o resto da tela recebe `inert`). O final, se acontecer, fecha a janela.
+
+### Arquivo (`#arquivo`)
+
+Janela com o nome do arquivo na barra de título (`#arquivo-nome`, que também rotula o diálogo) e o ícone dele (`#arquivo-ic`). O corpo, `#arquivo-corpo`, recebe `data-icone` e `data-arquivo` e é montado pelo tipo do arquivo:
+
+| Tipo | Como aparece | Arquivos |
+|---|---|---|
+| `texto` | parágrafos; `~assim~` vira texto riscado. `.txt` e o cadeado em VT323, `.pdf` numa folha branca com serifa | `ideias.txt`, `termos_v47.pdf`, `contrato_energia.pdf`, `acesso_root` |
+| `slides` | grade de slides numerados (`ol.slides`) | `pitch_deck_v3.pptx`, `rodada_A.pptx` |
+| `planilha` | tabela (`table.planilha`); `{infra}` vira o total de infraestrutura comprada | `contratações.xlsx`, `demissões.xlsx` |
+| `hex` | dump hexadecimal de uma mensagem (`pre.hex`) | `v∞.bin` |
+| `lixeira` | as opções que perderam em cada dilema respondido (`ul.lixo`), da mais recente para a mais antiga. "Esvaziar lixeira" (`#esvaziar`) não esvazia: só escreve a recusa em `#esvaziar-msg` | Lixeira |
+| `naoclique` | aviso com contador de cliques, salvo no `localStorage` (`aceito-os-termos-nao-clique`) e mantido entre partidas | `não_clique.exe` |
+
+Abre com o foco em "Fechar" (`#arquivo-fechar`). Fecha por esse botão, por Esc ou clicando fora, e o foco volta ao ícone que a abriu.
 
 ### Recomeçar (`#reset-dialog`)
 
@@ -139,7 +165,7 @@ O final vira uma área de trabalho própria, com três janelas (`final.txt`, `tr
 
 **Tamanhos de tela.**
 - 1600px ou mais: quatro colunas, com a do meio vazia para o papel de parede aparecer (núcleo, loja, vão, jornal).
-- De 1000 a 1599px: três colunas (núcleo, loja, jornal). Com altura de 640px ou mais, a página não rola: quem rola é a loja e o feed, cada um dentro da sua janela.
+- De 1000 a 1599px: três colunas (núcleo, loja, jornal). Com altura de 640px ou mais, a página não rola: quem rola é a loja e o feed, cada um dentro da sua janela. É nesse tamanho que as janelas arrastam e minimizam.
 - De 600 a 999px: núcleo e jornal lado a lado, loja embaixo ocupando a largura. A página rola.
 - Abaixo de 600px: uma coluna (núcleo, jornal, loja). O feed fica limitado a 45% da altura, a barra de tarefas vai para o topo e a era desce para uma segunda linha.
 
@@ -165,13 +191,15 @@ Precisa continuar existindo:
 
 **Ids que o JS lê ou escreve**
 
-`capacity`, `click-btn`, `click-hint`, `dateline`, `dil-next`, `dilema`, `dilema-depois`, `dilema-desc`, `dilema-kicker`, `dilema-opcoes`, `dilema-title`, `dilemas`, `dilemas-h`, `ending`, `ending-influences`, `ending-plot`, `ending-text`, `ending-title`, `era-name`, `era-tag`, `feed`, `gen-next`, `generators`, `intro`, `intro-ok`, `lid-path`, `lid-shape`, `lote`, `money`, `rate`, `reset-btn`, `reset-dialog`, `reset-no`, `reset-yes`, `restart-btn`, `up-next`, `upgrades`, `upgrades-h`.
+`arquivo`, `arquivo-corpo`, `arquivo-fechar`, `arquivo-ic`, `arquivo-nome`, `capacity`, `click-btn`, `click-hint`, `dateline`, `desk-dil`, `dil-next`, `dilema`, `dilema-depois`, `dilema-desc`, `dilema-kicker`, `dilema-opcoes`, `dilema-title`, `dilemas`, `dilemas-h`, `ending`, `ending-influences`, `ending-plot`, `ending-text`, `ending-title`, `era-name`, `era-tag`, `esvaziar`, `esvaziar-msg`, `feed`, `gen-next`, `generators`, `intro`, `intro-ok`, `lid-path`, `lid-shape`, `lote`, `money`, `organizar`, `rate`, `reset-btn`, `reset-dialog`, `reset-no`, `reset-yes`, `restart-btn`, `tarefas`, `up-next`, `upgrades`, `upgrades-h`.
 
 Também: `#pin` e `#lid` (usados dentro do próprio SVG do olho) e os três `<script id="content|engine|ui">` (os testes extraem os dois primeiros pelo id).
 
 **Seletores e atributos**
 
-- `header.top` e `main`: recebem `inert` enquanto um modal está aberto.
+- `header.top`, `main` e `.desk`: recebem `inert` enquanto um modal está aberto.
+- `.game > [data-win]`: as três janelas. O JS escreve nelas `--dx`, `--dy` (deslocamento) e `--z` (ordem), e o atributo `data-min`; o CSS só usa esses valores dentro da media query do desktop. O JS lê o nome da janela em `.tb span` e o ícone no `--ic` do `.tb-ic`, e procura o botão `.tb-min` na `.tb`.
+- `.desk`: o JS preenche com um `<div data-for="N">` por era e o post-it `#desk-dil` no fim. O CSS mostra só o grupo da era atual.
 - `.modal` com o atributo `hidden`: é assim que o JS abre e fecha as janelas. Como `.modal` tem `display:grid`, a regra `.modal[hidden]{display:none}` precisa continuar no CSS, senão o modal nunca some.
 - `.card` dentro de `#ending`: o JS zera o `scrollTop` dele ao abrir o final. Quem rola no celular tem que ser esse elemento.
 - `#click-btn.pulse`: classe do clique.
@@ -201,6 +229,12 @@ Também: `#pin` e `#lid` (usados dentro do próprio SVG do olho) e os três `<sc
   <span class="name">…</span><span class="desc">…</span>
   <span class="effect">+5% receita</span><span class="cost">$ 50 mil</span>
 </button>
+
+<!-- ícone da área de trabalho (a etiqueta ganha <wbr> depois de "_" e antes da extensão) -->
+<button class="di" data-arquivo="lixeira"><i style="--ic:var(--ic-lixeira)" aria-hidden="true"></i><span>Lixeira</span></button>
+
+<!-- janela minimizada na barra de tarefas -->
+<button class="bevel tarefa" data-restaura="paper" title="Restaurar"><i style="--ic:…" aria-hidden="true"></i><span>jornal.html</span><span class="n"> (3)</span></button>
 
 <!-- feed -->
 <li class="k-headline|k-incident|k-era"><span class="when">Manchete · 6 min</span><p>…</p></li>
@@ -254,6 +288,9 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 | `decisoes-anteriores-abertas.jpg` | Coluna da loja inteira, era 4, com os grupos recolhidos abertos (dilemas esperando, já decididas, projetos antigos). Mostra `.dilema`, `.grave`, cards desabilitados, o seletor de lote e geradores | recorte |
 | `dilema.jpg` | Janela de um dilema de três opções, era 2 | 1280×800 |
 | `dilema-celular.jpg` | Janela de um dilema no celular, era 3 | 390×844 |
+| `janelas.jpg` | Era 3 com a loja arrastada e o jornal minimizado na barra de tarefas; o post-it "Decisões" na área de trabalho | 1280×800 |
+| `arquivo-lixeira.jpg` | A Lixeira aberta, com as opções descartadas nos dilemas | 1280×800 |
+| `arquivo-termos.jpg` | O `termos_v47.pdf` aberto | 1280×800 |
 | `modal-recomecar.jpg` | Janela de recomeçar | 1280×800 |
 | `final-solarpunk.jpg` … `final-desligamento.jpg` | Os seis finais | 1280×800 |
 | `final-maquinas-escuro.jpg` | Final com o sistema no tema escuro (sai igual ao claro: a tela final ignora o tema) | 1280×800 |
@@ -270,12 +307,15 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 ![Era 5](telas/principal-era5.jpg)
 ![Era 3, tema escuro](telas/principal-era3-escuro.jpg)
 ![Tablet](telas/principal-tablet.jpg)
+![Janelas fora da grade](telas/janelas.jpg)
 
 <img src="telas/abertura-celular.jpg" alt="Abertura no celular" width="320"> <img src="telas/principal-celular.jpg" alt="Celular" width="320"> <img src="telas/decisoes-anteriores-abertas.jpg" alt="Loja com decisões anteriores abertas" width="320">
 
 ### Modais
 
 ![Dilema](telas/dilema.jpg)
+![Lixeira](telas/arquivo-lixeira.jpg)
+![Termos de uso](telas/arquivo-termos.jpg)
 ![Recomeçar](telas/modal-recomecar.jpg)
 ![Final Solarpunk](telas/final-solarpunk.jpg)
 ![Final Tecnofeudal](telas/final-tecnofeudal.jpg)
@@ -297,4 +337,4 @@ node tools/screenshots.mjs
 node --test
 ```
 
-O primeiro reescreve todas as imagens de `docs/telas/` a partir do `index.html` atual (precisa do Playwright com Chromium). O segundo roda a suíte inteira; os testes de interface (`tests/ui.test.mjs`) pegam a maior parte do que um redesign quebra: abertura, liberação aos poucos, clique, compra em lote, dilemas, modais, foco, final no celular e rolagem horizontal em 360px.
+O primeiro reescreve todas as imagens de `docs/telas/` a partir do `index.html` atual (precisa do Playwright com Chromium). O segundo roda a suíte inteira; os testes de interface (`tests/ui.test.mjs`) pegam a maior parte do que um redesign quebra: abertura, liberação aos poucos, clique, compra em lote, dilemas, janelas (arrastar, minimizar, organizar), arquivos da área de trabalho, modais, foco, final no celular e rolagem horizontal em 360px.

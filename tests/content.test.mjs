@@ -171,18 +171,19 @@ test('parody rivals show up in every era without naming real people', () => {
     assert.ok(pool.some(h => h.quadrant === q), q);
 });
 
-test('a área de trabalho tem a lixeira e mais dois arquivos em cada era', async () => {
+test('a área de trabalho tem a lixeira e mais dois arquivos em cada era, e a pasta guarda as eras passadas', async () => {
   const { readFileSync } = await import('node:fs');
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const ids = C.arquivos.map(a => a.id);
   assert.equal(new Set(ids).size, ids.length, 'ids repetidos');
   for (let e = 1; e <= 5; e++) {
-    const da = C.arquivos.filter(a => inEra(a, e));
+    const da = C.arquivos.filter(a => inEra(a, e) && a.tipo !== 'pasta');
     assert.equal(da.length, 3, `era ${e}`);
+    assert.equal(C.arquivos.filter(a => inEra(a, e) && a.tipo === 'pasta').length, e === 1 ? 0 : 1, `era ${e}: pasta`);
     assert.ok(da.some(a => a.tipo === 'lixeira'), `era ${e} sem lixeira`);
   }
   for (const a of C.arquivos) {
-    assert.ok(['texto', 'slides', 'planilha', 'hex', 'lixeira', 'naoclique'].includes(a.tipo), a.id);
+    assert.ok(['texto', 'slides', 'planilha', 'hex', 'lixeira', 'naoclique', 'pasta'].includes(a.tipo), a.id);
     assert.ok(html.includes(`--ic-${a.icone}:url(`), `${a.id}: ícone ${a.icone} não existe`);
   }
   for (const t of textosDosArquivos()) {

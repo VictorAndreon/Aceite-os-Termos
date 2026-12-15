@@ -22,7 +22,8 @@ async function page(viewport, colorScheme = 'light', { intro = false } = {}) {
   return p;
 }
 
-// Monta um estado típico de meio de era: pesquisa das eras anteriores comprada, algumas decisões, jornal cheio.
+// Monta um estado típico de meio de era: pesquisa das eras anteriores comprada, alguns dilemas respondidos
+// (com a primeira opção que centraliza), jornal cheio.
 async function midEra(p, era, { feed = true } = {}) {
   await p.evaluate(({ era, feed }) => {
     // "Jogar de novo" zera o estado e o render; __game.render() sozinho não reabre um final já mostrado.
@@ -34,7 +35,11 @@ async function midEra(p, era, { feed = true } = {}) {
     C.generators.filter(x => x.era <= era).forEach((x, i, all) => { s.generators[x.id] = 6 + 4 * (all.length - i); });
     for (const u of C.upgrades) {
       const research = u.axes.control === 0 && u.axes.autonomy === 0 && !u.shutdown && !u.ending;
-      if (u.era < era && (research || u.axes.control > 0)) s.upgrades[u.id] = true;
+      if (u.era < era && research) s.upgrades[u.id] = true;
+    }
+    for (const d of C.dilemmas.filter(d => d.era < era)) {
+      const op = E.dilemmaOptions(C, d).find(u => u.axes.control > 0);
+      if (op) s.upgrades[op.id] = true;
     }
     if (feed) { const rng = E.makeRng(7); for (let i = 0; i < 400; i++) E.tick(s, C, 1, rng); }
     s.era = era;
@@ -59,7 +64,7 @@ async function ending(p, id) {
     s.axes = { control: end[0], autonomy: end[1] };
     s.upgrades = {};
     const same = u => Math.sign(u.axes.control) === Math.sign(end[0]) || Math.sign(u.axes.autonomy) === Math.sign(end[1]);
-    C.upgrades.filter(u => !u.shutdown && !u.ending && (u.axes.control || u.axes.autonomy) && same(u)).slice(0, 6)
+    C.dilemmas.map(d => g.Engine.dilemmaOptions(C, d).find(same)).filter(Boolean).slice(0, 6)
       .forEach(u => { s.upgrades[u.id] = true; });
     s.ending = id;
     g.render();
@@ -82,8 +87,13 @@ await p.click('#intro-ok');
 await p.evaluate(() => document.activeElement?.blur()); await p.waitForTimeout(200);
 await shot(p, 'principal-inicio');
 for (const era of [1, 2, 3, 4, 5]) { await midEra(p, era); await shot(p, `principal-era${era}`); }
+await midEra(p, 2);
+await p.click('[data-dilema-id="d_produto"]');
+await p.evaluate(() => document.activeElement?.blur()); await p.waitForTimeout(200);
+await shot(p, 'dilema');
+await p.click('#dilema-depois');
 await midEra(p, 4);
-await p.evaluate(() => { document.querySelector('#upgrades details').open = true; });
+await p.evaluate(() => { document.querySelectorAll('#upgrades details, #dilemas details').forEach(d => { d.open = true; }); });
 // No desktop a loja rola por dentro da janela e a barra de tarefas é fixa: solta a altura e esconde a barra só para esta foto.
 const unlock = await p.addStyleTag({ content: '.game{height:auto!important}.shop .win-body{overflow:visible!important}.top{visibility:hidden}' });
 await (await p.$('.shop')).screenshot({ path: new URL('decisoes-anteriores-abertas.jpg', OUT).pathname, type: 'jpeg', quality: 82 });
@@ -100,6 +110,10 @@ p = await page(TABLET); await midEra(p, 3); await shot(p, 'principal-tablet'); a
 p = await page(PHONE, 'light', { intro: true }); await p.waitForTimeout(400);
 await p.evaluate(() => document.activeElement?.blur()); await shot(p, 'abertura-celular');
 await p.click('#intro-ok'); await midEra(p, 3); await shot(p, 'principal-celular'); await shot(p, 'principal-celular-pagina-inteira', { fullPage: true });
+await p.click('[data-dilema-id="d_imagem"]');
+await p.evaluate(() => document.activeElement?.blur()); await p.waitForTimeout(200);
+await shot(p, 'dilema-celular');
+await p.click('#dilema-depois');
 await ending(p, 'solarpunk'); await shot(p, 'final-celular'); await p.context().close();
 
 await browser.close(); server.close();

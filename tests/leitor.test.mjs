@@ -12,7 +12,7 @@ test('a leitura cega está em dia com o texto das cartas', () => {
   for (const c of cartasVisiveis(CONTENT)) {
     const l = LEITURA[c.id];
     assert.ok(l, `${c.id} sem leitura: rode o leitor cego (tools/leitor-cego.mjs)`);
-    for (const k of ['nome', 'descricao', 'efeito'])
+    for (const k of ['nome', 'descricao', 'efeito', 'dilema'])
       assert.equal(l[k], c[k], `${c.id}.${k} mudou desde a leitura: rode o leitor cego de novo`);
     for (const k of ['controle', 'autonomia']) assert.ok(Number.isInteger(l[k]) && Math.abs(l[k]) <= 2, `${c.id}.${k}`);
     assert.ok([1, 2, 3].includes(l.confianca), `${c.id}.confianca`);
@@ -41,12 +41,18 @@ test('nenhuma carta é lida ao contrário do que faz', () => {
   assert.deepEqual(invertidas, []);
 });
 
-test('o bot "compra tudo" aceita todas as decisões e cai nas Máquinas', () => {
-  const r = simulate({ Engine, CONTENT, policy: POLICIES.tudo, clicksPerSecond: 1 });
-  assert.equal(r.ending, 'maquinas');
-  const t = Engine.decisionTally(r.state, CONTENT);
-  assert.equal(t.accepted, t.offered);
-});
+// Quem não lê responde todo dilema sem pensar: com a primeira opção da janela ou com a mais barata.
+// Nenhum dos dois pode cair por acaso num final bom (a ordem e o preço das opções não podem entregar o jogo).
+for (const p of ['tudo', 'barato']) {
+  test(`quem não lê e escolhe ${p === 'tudo' ? 'sempre a primeira opção' : 'sempre a mais barata'} responde tudo e não cai num final bom`, () => {
+    for (let seed = 1; seed <= 5; seed++) {
+      const r = simulate({ Engine, CONTENT, policy: POLICIES[p], clicksPerSecond: 1, seed });
+      const t = Engine.decisionTally(r.state, CONTENT);
+      assert.equal(t.accepted, t.offered, `seed ${seed}`);
+      assert.ok(!['solarpunk', 'saas'].includes(r.ending), `seed ${seed}: ${r.ending}`);
+    }
+  });
+}
 
 test('o leitor nunca olha os eixos: decide igual com os eixos zerados', () => {
   const zerado = CONTENT.upgrades.map(u => ({ ...u, axes: { control: 0, autonomy: 0 } }));

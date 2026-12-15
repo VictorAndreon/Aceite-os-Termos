@@ -1,6 +1,6 @@
 # Aceito os Termos
 
-Clicker satírico sobre uma startup de IA. Você leva a Synergetix de um script de garagem até a infraestrutura do planeta. No caminho, aceita decisões que parecem só mais um upgrade, e um jornal conta o que elas fizeram com o mundo.
+Clicker satírico sobre uma startup de IA. Você leva a Synergetix de um script de garagem até a infraestrutura do planeta. No caminho, responde dilemas que parecem só escolha de produto, e um jornal conta o que eles fizeram com o mundo.
 
 **[▶ Jogar no navegador](https://victorandreon.github.io/Aceite-os-Termos/)**. Funciona offline depois da primeira visita.
 
@@ -8,17 +8,17 @@ Clicker satírico sobre uma startup de IA. Você leva a Synergetix de um script 
 
 ## Como se joga
 
-1. **Clique** em "Responder um prompt" para ganhar dinheiro. **Compre** servidores, que rendem sozinhos.
-2. **A pesquisa** (n-gramas, transformers, leis de escala…) aumenta os parâmetros do modelo e libera a próxima era. São 5 eras: *Script de garagem*, *Startup de IA*, *Big Tech*, *Infraestrutura planetária* e *Desfecho*.
-3. **As decisões** dão lucro e também empurram o mundo para algum lado. O jogo não mostra para onde: quem conta é o texto das cartas e as manchetes do *Diário do Amanhã*.
+1. **Clique** em "Responder um prompt" para ganhar dinheiro. **Compre** servidores, que rendem sozinhos, de um em um ou em lotes de 10, 100 ou o máximo que o dinheiro paga.
+2. **Os projetos de pesquisa** (n-gramas, transformers, leis de escala…) aumentam os parâmetros do modelo e liberam a próxima era. São 5 eras: *Script de garagem*, *Startup de IA*, *Big Tech*, *Infraestrutura planetária* e *Desfecho*.
+3. **As decisões** chegam como dilemas: "Decisão liberada", duas ou três opções, e você paga e escolhe uma (as outras somem). Ou deixa para depois: o dilema espera para sempre. Cada escolha empurra o mundo para algum lado, e o jogo não mostra para onde: quem conta é o texto das opções e as manchetes do *Diário do Amanhã*.
 4. **Na última era você lança a v∞**, e o mundo que você construiu vira um dos **6 finais**. Se preferir, dá para desligar tudo antes.
 
-> Primeira partida comprando tudo? Normal. A graça está na segunda, quando você lê os termos.
+> Primeira partida clicando na primeira opção de tudo? Normal. A graça está na segunda, quando você lê os termos.
 
 <details>
 <summary><b>Como funciona por dentro (spoiler)</b></summary>
 
-Cada decisão mexe em dois eixos escondidos:
+Cada opção de dilema mexe em dois eixos escondidos:
 
 - **Controle:** de distribuído (−100) a centralizado (+100).
 - **Autonomia:** de obedece (−100) a age por conta própria (+100). Ela também sobe sozinha, devagar, conforme o modelo cresce.
@@ -84,7 +84,8 @@ node tools/bots.mjs
 Jogam a partida inteira no motor, sem interface: duas horas de jogo rodam em segundos. A tabela mostra onde termina cada estilo de jogador:
 
 - só lucro;
-- compra tudo;
+- responde tudo sem ler (sempre a primeira opção, ou sempre a mais barata);
+- deixa todos os dilemas esperando;
 - leitores que tentam mirar um final só pelo texto das cartas e do jornal;
 - bots que colam nos eixos, usados como referência.
 

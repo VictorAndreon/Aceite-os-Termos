@@ -4,17 +4,30 @@ export const isMoral = u => !isResearch(u) && !u.shutdown && !u.ending;
 const hurtsProd = u => (u.effects.prodMult ?? 1) < 1;
 const base = (u, moralOk) => !u.shutdown && (isResearch(u) || u.ending === 'auto' || (isMoral(u) && moralOk));
 const norm = a => Math.hypot(a.control, a.autonomy);
+// Dilemas: cada decisão é uma opção de um dilema; escolher uma descarta as outras (o motor cuida disso).
+const dilemaDe = (C, u) => (C?.dilemmas ?? []).find(d => d.options.includes(u.id));
+const lucro = u => (u.effects.prodMult ?? 1) * (u.effects.clickMult ?? 1);
+// Só lucro: no dilema, a opção que mais rende; no empate, a que dá parâmetros, depois a mais barata.
+const maisLucrativa = (C, u) => {
+  const d = dilemaDe(C, u);
+  if (!d) return true;
+  const [melhor] = d.options.map(id => C.upgrades.find(x => x.id === id))
+    .sort((a, b) => lucro(b) - lucro(a) || (b.effects.capacity ?? 0) - (a.effects.capacity ?? 0) || a.cost - b.cost);
+  return melhor.id === u.id;
+};
 
 export const POLICIES = {
-  greedy: u => base(u, !hurtsProd(u)),
+  greedy: (u, s, C) => base(u, !hurtsProd(u) && maisLucrativa(C, u)),
   neutral: u => base(u, false),
   solarpunk: u => base(u, u.axes.control <= 0 && u.axes.autonomy <= 0),
   tecnofeudal: u => base(u, u.axes.control >= 0 && u.axes.autonomy <= 0),
   deriva: u => base(u, u.axes.control <= 0 && !hurtsProd(u)),
   saas: (u, s) => base(u, norm({ control: s.axes.control + u.axes.control, autonomy: s.axes.autonomy + u.axes.autonomy }) < norm(s.axes)),
-  desligamento: u => u.shutdown || base(u, !hurtsProd(u)),
-  // Quem não lê: aceita tudo que aparece (menos apertar o botão de desligar).
-  tudo: u => !u.shutdown,
+  desligamento: (u, s, C) => u.shutdown || base(u, !hurtsProd(u) && maisLucrativa(C, u)),
+  // Quem não lê: responde todo dilema com a primeira opção da janela (e não aperta o botão de desligar).
+  tudo: (u, s, C) => !u.shutdown && (dilemaDe(C, u)?.options[0] ?? u.id) === u.id,
+  // Quem não lê e vai no preço: responde todo dilema com a opção mais barata.
+  barato: u => !u.shutdown,
 };
 
 // Bots leitores: decidem só pelo que o jogador vê, pela leitura cega das cartas (tests/leitura-cega.json),
@@ -106,7 +119,7 @@ export function simulate({ Engine, CONTENT, policy, clicksPerSecond = 3, maxSeco
     for (let c = 0; c < clicksPerSecond; c++) Engine.click(s, CONTENT);
     for (const e of Engine.tick(s, CONTENT, 1, rng)) if (log && e.type === 'era') log(`${sec}s era ${e.era}`);
     for (;;) {
-      const allowed = Engine.availableUpgrades(s, CONTENT).filter(u => policy(u, s));
+      const allowed = Engine.availableUpgrades(s, CONTENT).filter(u => policy(u, s, CONTENT));
       // desligamento: cadeia de shutdown tem prioridade sobre o resto
       const up = allowed.find(u => u.shutdown) ?? allowed[0];
       if (up && s.money >= up.cost) {

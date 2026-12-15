@@ -94,3 +94,18 @@ test('generatorRate includes production multipliers', () => {
   s.upgrades.m1 = true;
   assert.equal(Engine.generatorRate(s, FIX, FIX.generators[0]), 2);
 });
+
+test('generators can be bought in bulk, all or nothing', () => {
+  const g = FIX.generators[0], s = Engine.newState(FIX);
+  const one = k => Math.ceil(10 * Engine.K.COST_GROWTH ** k);
+  assert.equal(Engine.generatorCost(s, g, 3), one(0) + one(1) + one(2));
+  s.money = Engine.generatorCost(s, g, 3) - 1;
+  assert.equal(Engine.maxAffordable(s, g), 2);
+  assert.equal(Engine.buyGenerator(s, FIX, 'g1', 3), false, 'não compra meio lote');
+  assert.equal(s.generators.g1, undefined);
+  assert.equal(Engine.buyGenerator(s, FIX, 'g1', 2), true);
+  assert.equal(s.generators.g1, 2); assert.equal(s.money, one(2) - 1);
+  assert.equal(Engine.maxAffordable(s, g), 0);
+  assert.equal(Engine.buyGenerator(s, FIX, 'g1', 0), false);
+  s.money = 1e300; assert.equal(Engine.maxAffordable(s, g), 1000, 'o máximo tem teto');
+});

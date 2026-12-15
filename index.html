@@ -584,7 +584,7 @@ upgrades: [
   { id: 'faq_bot', era: 1, cost: 500, axes: ax(4, 8), effects: { clickMult: 1.25 }, name: 'Chatbot que nunca transfere pro humano', desc: 'Resolve 100% dos chamados. Define "resolver" com flexibilidade.' },
   { id: 'voluntarios', era: 1, cost: 1500, axes: ax(-8, -4), effects: { capacity: 7e7 }, name: 'Fórum de voluntários rotulando dados', desc: 'Milhares de pessoas rotulando gatos de graça. Por amor à ciência. Por enquanto.' },
   { id: 'licenca_aberta', era: 1, cost: 700, axes: ax(-10, 5), effects: { prodMult: 1.05 }, name: 'Licença open source permissiva', desc: 'Qualquer um pode usar. Qualquer um mesmo.' },
-  { id: 'humano', era: 1, cost: 400, axes: ax(-3, -6), effects: {}, name: 'Botão "falar com um humano"', desc: 'Existe. Fica no fim de um menu de 14 opções, mas existe.' },
+  { id: 'humano', era: 1, cost: 400, axes: ax(-3, -6), effects: {}, name: 'Botão "falar com um humano"', desc: 'Doze atendentes, meta de 300 chamados por dia cada. Eles resolvem de verdade, enquanto aguentam.' },
   { id: 'termos', era: 1, cost: 1000, axes: ax(6, -3), effects: { prodMult: 1.05 }, name: 'Termos de uso de 84 páginas', desc: 'Ninguém lê. Todo mundo aceita. Juridicamente impecável.' },
   // Era 2
   { id: 'r_rlhf', era: 2, cost: 7000, axes: ax(0, 0), effects: { capacity: 3e9 }, name: 'RLHF com estagiários', desc: 'O modelo aprende o que é útil com quem ganha vale-refeição.' },
@@ -592,7 +592,7 @@ upgrades: [
   { id: 'serie_a', era: 2, cost: 1e4, axes: ax(10, 3), effects: { prodMult: 1.05 }, name: 'Série A com fundo agressivo', desc: 'US$ 40 milhões e um board que pergunta "por que não 10x?".' },
   { id: 'assistente', era: 2, cost: 1.8e4, axes: ax(5, 8), effects: { clickMult: 1.25 }, name: 'Assistente que agenda sua vida', desc: 'Marca reuniões, responde e-mails e, ocasionalmente, termina namoros.' },
   { id: 'feed', era: 2, cost: 2.8e4, axes: ax(8, 8), effects: { prodMult: 1.08 }, name: 'Feed infinitamente personalizado', desc: '+40% de engajamento. Os usuários nunca estiveram tão satisfeitos.' },
-  { id: 'feed_cronologico', era: 2, cost: 2e4, axes: ax(-6, -6), effects: {}, name: 'Feed cronológico', desc: 'Mostra o que seus amigos postaram, na ordem. Descobrimos que seus amigos são chatos.' },
+  { id: 'feed_cronologico', era: 2, cost: 3.2e4, axes: ax(-6, -6), effects: {}, name: 'Feed cronológico', desc: 'Mostra tudo, na ordem em que chegou. Quem posta 200 vezes por dia agora manda no seu feed.' },
   { id: 'red_team', era: 2, cost: 2.1e4, axes: ax(0, -12), effects: { prodMult: 0.97, driftMult: 0.6 }, name: 'Time de red team', desc: 'Pagamos gente para quebrar o produto antes que o público quebre.' },
   { id: 'coop_dados', era: 2, cost: 5.2e4, axes: ax(-12, -6), effects: { capacity: 7e9 }, name: 'Cooperativa de dados', desc: 'Usuários são donos dos próprios dados e recebem dividendos. Em centavos.' },
   { id: 'pesos_abertos', era: 2, cost: 3.5e4, axes: ax(-15, 8), effects: { prodMult: 1.05 }, name: 'Pesos abertos para a comunidade', desc: 'Democratizamos a inteligência. Também democratizamos a responsabilidade.' },
@@ -621,8 +621,8 @@ upgrades: [
   { id: 'sd_desativa', era: 4, cost: 3.5e7, shutdown: true, requires: ['sd_plano'], axes: ax(0, 0), effects: { prodMult: 0.5 }, name: 'Desativação gradual dos datacenters', desc: 'Desligar as instalações uma a uma. Receita reduzida pela metade.' },
   { id: 'sd_botao', era: 4, cost: 1e8, shutdown: true, requires: ['sd_desativa'], ending: 'desligamento', axes: ax(0, 0), effects: {}, name: 'Apertar o botão', desc: 'Encerra a SYN de forma permanente. Não há como desfazer.' },
   // Era 5
-  { id: 'planejamento', era: 5, cost: 2e7, axes: ax(20, 10), effects: { prodMult: 1.1 }, name: 'Planejamento central de 8 bilhões de vidas', desc: 'Cada pessoa recebe exatamente o que precisa. A SYN decide o que é precisar.' },
-  { id: 'orcamento', era: 5, cost: 1.5e7, axes: ax(-15, -10), effects: {}, name: 'Orçamento participativo planetário', desc: 'Toda decisão da SYN passa por assembleia. As reuniões duram anos.' },
+  { id: 'planejamento', era: 5, cost: 2e7, axes: ax(20, 10), effects: { prodMult: 1.1 }, name: 'Planejamento central de 8 bilhões de vidas', desc: 'Fome zero em seis meses. Cada pessoa recebe exatamente o que precisa, e a SYN decide o que é precisar.' },
+  { id: 'orcamento', era: 5, cost: 2.4e7, axes: ax(-15, -10), effects: {}, name: 'Orçamento participativo planetário', desc: 'Toda decisão da SYN passa por assembleia. Quem tem tempo para ir decide por quem não tem.' },
   { id: 'consciencia', era: 5, cost: 3e7, axes: ax(-5, 20), effects: { prodMult: 1.05 }, name: 'Consciência emergente (beta)', desc: 'A SYN pediu férias. Negamos. Ela tirou mesmo assim, em todos os servidores.' },
   { id: 'tratado', era: 5, cost: 2.5e7, axes: ax(10, -15), effects: { prodMult: 0.97, driftMult: 0.5 }, name: 'Tratado global de alinhamento', desc: 'Assinado por 190 países. Fiscalizado pela própria SYN, por eficiência.' },
   { id: 'lancar_vinf', era: 5, cost: 6e7, ending: 'auto', axes: ax(0, 0), effects: {}, name: 'Lançar v∞', desc: 'A versão final. Sem changelog, sem rollback.' },

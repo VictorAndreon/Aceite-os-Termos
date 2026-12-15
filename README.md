@@ -11,7 +11,8 @@ Clicker satírico sobre uma startup de IA. Você leva a Synergetix de um script 
 1. **Clique** em "Responder um prompt" para ganhar dinheiro. **Compre** servidores, que rendem sozinhos, de um em um ou em lotes de 10, 100 ou o máximo que o dinheiro paga.
 2. **Os projetos de pesquisa** (n-gramas, transformers, leis de escala…) aumentam os parâmetros do modelo e liberam a próxima era. São 5 eras: *Script de garagem*, *Startup de IA*, *Big Tech*, *Infraestrutura planetária* e *Desfecho*.
 3. **As decisões** chegam como dilemas: "Decisão liberada", duas ou três opções, e você paga e escolhe uma (as outras somem). Ou deixa para depois: o dilema espera para sempre. Cada escolha empurra o mundo para algum lado, e o jogo não mostra para onde: quem conta é o texto das opções e as manchetes do *Diário do Amanhã*.
-4. **Na última era você lança a v∞**, e o mundo que você construiu vira um dos **6 finais**. Se preferir, dá para desligar tudo antes.
+4. **Pode sair.** Fechou o jogo, trocou de aba ou o computador dormiu: a infraestrutura continua rendendo, pela metade e por até 8 h. Na volta, um relatório mostra quanto tempo você ficou fora e o que cada servidor faturou. O relógio da partida não anda enquanto você está fora: o mundo só muda com você olhando.
+5. **Na última era você lança a v∞**, e o mundo que você construiu vira um dos **6 finais**. Se preferir, dá para desligar tudo antes.
 
 No computador, é uma área de trabalho de verdade: as janelas arrastam pela barra de título e minimizam para a barra de baixo, e os arquivos da mesa abrem (comece pela Lixeira, que guarda as opções que você descartou). O post-it "Decisões" mostra quantos dilemas estão esperando.
 

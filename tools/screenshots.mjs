@@ -99,6 +99,11 @@ const unlock = await p.addStyleTag({ content: '.game{height:auto!important}.shop
 await (await p.$('.shop')).screenshot({ path: new URL('decisoes-anteriores-abertas.jpg', OUT).pathname, type: 'jpeg', quality: 82 });
 await unlock.evaluate(el => el.remove());
 shots.push('decisoes-anteriores-abertas');
+// Relatório de ausência: uma noite fora (passa do teto de 8 h) na era 3, com decisões esperando.
+await midEra(p, 3);
+await p.evaluate(() => { window.__game.ausencia(11 * 3600); document.activeElement?.blur(); }); await p.waitForTimeout(200);
+await shot(p, 'volta');
+await p.click('#volta-ok');
 await p.click('#reset-btn'); await p.waitForTimeout(200); await shot(p, 'modal-recomecar');
 await p.click('#reset-no');
 // Área de trabalho: janelas fora da grade (loja arrastada, jornal minimizado) e dois arquivos abertos.
@@ -129,6 +134,9 @@ await p.click('[data-dilema-id="d_imagem"]');
 await p.evaluate(() => document.activeElement?.blur()); await p.waitForTimeout(200);
 await shot(p, 'dilema-celular');
 await p.click('#dilema-depois');
+await p.evaluate(() => { window.__game.ausencia(3 * 3600 + 25 * 60); document.activeElement?.blur(); }); await p.waitForTimeout(200);
+await shot(p, 'volta-celular');
+await p.click('#volta-ok');
 await ending(p, 'solarpunk'); await shot(p, 'final-celular'); await p.context().close();
 
 await browser.close(); server.close();

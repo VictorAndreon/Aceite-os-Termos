@@ -109,3 +109,33 @@ test('generators can be bought in bulk, all or nothing', () => {
   assert.equal(Engine.buyGenerator(s, FIX, 'g1', 0), false);
   s.money = 1e300; assert.equal(Engine.maxAffordable(s, g), 1000, 'o máximo tem teto');
 });
+
+test('offline: a infraestrutura rende a OFFLINE_RATE do ritmo, sem andar o relógio da partida', () => {
+  const s = Engine.newState(FIX);
+  s.generators.g1 = 3; s.upgrades.m1 = true; // prodMult 2
+  const t = s.time, axes = { ...s.axes };
+  const r = Engine.offline(s, FIX, 100);
+  const esperado = 3 * 1 * 2 * Engine.K.OFFLINE_RATE * 100;
+  assert.equal(r.money, esperado); assert.equal(r.counted, 100);
+  assert.deepEqual(r.byGen, [{ id: 'g1', n: 3, money: esperado }]);
+  assert.equal(s.money, esperado); assert.equal(s.totalEarned, esperado);
+  assert.equal(s.time, t); assert.deepEqual(s.axes, axes);
+});
+
+test('offline: o teto vale para a ausência inteira, e não rende depois do final', () => {
+  const s = Engine.newState(FIX); s.generators.g1 = 1;
+  const cap = Engine.K.OFFLINE_CAP;
+  const r = Engine.offline(s, FIX, cap * 3);
+  assert.equal(r.seconds, cap * 3); assert.equal(r.counted, cap);
+  assert.equal(Engine.offline(s, FIX, 500, cap - 100).counted, 100);
+  assert.equal(Engine.offline(s, FIX, 0), null);
+  s.ending = 'saas';
+  assert.equal(Engine.offline(s, FIX, 100), null);
+});
+
+test('savedAt sobrevive ao save e é descartado se não for número', () => {
+  const s = Engine.newState(FIX); s.savedAt = 1234;
+  assert.equal(Engine.deserialize(Engine.serialize(s), FIX).savedAt, 1234);
+  s.savedAt = 'ontem';
+  assert.equal('savedAt' in Engine.deserialize(Engine.serialize(s), FIX), false);
+});

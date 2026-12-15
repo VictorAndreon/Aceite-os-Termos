@@ -240,6 +240,23 @@ button.di:hover span{background:var(--accent-tint)}
 /* modal */
 .modal{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:repeating-conic-gradient(rgba(20,16,40,.5) 0 25%,transparent 0 50%) 0 0/4px 4px;z-index:10}
 .modal[hidden]{display:none}
+.volta-tot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}
+.volta-tot div{border:2px solid var(--line);padding:6px 10px;background:var(--accent-tint)}
+.volta-tot dt{font:400 16px/1 var(--vt);color:var(--muted)}
+.volta-tot dd{margin:4px 0 0;font:400 30px/1 var(--vt)}
+.volta-infra{list-style:none;margin:0 0 10px;padding:0;font-size:14px}
+.volta-infra:empty{display:none}
+.volta-infra li{display:flex;gap:8px;justify-content:space-between;border-bottom:1px dotted var(--muted);padding:3px 0}
+.volta-infra b{font-weight:600}
+.volta-infra span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.volta-notas{margin:0 0 6px;padding-left:18px;font-size:14px}
+.volta-notas:empty{display:none}
+#volta .card{width:min(500px,100%);max-height:calc(100dvh - 32px)}
+#volta .win-body{padding:18px 20px 16px;overflow-y:auto}
+#volta .kicker{margin:0 0 4px;font:400 18px/1 var(--vt);color:var(--muted)}
+#volta h2{margin:0;font:400 40px/.95 var(--vt);text-wrap:balance}
+#volta .fine{margin:8px 0 12px;font:italic 400 13px/1.4 var(--ar);color:var(--muted)}
+#volta .row{margin-top:8px}
 .card{width:min(400px,100%)}
 #reset-dialog .win-body{padding:18px 18px 16px}
 .ask{display:flex;gap:14px;align-items:flex-start}
@@ -486,6 +503,20 @@ button.di:hover span{background:var(--accent-tint)}
     <div class="win-body">
       <div id="arquivo-corpo" class="arq"></div>
       <div class="row"><button id="arquivo-fechar" class="bevel">Fechar</button></div>
+    </div>
+  </div>
+</div>
+<div id="volta" class="modal" hidden>
+  <div class="card win" role="dialog" aria-modal="true" aria-labelledby="volta-title">
+    <div class="tb" aria-hidden="true"><i class="tb-ic" style="--ic:var(--ic-txt)"></i><span id="volta-arq"></span><b></b><b></b></div>
+    <div class="win-body">
+      <p class="kicker" id="volta-kicker"></p>
+      <h2 id="volta-title"></h2>
+      <dl class="volta-tot"><div><dt id="volta-fora-l"></dt><dd id="volta-fora"></dd></div><div><dt id="volta-ganho-l"></dt><dd id="volta-ganho"></dd></div></dl>
+      <ul id="volta-infra" class="volta-infra"></ul>
+      <ul id="volta-notas" class="volta-notas"></ul>
+      <p id="volta-era" class="fine"></p>
+      <div class="row"><button id="volta-ok" class="bevel solid"></button></div>
     </div>
   </div>
 </div>
@@ -745,6 +776,29 @@ arquivos: [
     rodape: 'Nada aconteceu. Nada vai acontecer. Provavelmente.',
   } },
 ],
+// Tela de volta, depois de um tempo fora. {pct}, {teto} e {n} a interface preenche.
+ausencia: {
+  arquivo: 'relatorio_de_ausencia.txt',
+  kicker: 'Relatório de ausência',
+  titulo: 'Enquanto você estava fora',
+  fora: 'Tempo fora',
+  faturou: 'A SYN faturou',
+  ritmo: 'Sem ninguém olhando, a infraestrutura rendeu {pct} do normal. Igual a todo mundo.',
+  teto: 'A SYN parou de contar depois de {teto}. Disse que ia esperar você. Não disse por quê.',
+  semInfra: 'Sem infraestrutura, nada rendeu. A SYN ficou olhando para a parede.',
+  decisao: '1 decisão esperando você.',
+  decisoes: '{n} decisões esperando você.',
+  novidade: '1 novidade na loja.',
+  novidades: '{n} novidades na loja.',
+  porEra: [
+    'Um dos três amigos ficou de plantão. Dormiu no teclado e respondeu 4 mil prompts com a letra j.',
+    'O RH contratou 12 pessoas para cobrir a sua ausência. Ninguém sabe para quê.',
+    'O board aprovou três aquisições sem você. Mandaram flores.',
+    'Dois países mudaram de fuso horário para coincidir com o seu expediente.',
+    'A SYN não notou que você saiu. Notou que você voltou.',
+  ],
+  voltar: 'Voltar ao trabalho',
+},
 };
 // Manchetes disparadas por upgrade (chegam com atraso: 30 s, 75 s, 120 s).
 const TRIGGERS = {
@@ -1025,6 +1079,9 @@ const K = {
   HEADLINE_DELAYS: [30, 75, 120], HEADLINE_GAP: [15, 25], FIRST_HEADLINE_AT: 8, HEADLINE_REPEAT_AFTER: 900, HEADLINE_REPRINT_GAP: [45, 75],
   INCIDENT_INTERVAL: 60, INCIDENT_CHANCE: 0.25, TRAJECTORY_INTERVAL: 30, TRAJECTORY_CAP: 400,
   FEED_CAP: 40, SAVE_VERSION: 1,
+  // Ausência (aba fechada, em segundo plano ou computador dormindo): a infraestrutura rende a OFFLINE_RATE
+  // do ritmo, até OFFLINE_CAP segundos. O relógio da partida não anda: sem deriva, jornal nem incidentes.
+  OFFLINE_RATE: 0.5, OFFLINE_CAP: 8 * 3600,
 };
 
 function makeRng(seed) {
@@ -1289,6 +1346,19 @@ function tick(state, content, dt, rng) {
   return events;
 }
 
+// Rende o tempo fora. `jaContado` é o que esta mesma ausência já rendeu, para o teto valer para ela inteira.
+// Devolve o que rendeu, por infraestrutura, ou null se não há o que render.
+function offline(state, content, seconds, jaContado = 0) {
+  if (state.ending || !(seconds > 0)) return null;
+  const counted = Math.max(0, Math.min(seconds, K.OFFLINE_CAP - jaContado));
+  const mult = product(state, content, 'prodMult') * K.OFFLINE_RATE * counted;
+  const byGen = content.generators.filter(g => state.generators[g.id] > 0)
+    .map(g => ({ id: g.id, n: state.generators[g.id], money: g.baseRate * state.generators[g.id] * mult }));
+  const money = byGen.reduce((t, g) => t + g.money, 0);
+  state.money += money; state.totalEarned += money;
+  return { seconds, counted, money, byGen };
+}
+
 const serialize = state => JSON.stringify(state);
 
 function deserialize(str, content) {
@@ -1307,6 +1377,7 @@ function deserialize(str, content) {
   s.era = Number.isInteger(s.era) ? Math.max(1, Math.min(content.eras.length, s.era)) : 1;
   if (s.ending !== null && !(s.ending in content.endings)) s.ending = null;
   for (const k of ['totalEarned', 'nextHeadlineAt', 'nextIncidentAt']) if (!Number.isFinite(s[k])) s[k] = base[k];
+  if (!Number.isFinite(s.savedAt)) delete s.savedAt;
   return s;
 }
 
@@ -1314,7 +1385,7 @@ globalThis.Engine = {
   K, makeRng, newState, formatMoney, formatParams, generatorCost, maxAffordable, generatorRate, productionPerSecond,
   clickValue, click, visibleGenerators, buyGenerator, serialize, deserialize,
   quadrantOf, availableUpgrades, buyUpgrade, tick, pickHeadline, topInfluences, decisionTally,
-  dilemmaOf, dilemmaOptions, dilemmaChoice, openDilemmas,
+  dilemmaOf, dilemmaOptions, dilemmaChoice, openDilemmas, offline,
 };
 }
 </script>
@@ -1335,9 +1406,11 @@ function load() {
   try { const raw = localStorage.getItem(KEY); const s = raw && E.deserialize(raw, C); if (s) return s; } catch {}
   return E.newState(C);
 }
-function save() { try { localStorage.setItem(KEY, E.serialize(state)); } catch {} }
+// savedAt é até quando o jogo já contou o tempo (não a hora do save): a aba pode salvar escondida.
+function save() { try { state.savedAt = last; localStorage.setItem(KEY, E.serialize(state)); } catch {} }
 
 let state = load();
+let last = Date.now();
 const introSeen = () => { try { return localStorage.getItem(INTRO) === '1'; } catch { return false; } };
 // A loja revela aos poucos: um item aparece quando o faturamento da partida chega ao preço dele.
 const earned = () => Math.max(state.money, state.totalEarned);
@@ -1675,11 +1748,11 @@ function renderFeed(full) {
 }
 
 function syncInert() {
-  const open = !$('ending').hidden || !$('reset-dialog').hidden || !$('intro').hidden || !$('dilema').hidden || !$('arquivo').hidden;
+  const open = !$('ending').hidden || !$('reset-dialog').hidden || !$('intro').hidden || !$('dilema').hidden || !$('arquivo').hidden || !$('volta').hidden;
   document.querySelector('main').inert = open;
   document.querySelector('.top').inert = open;
   document.querySelector('.desk').inert = open;
-  if (!$('ending').hidden) { $('reset-dialog').hidden = true; $('dilema').hidden = true; $('arquivo').hidden = true; dilemaAberto = null; }
+  if (!$('ending').hidden) { $('reset-dialog').hidden = true; $('dilema').hidden = true; $('arquivo').hidden = true; $('volta').hidden = true; dilemaAberto = null; }
 }
 
 const QUADRANTE = { solarpunk: 'Solarpunk', tecnofeudal: 'Tecnofeudal', maquinas: 'Máquinas', deriva: 'Deriva', saas: 'SaaS' };
@@ -1810,7 +1883,7 @@ function showEnding() {
 function restart() {
   state = E.newState(C);
   save();
-  $('ending').hidden = true; $('reset-dialog').hidden = true; $('dilema').hidden = true; $('arquivo').hidden = true; dilemaAberto = null;
+  $('ending').hidden = true; $('reset-dialog').hidden = true; $('dilema').hidden = true; $('arquivo').hidden = true; $('volta').hidden = true; dilemaAberto = null;
   syncInert();
   delete document.documentElement.dataset.ending;
   render(true);
@@ -1884,27 +1957,78 @@ const closeReset = () => { if ($('reset-dialog').hidden) return; $('reset-dialog
 $('reset-no').addEventListener('click', closeReset);
 $('reset-yes').addEventListener('click', restart);
 $('restart-btn').addEventListener('click', restart);
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeReset(); closeIntro(); fechaDilema(); fechaArquivo(); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeReset(); closeIntro(); fechaDilema(); fechaArquivo(); fechaVolta(); } });
 
-let last = performance.now();
+// Tempo fora: aba escondida, computador dormindo ou jogo fechado. Até VOLTA_MIN, o jogo só alcança o
+// relógio, como se você nunca tivesse saído. Passou disso, o relógio da partida não anda (a autonomia não
+// deriva sozinha a noite toda), a infraestrutura rende pelas regras de E.offline e a volta mostra o relatório.
+const VOLTA_MIN = 60;
+function passouTempo(seg) {
+  if (!(seg > 0)) return;
+  if (seg <= VOLTA_MIN) {
+    for (let t = seg; t > 0 && !state.ending; t -= 1) E.tick(state, C, Math.min(1, t), rng);
+    return;
+  }
+  const antes = earned();
+  const r = E.offline(state, C, seg);
+  if (r && state.totalEarned > 0) mostraVolta(r, antes);
+}
+const duracao = seg => {
+  const m = Math.floor(seg / 60), h = Math.floor(m / 60), d = Math.floor(h / 24);
+  if (d) return `${d} ${d > 1 ? 'dias' : 'dia'}` + (h % 24 ? ` e ${h % 24} h` : '');
+  if (h) return `${h} h` + (m % 60 ? ` ${m % 60} min` : '');
+  return `${m} min`;
+};
+function mostraVolta(r, antes) {
+  const T = C.ausencia, depois = earned();
+  const novo = cost => cost > antes && cost <= depois;
+  const novidades = E.visibleGenerators(state, C).filter(g => !(state.generators[g.id] > 0) && novo(E.generatorCost(state, g))).length
+    + E.availableUpgrades(state, C).filter(u => !E.dilemmaOf(C, u.id) && novo(u.cost)).length
+    + E.openDilemmas(state, C).filter(d => novo(cheapest(d))).length;
+  const esperando = E.openDilemmas(state, C).filter(d => cheapest(d) <= depois).length;
+  $('volta-arq').textContent = T.arquivo;
+  $('volta-kicker').textContent = T.kicker;
+  $('volta-title').textContent = T.titulo;
+  $('volta-fora-l').textContent = T.fora; $('volta-fora').textContent = duracao(r.seconds);
+  $('volta-ganho-l').textContent = T.faturou; $('volta-ganho').textContent = money(r.money);
+  $('volta-infra').innerHTML = r.byGen.map(g => `<li><b>${esc(C.generators.find(x => x.id === g.id).name)} ×${g.n}</b><span>${money(g.money)}</span></li>`).join('');
+  const notas = [r.money > 0 ? T.ritmo.replace('{pct}', Math.round(E.K.OFFLINE_RATE * 100) + '%') : T.semInfra];
+  if (r.counted < r.seconds) notas.push(T.teto.replace('{teto}', duracao(E.K.OFFLINE_CAP)));
+  if (esperando) notas.push(esperando > 1 ? T.decisoes.replace('{n}', esperando) : T.decisao);
+  if (novidades) notas.push(novidades > 1 ? T.novidades.replace('{n}', novidades) : T.novidade);
+  $('volta-notas').innerHTML = notas.map(t => `<li>${esc(t)}</li>`).join('');
+  $('volta-era').textContent = T.porEra[state.era - 1] ?? '';
+  $('volta-ok').textContent = T.voltar;
+  $('volta').hidden = false;
+  syncInert();
+  $('volta-ok').focus({ preventScroll: true });
+}
+const fechaVolta = () => {
+  if ($('volta').hidden) return;
+  $('volta').hidden = true; syncInert();
+  foca($('click-btn'));
+};
+$('volta-ok').addEventListener('click', fechaVolta);
+
 setInterval(() => {
-  const now = performance.now();
-  const dt = Math.min((now - last) / 1000, 1);
+  if (document.hidden) return; // escondida, o tempo fica para a volta
+  const now = Date.now(), seg = Math.max(0, (now - last) / 1000);
   last = now;
-  if ($('intro').hidden) E.tick(state, C, dt, rng); // o relógio da SYN só começa depois do aceite
+  if ($('intro').hidden) passouTempo(seg); // o relógio da SYN só começa depois do aceite
   render();
 }, 100);
 setInterval(save, 10000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 window.addEventListener('pagehide', save);
 
-window.__game = { get state() { return state; }, Engine: E, CONTENT: C, save, render: () => render() };
+window.__game = { get state() { return state; }, Engine: E, CONTENT: C, save, render: () => render(), ausencia: seg => passouTempo(seg) };
 if (!introSeen() && !state.totalEarned && !state.ending) $('intro').hidden = false;
 montaMesa();
 aplicaJanelas();
 render(true);
 prendeJanelas();
 if (!$('intro').hidden) { syncInert(); $('intro-ok').focus({ preventScroll: true }); }
+else if (Number.isFinite(state.savedAt)) { passouTempo(Math.max(0, (last - state.savedAt) / 1000)); render(); }
 }
 </script>
 <script id="pwa">

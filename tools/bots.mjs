@@ -18,8 +18,9 @@ const NOME = { solarpunk: 'Solarpunk', tecnofeudal: 'Tecnofeudal', maquinas: 'M�
 const CAUTELA = { esperaAposCompra: 0, minConf: 2, concordam: 2 };
 const BOTS = [
   ['Só lucro', () => POLICIES.greedy],
-  ['Compra tudo', () => POLICIES.tudo],
-  ['Não compra decisões', () => POLICIES.neutral],
+  ['Sempre a 1ª opção', () => POLICIES.tudo],
+  ['Sempre a mais barata', () => POLICIES.barato],
+  ['Deixa tudo esperando', () => POLICIES.neutral],
   ...Object.keys(ALVOS).map(a => [`Lê cartas → ${NOME[a]}`, () => leitor(a, LEITURA)]),
   ...(JORNAL ? [
     ...Object.keys(ALVOS).map(a => [`Lê cartas e jornal → ${NOME[a]}`, () => jornalista(a, LEITURA, JORNAL)]),
@@ -65,7 +66,7 @@ function tabela() {
     console.log(l.map((c, j) => c.padEnd(larg[j])).join('  '));
     if (i === 0) console.log(larg.map(w => '─'.repeat(w)).join('  '));
   }
-  console.log('\n5 seeds × 1 e 3 cliques/s. Tempo, decisões aceitas/que apareceram e reprises do jornal são médias.');
+  console.log('\n5 seeds × 1 e 3 cliques/s. Tempo, decisões respondidas/que apareceram e reprises do jornal são médias.');
 }
 
 function cartas() {

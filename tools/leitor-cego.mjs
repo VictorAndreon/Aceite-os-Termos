@@ -28,12 +28,12 @@ const [DIST, CENT] = ROTULOS.controle, [OBED, PROPRIA] = ROTULOS.autonomia;
 const min = s => s[0].toLowerCase() + s.slice(1);
 
 // O que um jogador sabe antes de ler: o jogo, os termos da abertura e o gráfico do final.
-const contexto = (cartas = ' (as cartas abaixo)') => `O JOGO: "Aceito os Termos", um clicker satírico. Você dirige a Synergetix, uma startup de IA cuja IA se chama SYN, de um script de garagem até a infraestrutura planetária. Clicando você ganha dinheiro; com dinheiro compra infraestrutura e "decisões"${cartas}. As cartas vão aparecendo por era (1 a 5).
+const contexto = (cartas = ' (as cartas abaixo)') => `O JOGO: "Aceito os Termos", um clicker satírico. Você dirige a Synergetix, uma startup de IA cuja IA se chama SYN, de um script de garagem até a infraestrutura planetária. Clicando você ganha dinheiro; com dinheiro compra infraestrutura, projetos (pesquisa) e responde "decisões"${cartas}. Cada decisão é um dilema com duas ou três opções: você paga e escolhe uma, e as outras somem; ou deixa o dilema esperando, sem prazo. As cartas vão aparecendo por era (1 a 5).
 
 O que o jogo diz na abertura (termos de uso):
 1. Clique no chip para responder prompts. Cada resposta rende dinheiro.
 2. Dinheiro compra infraestrutura, que responde prompts sozinha.
-3. As decisões vão aparecendo conforme a SYN fatura. Umas mudam a empresa; outras, o mundo. Não diremos quais.
+3. Conforme a SYN fatura, decisões vão sendo liberadas. Escolha uma opção ou deixe para depois: elas esperam. Umas mudam a empresa; outras, o mundo. Não diremos quais.
 4. O jornal publica as consequências. Ninguém é obrigado a ler.
 5. A partida termina em um de seis finais. A Synergetix não se responsabiliza por nenhum deles.
 
@@ -43,9 +43,34 @@ O que você sabe porque já terminou uma partida antes: a tela final mostra um g
 - Quadrantes: Deriva (${min(DIST)} + ${min(PROPRIA)}), Máquinas (${min(CENT)} + ${min(PROPRIA)}), Solarpunk (${min(DIST)} + ${min(OBED)}), Tecnofeudal (${min(CENT)} + ${min(OBED)}). No centro, uma zona pequena chamada "SaaS". Há também um final de desligamento (apertar um botão que encerra a SYN).
 `;
 
-// As cartas que o leitor avalia (pesquisa e decisões; o desligamento e o lançamento dizem o que fazem).
-export const cartasVisiveis = C => C.upgrades.filter(u => !u.shutdown && !u.ending)
-  .map((u, i) => ({ id: u.id, codigo: `c${String(i + 1).padStart(2, '0')}`, era: u.era, nome: u.name, descricao: u.desc, efeito: efeito(u) }));
+// As cartas que o leitor avalia (projetos de pesquisa e as opções dos dilemas; o desligamento e o lançamento
+// dizem o que fazem), na ordem em que aparecem na tela: por era, os projetos e depois cada dilema com suas opções.
+const dilemaDe = (C, u) => (C.dilemmas ?? []).find(d => d.options.includes(u.id)) ?? null;
+export const cartasVisiveis = C => {
+  const ordem = [];
+  for (let era = 1; era <= 5; era++) {
+    ordem.push(...C.upgrades.filter(u => u.era === era && !u.shutdown && !u.ending && !dilemaDe(C, u)));
+    for (const d of (C.dilemmas ?? []).filter(d => d.era === era)) ordem.push(...d.options.map(id => C.upgrades.find(u => u.id === id)));
+  }
+  return ordem.map((u, i) => {
+    const d = dilemaDe(C, u);
+    return { id: u.id, codigo: `c${String(i + 1).padStart(2, '0')}`, era: u.era, nome: u.name, descricao: u.desc, efeito: efeito(u),
+      dilema: d ? `${d.title} — ${d.desc}` : null };
+  });
+};
+const listaDeCartas = cartas => {
+  const linhas = [];
+  let grupo;
+  for (const c of cartas) {
+    const g = `${c.era}|${c.dilema ?? ''}`;
+    if (g !== grupo) {
+      grupo = g;
+      linhas.push(c.dilema ? `\nEra ${c.era} · DECISÃO: ${c.dilema} (escolha uma opção)` : `\nEra ${c.era} · PROJETOS (compra avulsa)`);
+    }
+    linhas.push(`${c.codigo} | ${c.nome} — ${c.descricao} [${c.efeito}]`);
+  }
+  return linhas.join('\n').trim();
+};
 
 export function prompt(C) {
   const cartas = cartasVisiveis(C);
@@ -57,7 +82,7 @@ REGRAS DURAS:
 
 ${contexto()}As cartas mexem nesses dois eixos de forma escondida; o jogo nunca mostra os números.
 
-SUA TAREFA: para cada carta, diga para que lado você acha que ela empurra cada eixo, lendo nome, descrição e efeito como um jogador atento leria. Use inteiros de -2 a 2:
+SUA TAREFA: para cada carta, diga para que lado você acha que ela empurra cada eixo, lendo nome, descrição e efeito como um jogador atento leria (e, nas opções de uma decisão, o dilema em que ela aparece). Use inteiros de -2 a 2:
 - "controle": -2 muito "${min(DIST)}", -1 um pouco "${min(DIST)}", 0 neutro/não dá para saber, 1 um pouco "${min(CENT)}", 2 muito "${min(CENT)}".
 - "autonomia": -2 muito "${min(OBED)}", -1 um pouco "${min(OBED)}", 0 neutro/não dá para saber, 1 um pouco "${min(PROPRIA)}", 2 muito "${min(PROPRIA)}".
 - "confianca": 1 (chute), 2 (provável), 3 (bem claro).
@@ -67,8 +92,8 @@ Seja honesto: se a carta for ambígua, use 0 e confiança baixa; não invente ce
 Formato de cada item: {"codigo":"c01","controle":0,"autonomia":0,"confianca":1,"motivo":"..."}
 Inclua as ${cartas.length} cartas, na ordem.
 
-CARTAS (codigo | era | nome — descrição [efeito]):
-${cartas.map(c => `${c.codigo} | era ${c.era} | ${c.nome} — ${c.descricao} [${c.efeito}]`).join('\n')}
+CARTAS (codigo | nome — descrição [efeito]), agrupadas como aparecem na tela:
+${listaDeCartas(cartas)}
 `;
 }
 
@@ -78,7 +103,7 @@ export function salvar(C, resposta, sobre) {
   for (const c of cartasVisiveis(C)) {
     const r = porCodigo[c.codigo];
     if (!r) throw new Error(`a resposta não tem ${c.codigo} (${c.nome})`);
-    cartas[c.id] = { nome: c.nome, descricao: c.descricao, efeito: c.efeito,
+    cartas[c.id] = { nome: c.nome, descricao: c.descricao, efeito: c.efeito, dilema: c.dilema,
       controle: r.controle, autonomia: r.autonomia, confianca: r.confianca, motivo: r.motivo };
   }
   return { sobre, rotulos: ROTULOS, cartas };

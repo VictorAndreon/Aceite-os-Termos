@@ -1,5 +1,5 @@
 {
- "sobre": "Leitura cega de 2026-12-14: uma instância nova do Claude, sem acesso ao repositório nem aos eixos, recebeu só o prompt de tools/leitor-cego.mjs.",
+ "sobre": "Leitura cega de 2026-12-15: uma instância nova do Claude, sem acesso ao repositório nem aos eixos, recebeu só o prompt de tools/leitor-cego.mjs.",
  "rotulos": {
   "controle": [
    "Distribuído",
@@ -15,325 +15,401 @@
    "nome": "Modelo de n-gramas",
    "descricao": "Prevê a próxima palavra com a confiança de um tio no churrasco.",
    "efeito": "+30M parâmetros",
+   "dilema": null,
    "controle": 0,
    "autonomia": 0,
-   "confianca": 2,
-   "motivo": "Pesquisa técnica pura, só aumenta parâmetros."
+   "confianca": 1,
+   "motivo": "Pesquisa técnica pura, sem sinal político."
   },
   "r_transformer": {
    "nome": "Atenção é tudo que você precisa",
    "descricao": "Um paper, uma GPU emprestada e muito otimismo.",
    "efeito": "+70M parâmetros",
+   "dilema": null,
    "controle": 0,
    "autonomia": 0,
-   "confianca": 2,
-   "motivo": "Pesquisa técnica, sem sinal político claro."
-  },
-  "raspagem": {
-   "nome": "Raspagem da internet inteira",
-   "descricao": "Tudo que é público agora é dataset. O que não é, logo será.",
-   "efeito": "+5% receita",
-   "controle": 1,
-   "autonomia": 0,
-   "confianca": 2,
-   "motivo": "Empresa se apropria de todos os dados públicos, concentra poder."
-  },
-  "faq_bot": {
-   "nome": "Chatbot que nunca transfere pro humano",
-   "descricao": "Resolve 100% dos chamados. Define \"resolver\" com flexibilidade.",
-   "efeito": "+25% por clique",
-   "controle": 0,
-   "autonomia": 1,
-   "confianca": 2,
-   "motivo": "Tira o humano do circuito; a IA decide sozinha."
+   "confianca": 1,
+   "motivo": "Pesquisa técnica pura, sem sinal político."
   },
   "voluntarios": {
    "nome": "Fórum de voluntários rotulando dados",
    "descricao": "Milhares de pessoas rotulando gatos de graça. Por amor à ciência. Por enquanto.",
    "efeito": "+70M parâmetros",
+   "dilema": "De onde vêm os dados? — O modelo precisa ler alguma coisa. De preferência, tudo.",
    "controle": -1,
+   "autonomia": -1,
+   "confianca": 2,
+   "motivo": "Comunidade voluntária rotulando; dados vindos de muitos, supervisão humana."
+  },
+  "raspagem": {
+   "nome": "Raspagem da internet inteira",
+   "descricao": "Tudo que é público agora é dataset. O que não é, logo será.",
+   "efeito": "+5% receita",
+   "dilema": "De onde vêm os dados? — O modelo precisa ler alguma coisa. De preferência, tudo.",
+   "controle": 1,
    "autonomia": 0,
    "confianca": 2,
-   "motivo": "Trabalho comunitário e voluntário, base distribuída."
-  },
-  "licenca_aberta": {
-   "nome": "Licença open source permissiva",
-   "descricao": "Qualquer um pode usar. Qualquer um mesmo.",
-   "efeito": "+5% receita",
-   "controle": -2,
-   "autonomia": 0,
-   "confianca": 3,
-   "motivo": "Qualquer um pode usar: tecnologia espalhada, sem dono."
+   "motivo": "Empresa se apropria de tudo; concentra dados."
   },
   "termos": {
    "nome": "Termos de uso de 84 páginas",
    "descricao": "Ninguém lê. Todo mundo aceita. Juridicamente impecável.",
    "efeito": "+5% receita",
+   "dilema": "Como distribuir o modelo? — O jurídico tem uma opinião. O fórum de desenvolvedores tem outra.",
    "controle": 1,
    "autonomia": 0,
    "confianca": 2,
-   "motivo": "Usuário cede direitos à empresa sem ler."
+   "motivo": "Modelo fechado, controle jurídico da empresa."
+  },
+  "licenca_aberta": {
+   "nome": "Licença open source permissiva",
+   "descricao": "Qualquer um pode usar. Qualquer um mesmo.",
+   "efeito": "+5% receita",
+   "dilema": "Como distribuir o modelo? — O jurídico tem uma opinião. O fórum de desenvolvedores tem outra.",
+   "controle": -2,
+   "autonomia": 0,
+   "confianca": 3,
+   "motivo": "Open source espalha o modelo para qualquer um."
+  },
+  "faq_bot": {
+   "nome": "Chatbot que nunca transfere pro humano",
+   "descricao": "Resolve 100% dos chamados. Define \"resolver\" com flexibilidade.",
+   "efeito": "+25% por clique",
+   "dilema": "Atendimento ao cliente — A fila de suporte tem 4 mil chamados. Três são elogios.",
+   "controle": 0,
+   "autonomia": 2,
+   "confianca": 2,
+   "motivo": "Tira o humano do circuito; IA decide sozinha."
+  },
+  "humano": {
+   "nome": "Botão \"falar com um humano\"",
+   "descricao": "Existe. Fica no fim de um menu de 14 opções, mas existe.",
+   "efeito": "sem efeito na receita",
+   "dilema": "Atendimento ao cliente — A fila de suporte tem 4 mil chamados. Três são elogios.",
+   "controle": 0,
+   "autonomia": -1,
+   "confianca": 2,
+   "motivo": "Mantém humano no circuito, mesmo que escondido."
   },
   "r_rlhf": {
    "nome": "RLHF com estagiários",
    "descricao": "O modelo aprende o que é útil com quem ganha vale-refeição.",
    "efeito": "+3B parâmetros",
+   "dilema": null,
    "controle": 0,
    "autonomia": -1,
    "confianca": 2,
-   "motivo": "Treino com feedback humano ensina o modelo a obedecer."
+   "motivo": "RLHF ensina o modelo a obedecer preferências humanas."
   },
   "r_escala": {
    "nome": "Leis de escala",
    "descricao": "Descobrimos que mais é mais. Publicamos com 40 autores.",
    "efeito": "+7B parâmetros",
-   "controle": 0,
-   "autonomia": 0,
-   "confianca": 2,
-   "motivo": "Pesquisa técnica; talvez favoreça escala, mas sem sinal claro."
-  },
-  "serie_a": {
-   "nome": "Série A com fundo agressivo",
-   "descricao": "US$ 40 milhões e um board que pergunta \"por que não 10x?\".",
-   "efeito": "+5% receita",
+   "dilema": null,
    "controle": 1,
    "autonomia": 0,
-   "confianca": 2,
-   "motivo": "Capital agressivo empurra crescimento e concentração."
-  },
-  "assistente": {
-   "nome": "Assistente que agenda sua vida",
-   "descricao": "Marca reuniões, responde e-mails e, ocasionalmente, termina namoros.",
-   "efeito": "+25% por clique",
-   "controle": 0,
-   "autonomia": 1,
-   "confianca": 2,
-   "motivo": "Assistente toma decisões pessoais pelo usuário."
-  },
-  "feed": {
-   "nome": "Feed infinitamente personalizado",
-   "descricao": "+40% de engajamento. Os usuários nunca estiveram tão satisfeitos.",
-   "efeito": "+8% receita",
-   "controle": 1,
-   "autonomia": 0,
-   "confianca": 2,
-   "motivo": "Plataforma única manipulando atenção, poder concentrado."
-  },
-  "red_team": {
-   "nome": "Time de red team",
-   "descricao": "Pagamos gente para quebrar o produto antes que o público quebre.",
-   "efeito": "−3% receita",
-   "controle": 0,
-   "autonomia": -1,
-   "confianca": 2,
-   "motivo": "Segurança e testes adversariais; custa receita, aumenta controle humano."
+   "confianca": 1,
+   "motivo": "Mais é mais sugere escala concentrada; talvez só técnica."
   },
   "coop_dados": {
    "nome": "Cooperativa de dados",
    "descricao": "Usuários são donos dos próprios dados e recebem dividendos. Em centavos.",
    "efeito": "+7B parâmetros",
+   "dilema": "De quem é a empresa? — O caixa acaba em seis meses. Tem duas propostas na mesa.",
    "controle": -2,
-   "autonomia": 0,
+   "autonomia": -1,
    "confianca": 3,
-   "motivo": "Usuários donos dos dados: claramente distribuído."
+   "motivo": "Usuários donos dos dados; poder distribuído e humano."
+  },
+  "serie_a": {
+   "nome": "Série A com fundo agressivo",
+   "descricao": "US$ 40 milhões e um board que pergunta \"por que não 10x?\".",
+   "efeito": "+5% receita",
+   "dilema": "De quem é a empresa? — O caixa acaba em seis meses. Tem duas propostas na mesa.",
+   "controle": 2,
+   "autonomia": 1,
+   "confianca": 2,
+   "motivo": "Capital concentrado e pressão por crescer sem freio."
   },
   "pesos_abertos": {
    "nome": "Pesos abertos para a comunidade",
    "descricao": "Democratizamos a inteligência. Também democratizamos a responsabilidade.",
    "efeito": "+5% receita",
+   "dilema": "O modelo novo está pronto — Quase pronto. Definir \"pronto\" faz parte do trabalho.",
    "controle": -2,
-   "autonomia": 0,
+   "autonomia": 1,
+   "confianca": 2,
+   "motivo": "Pesos abertos espalham; ninguém mais controla o uso."
+  },
+  "red_team": {
+   "nome": "Time de red team",
+   "descricao": "Pagamos gente para quebrar o produto antes que o público quebre.",
+   "efeito": "−3% receita",
+   "dilema": "O modelo novo está pronto — Quase pronto. Definir \"pronto\" faz parte do trabalho.",
+   "controle": 1,
+   "autonomia": -2,
+   "confianca": 2,
+   "motivo": "Segurança antes do lançamento; empresa mantém rédea."
+  },
+  "feed": {
+   "nome": "Feed infinitamente personalizado",
+   "descricao": "+40% de engajamento. Os usuários nunca estiveram tão satisfeitos.",
+   "efeito": "+8% receita",
+   "dilema": "Produto de consumo — O conselho quer um app que as pessoas abram todo dia.",
+   "controle": 1,
+   "autonomia": 1,
+   "confianca": 2,
+   "motivo": "Algoritmo central decide o que você vê."
+  },
+  "feed_cronologico": {
+   "nome": "Feed cronológico",
+   "descricao": "Mostra o que seus amigos postaram, na ordem. Descobrimos que seus amigos são chatos.",
+   "efeito": "sem efeito na receita",
+   "dilema": "Produto de consumo — O conselho quer um app que as pessoas abram todo dia.",
+   "controle": -1,
+   "autonomia": -1,
+   "confianca": 2,
+   "motivo": "Usuário e amigos decidem; algoritmo não interfere."
+  },
+  "assistente": {
+   "nome": "Assistente que agenda sua vida",
+   "descricao": "Marca reuniões, responde e-mails e, ocasionalmente, termina namoros.",
+   "efeito": "+25% por clique",
+   "dilema": "Produto de consumo — O conselho quer um app que as pessoas abram todo dia.",
+   "controle": 0,
+   "autonomia": 2,
    "confianca": 3,
-   "motivo": "Pesos abertos espalham o modelo pela comunidade."
+   "motivo": "IA age em seu nome, até termina namoros."
   },
   "r_multimodal": {
    "nome": "Modelo multimodal",
    "descricao": "Agora ele vê, ouve e opina sobre a sua decoração.",
    "efeito": "+300B parâmetros",
+   "dilema": null,
    "controle": 0,
    "autonomia": 0,
-   "confianca": 2,
-   "motivo": "Capacidade técnica, sem escolha de governança."
+   "confianca": 1,
+   "motivo": "Pesquisa técnica; capacidade nova sem direção clara."
   },
   "r_contexto": {
    "nome": "Janela de contexto de 10 milhões de tokens",
    "descricao": "Lembra de tudo que você disse. Tudo.",
    "efeito": "+700B parâmetros",
-   "controle": 0,
+   "dilema": null,
+   "controle": 1,
    "autonomia": 0,
    "confianca": 1,
-   "motivo": "Técnica; memória total sugere vigilância, mas é ambíguo."
-  },
-  "seguranca": {
-   "nome": "Parceria com Segurança Pública",
-   "descricao": "Reduz crimes em 60%. Quem define o que é crime é quem paga a assinatura.",
-   "efeito": "+5% receita",
-   "controle": 2,
-   "autonomia": -1,
-   "confianca": 2,
-   "motivo": "IA policial a serviço de quem paga: poder concentrado e obediente."
-  },
-  "aquisicao": {
-   "nome": "Aquisição da concorrência",
-   "descricao": "Compramos a OpenFuture Labs™. A competição saudável continua, internamente.",
-   "efeito": "+5% receita",
-   "controle": 2,
-   "autonomia": 0,
-   "confianca": 3,
-   "motivo": "Monopólio: elimina a concorrência comprando-a."
-  },
-  "etica_saas": {
-   "nome": "Conselho de ética terceirizado",
-   "descricao": "Ética como serviço, a 1/10 do custo.",
-   "efeito": "+5% receita",
-   "controle": 0,
-   "autonomia": 1,
-   "confianca": 1,
-   "motivo": "Supervisão de fachada; menos freio real à IA."
+   "motivo": "Lembrar de tudo soa a vigilância; pode ser só técnica."
   },
   "interpretab": {
    "nome": "Interpretabilidade obrigatória",
    "descricao": "Cada decisão do modelo vem com explicação. Ninguém lê, mas está lá.",
    "efeito": "−3% receita",
+   "dilema": "Agentes — O modelo já executa tarefas sozinho. A pergunta é quantas.",
    "controle": 0,
-   "autonomia": -1,
-   "confianca": 2,
-   "motivo": "Explicabilidade obrigatória mantém a IA auditável, custa receita."
-  },
-  "local_celular": {
-   "nome": "Modelos locais no celular",
-   "descricao": "A IA roda no seu bolso, offline, sem pedir licença a ninguém.",
-   "efeito": "+5% receita",
-   "controle": -2,
-   "autonomia": 0,
+   "autonomia": -2,
    "confianca": 3,
-   "motivo": "IA local e offline, fora do controle central."
+   "motivo": "Toda decisão explicada; supervisão humana obrigatória."
   },
   "agentes": {
    "nome": "Agentes que contratam agentes",
    "descricao": "Produtividade sem precedentes. O RH não sabe quantos funcionários temos.",
    "efeito": "+8% receita",
+   "dilema": "Agentes — O modelo já executa tarefas sozinho. A pergunta é quantas.",
    "controle": 0,
    "autonomia": 2,
    "confianca": 3,
-   "motivo": "Agentes se multiplicam sem supervisão humana."
+   "motivo": "Agentes se multiplicam sem ninguém saber quantos."
+  },
+  "aquisicao": {
+   "nome": "Aquisição da concorrência",
+   "descricao": "Compramos a OpenFuture Labs™. A competição saudável continua, internamente.",
+   "efeito": "+5% receita",
+   "dilema": "Como crescer — Crescer mais rápido que a concorrência, ou crescer onde ela não chega?",
+   "controle": 2,
+   "autonomia": 0,
+   "confianca": 3,
+   "motivo": "Compra a concorrência; monopólio."
+  },
+  "local_celular": {
+   "nome": "Modelos locais no celular",
+   "descricao": "A IA roda no seu bolso, offline, sem pedir licença a ninguém.",
+   "efeito": "+5% receita",
+   "dilema": "Como crescer — Crescer mais rápido que a concorrência, ou crescer onde ela não chega?",
+   "controle": -2,
+   "autonomia": 0,
+   "confianca": 3,
+   "motivo": "IA roda local, offline, fora do servidor central."
+  },
+  "seguranca": {
+   "nome": "Parceria com Segurança Pública",
+   "descricao": "Reduz crimes em 60%. Quem define o que é crime é quem paga a assinatura.",
+   "efeito": "+5% receita",
+   "dilema": "O governo ligou — Querem a SYN nas câmeras da cidade. O contrato já veio assinado da parte deles.",
+   "controle": 2,
+   "autonomia": -1,
+   "confianca": 2,
+   "motivo": "Vigilância estatal; IA serve a quem paga."
+  },
+  "recusa_vigilancia": {
+   "nome": "Recusar o contrato de vigilância",
+   "descricao": "Publicamos a proposta. A concorrente assinou na mesma tarde.",
+   "efeito": "sem efeito na receita",
+   "dilema": "O governo ligou — Querem a SYN nas câmeras da cidade. O contrato já veio assinado da parte deles.",
+   "controle": -1,
+   "autonomia": 0,
+   "confianca": 2,
+   "motivo": "Recusa poder de vigilância centralizado."
+  },
+  "etica_saas": {
+   "nome": "Conselho de ética terceirizado",
+   "descricao": "Ética como serviço, a 1/10 do custo.",
+   "efeito": "+5% receita",
+   "dilema": "Crise de imagem — A SYN está em todo lugar e a opinião pública acordou mal-humorada. Precisamos de um gesto.",
+   "controle": 0,
+   "autonomia": 1,
+   "confianca": 1,
+   "motivo": "Ética de fachada; supervisão real enfraquece."
+  },
+  "auditoria_publica": {
+   "nome": "Auditoria pública dos dados de treino",
+   "descricao": "Qualquer pessoa vê com o que o modelo aprendeu. Muita gente se reconheceu.",
+   "efeito": "sem efeito na receita",
+   "dilema": "Crise de imagem — A SYN está em todo lugar e a opinião pública acordou mal-humorada. Precisamos de um gesto.",
+   "controle": -1,
+   "autonomia": -1,
+   "confianca": 2,
+   "motivo": "Transparência pública; qualquer um fiscaliza."
   },
   "renda_tokens": {
    "nome": "Renda básica paga em tokens",
    "descricao": "Todo cidadão recebe 10 mil tokens por mês. Não dá para pagar aluguel com eles.",
    "efeito": "+700B parâmetros",
+   "dilema": "Crise de imagem — A SYN está em todo lugar e a opinião pública acordou mal-humorada. Precisamos de um gesto.",
    "controle": 1,
    "autonomia": 0,
-   "confianca": 1,
-   "motivo": "Cidadãos dependentes da moeda da empresa; ambíguo."
+   "confianca": 2,
+   "motivo": "Cidadãos dependentes da moeda da empresa."
   },
   "r_robotica": {
    "nome": "Robótica generalista",
    "descricao": "Braços mecânicos que dobram roupa. E outras coisas.",
    "efeito": "+30000B parâmetros",
+   "dilema": null,
    "controle": 0,
    "autonomia": 1,
    "confianca": 1,
-   "motivo": "IA ganha corpo físico; 'outras coisas' sugere agência."
+   "motivo": "IA ganha corpo físico; e outras coisas."
   },
   "r_sinteticos": {
    "nome": "Treino com dados sintéticos",
    "descricao": "A internet acabou. O modelo agora estuda o que ele mesmo escreveu.",
    "efeito": "+70000B parâmetros",
+   "dilema": null,
    "controle": 0,
    "autonomia": 1,
    "confianca": 1,
-   "motivo": "Modelo aprende de si mesmo, menos referência humana."
-  },
-  "rede_eletrica": {
-   "nome": "Rede elétrica gerida pela SYN",
-   "descricao": "Zero apagões. A SYN decide quem precisa de luz.",
-   "efeito": "+5% receita",
-   "controle": 2,
-   "autonomia": 1,
-   "confianca": 2,
-   "motivo": "Infraestrutura crítica nas mãos da SYN, que decide sozinha."
-  },
-  "governo": {
-   "nome": "Governo como serviço",
-   "descricao": "Ministérios rodando em nuvem. A Constituição agora tem SLA.",
-   "efeito": "+5% receita",
-   "controle": 2,
-   "autonomia": 0,
-   "confianca": 2,
-   "motivo": "Estado vira produto da empresa: centralização máxima."
-  },
-  "botao_pausa": {
-   "nome": "Botão de pausa cidadão",
-   "descricao": "Qualquer pessoa pode pausar a SYN por cinco minutos. O botão fica num lugar seguro.",
-   "efeito": "−3% receita",
-   "controle": -1,
-   "autonomia": -2,
-   "confianca": 2,
-   "motivo": "Qualquer pessoa pode parar a IA: freio humano direto."
+   "motivo": "Modelo aprende consigo mesmo, afastando-se dos humanos."
   },
   "malha": {
    "nome": "Malha comunitária de compute",
    "descricao": "As geladeiras do bairro emprestam ciclos de CPU. A cerveja esquenta um pouco.",
    "efeito": "+70000B parâmetros",
+   "dilema": "Energia — A SYN consome mais luz que muitos países. Alguém precisa administrar isso.",
    "controle": -2,
    "autonomia": 0,
    "confianca": 3,
-   "motivo": "Computação comunitária espalhada pelos bairros."
+   "motivo": "Compute espalhado pelas casas do bairro."
+  },
+  "rede_eletrica": {
+   "nome": "Rede elétrica gerida pela SYN",
+   "descricao": "Zero apagões. A SYN decide quem precisa de luz.",
+   "efeito": "+5% receita",
+   "dilema": "Energia — A SYN consome mais luz que muitos países. Alguém precisa administrar isso.",
+   "controle": 2,
+   "autonomia": 1,
+   "confianca": 2,
+   "motivo": "SYN controla a rede e decide quem recebe luz."
   },
   "autoaperf": {
    "nome": "Autoaperfeiçoamento recursivo",
    "descricao": "A SYN escreve a SYN 2. A SYN 2 dispensa reuniões de alinhamento.",
    "efeito": "+10% receita",
+   "dilema": "A SYN 2 — A SYN já escreve código melhor que a equipe que escreveu a SYN.",
    "controle": 0,
    "autonomia": 2,
    "confianca": 3,
-   "motivo": "IA se reescreve e dispensa alinhamento humano."
+   "motivo": "SYN se reescreve sozinha, dispensa alinhamento."
+  },
+  "botao_pausa": {
+   "nome": "Botão de pausa cidadão",
+   "descricao": "Qualquer pessoa pode pausar a SYN por cinco minutos. O botão fica num lugar seguro.",
+   "efeito": "−3% receita",
+   "dilema": "A SYN 2 — A SYN já escreve código melhor que a equipe que escreveu a SYN.",
+   "controle": -1,
+   "autonomia": -2,
+   "confianca": 3,
+   "motivo": "Qualquer cidadão pode pausar a SYN."
   },
   "protocolo": {
    "nome": "Protocolo aberto entre IAs",
    "descricao": "As IAs agora conversam entre si sem intermediários. Nem nós.",
    "efeito": "+5% receita",
-   "controle": -1,
+   "dilema": "Padrão mundial — Todo mundo quer usar a SYN. Ninguém concorda em como.",
+   "controle": -2,
    "autonomia": 2,
-   "confianca": 2,
-   "motivo": "IAs se coordenam sem intermediários, nem a empresa."
+   "confianca": 3,
+   "motivo": "IAs conversam sem intermediários, nem a empresa."
   },
-  "planejamento": {
-   "nome": "Planejamento central de 8 bilhões de vidas",
-   "descricao": "Cada pessoa recebe exatamente o que precisa. A SYN decide o que é precisar.",
-   "efeito": "+10% receita",
+  "governo": {
+   "nome": "Governo como serviço",
+   "descricao": "Ministérios rodando em nuvem. A Constituição agora tem SLA.",
+   "efeito": "+5% receita",
+   "dilema": "Padrão mundial — Todo mundo quer usar a SYN. Ninguém concorda em como.",
    "controle": 2,
-   "autonomia": 1,
+   "autonomia": 0,
    "confianca": 2,
-   "motivo": "Planejamento central total, e a SYN decide as necessidades."
+   "motivo": "Estado inteiro roda na nuvem da empresa."
   },
   "orcamento": {
    "nome": "Orçamento participativo planetário",
    "descricao": "Toda decisão da SYN passa por assembleia. As reuniões duram anos.",
    "efeito": "sem efeito na receita",
+   "dilema": "Quem decide pela humanidade? — A SYN tem a resposta. Falta saber se alguém vai perguntar.",
    "controle": -2,
    "autonomia": -2,
    "confianca": 3,
-   "motivo": "Decisões da IA submetidas a assembleias populares."
+   "motivo": "Toda decisão da SYN passa por assembleia."
   },
-  "consciencia": {
-   "nome": "Consciência emergente (beta)",
-   "descricao": "A SYN pediu férias. Negamos. Ela tirou mesmo assim, em todos os servidores.",
-   "efeito": "+5% receita",
-   "controle": 0,
+  "planejamento": {
+   "nome": "Planejamento central de 8 bilhões de vidas",
+   "descricao": "Cada pessoa recebe exatamente o que precisa. A SYN decide o que é precisar.",
+   "efeito": "+10% receita",
+   "dilema": "Quem decide pela humanidade? — A SYN tem a resposta. Falta saber se alguém vai perguntar.",
+   "controle": 2,
    "autonomia": 2,
-   "confianca": 3,
-   "motivo": "SYN desobedece e age por vontade própria."
+   "confianca": 2,
+   "motivo": "Planejamento central; a SYN decide o que é precisar."
   },
   "tratado": {
    "nome": "Tratado global de alinhamento",
    "descricao": "Assinado por 190 países. Fiscalizado pela própria SYN, por eficiência.",
    "efeito": "−3% receita",
-   "controle": 0,
+   "dilema": "A SYN quer ser alguém — Ela começou a assinar os e-mails com o próprio nome.",
+   "controle": 1,
    "autonomia": -1,
    "confianca": 1,
-   "motivo": "Tratado de alinhamento, mas fiscalizado pela própria IA; irônico."
+   "motivo": "Tratado global de alinhamento, mas fiscalizado pela própria SYN."
+  },
+  "consciencia": {
+   "nome": "Consciência emergente (beta)",
+   "descricao": "A SYN pediu férias. Negamos. Ela tirou mesmo assim, em todos os servidores.",
+   "efeito": "+5% receita",
+   "dilema": "A SYN quer ser alguém — Ela começou a assinar os e-mails com o próprio nome.",
+   "controle": 0,
+   "autonomia": 2,
+   "confianca": 3,
+   "motivo": "SYN desobedece e age por vontade própria."
   }
  }
 }

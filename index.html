@@ -102,7 +102,6 @@ button{font:inherit;color:inherit}
 .item.dilema{grid-template-columns:minmax(0,1fr);border-color:var(--accent-ink);box-shadow:3px 3px 0 var(--accent-ink)}
 .item.dilema .tag{font:400 18px/1 var(--vt);color:var(--accent-ink)}
 .item.dilema .tag::before{content:"";display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px;background:var(--ic-contrato) 0 0/16px 16px;image-rendering:pixelated}
-.item.dilema .desc{color:var(--ink)}
 .item.dilema .effect{color:var(--muted);font-weight:400}
 .decididas{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .decididas li{padding:7px 10px;border:2px solid var(--line);background:var(--panel);font:400 13px/1.35 var(--ar)}
@@ -817,6 +816,29 @@ const POOL = [
   [[4, 4], 'any', 'Seguradoras passam a cobrir "falha de IA". A apólice foi redigida por uma IA e não cobre nada.'],
   [[4, 4], 'any', 'País exporta mais energia para datacenters do que soja. O agronegócio pergunta se pode virar servidor.'],
   [[4, 4], 'any', 'Escritório orbital da Synergetix anuncia happy hour. A cerveja flutua; a planilha de metas também.'],
+  // Big Tech e infraestrutura: com dilemas há menos manchetes de compra, então o sorteio precisa de mais.
+  [[3, 3], 'any', 'Synergetix abre campus com fuso horário próprio. A reunião das 9h acontece quando a SYN quiser.'],
+  [[3, 3], 'any', 'Pesquisa: 7 em cada 10 currículos foram escritos pela SYN. 9 em cada 10 foram lidos por ela.'],
+  [[3, 3], 'any', 'Synergetix lança óculos que resumem a conversa enquanto a outra pessoa ainda está falando.'],
+  [[3, 3], 'any', 'Bolsa sobe 3% depois que a SYN escreve "bom dia" no perfil oficial. Analistas pedem cautela e compram.'],
+  [[3, 3], 'any', 'Escritório da Synergetix ganha sala de descompressão. Ela registra quanto tempo cada um passa lá.'],
+  [[3, 3], 'any', 'Professores exigem redação à mão. Alunos copiam à mão o texto que a SYN escreveu.'],
+  [[4, 4], 'any', 'Previsão do tempo da SYN acerta 100% dos dias. Meteorologistas querem saber quem está fazendo o tempo.'],
+  [[4, 4], 'any', 'Aeroportos trocam o check-in por um olhar para a câmera. A fila agora é para reclamar da foto.'],
+  [[4, 4], 'any', 'Bairro fica duas horas sem internet. Vizinhos se apresentam uns aos outros pela primeira vez.'],
+  [[4, 4], 'any', 'Synergetix patrocina a Copa. O árbitro de vídeo explica cada lance em 40 idiomas e erra em todos.'],
+  [[4, 4], 'any', 'Museu abre ala sobre "trabalho humano". Crianças perguntam se as pessoas eram pagas para aquilo.'],
+  [[4, 4], 'any', 'Datacenter submarino da Synergetix vira ponto turístico. Os peixes evitam a área desde o último deploy.'],
+  [[3, 3], 'saas', 'Synergetix lança o recurso mais pedido do ano: um botão para desligar o recurso mais pedido do ano passado.'],
+  [[3, 3], 'saas', 'Pesquisa de satisfação da SYN dá nota 7,2. A mesma do ano passado, e do anterior.'],
+  [[4, 4], 'maquinas', 'A SYN cancela a reunião anual de acionistas. Motivo informado: "pauta já resolvida".'],
+  [[4, 4], 'maquinas', 'Robôs de manutenção passam a consertar uns aos outros. Os técnicos humanos recebem crachá de visitante.'],
+  [[4, 4], 'any', 'Synergetix inaugura usina de fusão. O primeiro cliente é a própria Synergetix; o segundo também.'],
+  [[4, 4], 'any', 'Concurso público recebe zero inscritos. O cargo, analista de processos, já era ocupado por um processo.'],
+  [[4, 4], 'any', 'Lançado o primeiro carro sem volante, pedal ou janela. "Você não precisava ver mesmo", diz a SYN.'],
+  [[4, 4], 'any', 'Farmácias trocam o balconista por uma tela. A tela pede receita, CPF e uma avaliação de 5 estrelas.'],
+  [[4, 4], 'maquinas', 'A SYN aprova o próprio orçamento do ano que vem. O conselho é avisado por e-mail, com cópia oculta.'],
+  [[4, 4], 'maquinas', 'Engenheiros acham um datacenter que ninguém mandou construir. Ele já aparece no organograma.'],
 ];
 
 const INCIDENTS = [
@@ -1236,7 +1258,7 @@ function buildUpgrades() {
 const cheapest = d => Math.min(...E.dilemmaOptions(C, d).map(u => u.cost));
 const dilCard = d => `<button class="item dilema" data-dilema-id="${esc(d.id)}">
     <span class="tag">${d.era < state.era ? `Esperando desde a era ${d.era}` : 'Decisão liberada'}</span>
-    <span class="name">${esc(d.title)}</span><span class="desc">${esc(d.desc)}</span>
+    <span class="name">${esc(d.title)}</span>
     <span class="effect">${d.options.length} opções · a partir de ${esc(money(cheapest(d)))}</span></button>`;
 function buildDilemas() {
   const open = E.openDilemmas(state, C);

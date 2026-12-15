@@ -119,6 +119,23 @@ Quem tem a autonomia negativa (Solarpunk, Tecnofeudal, SaaS, "Sempre a mais bara
 - **O desligamento ficou 8 min mais lento.** Quem tenta desligar está com autonomia 100, e a SYN gasta o caixa em servidores enquanto o bot junta para o botão. Com 25% do caixa por compra, ficava 95 min, perto do limite de 100 min do teste. Por isso ficou 10%. Que a SYN atrapalhe quem tenta desligá-la é a piada, mas a conta precisa fechar.
 - **Os limites (30, 50, 70) são chute calibrado nos bots.** Na seed 1 a 3 cliques/s, o Só lucro passa de 30 aos 13 min, de 50 aos 24 e de 70 aos 30. Quem deixa tudo esperando passa de 50 aos 50 min.
 
+## Jornal com outros formatos (15/12/2026)
+
+O jornal deixou de ser só manchete de duas frases. Saíram 55 das 168 manchetes sorteadas (33%), as fracas ou repetidas, quase todas de "qualquer mundo" das eras 3 a 5. Entraram 26 classificados e 22 cartas de leitor, que vão no mesmo sorteio com outro rótulo, e 15 erratas. A errata corrige uma manchete do sorteio, sai uma vez só, de 1 a 2 min depois da primeira vez que a manchete saiu, e nunca é sorteada sozinha.
+
+A leitura cega do jornal foi refeita por uma instância nova, sobre os 252 itens. Na primeira leitura, 5 itens novos de quadrante ou de centro foram lidos errado ou como "qualquer"; os textos foram reescritos e a leitura foi refeita do zero.
+
+| Sai em | Lida no mundo certo |
+|---|---|
+| Um quadrante (74, com classificados, cartas e erratas) | 74, todos |
+| Centro (19) | 18; "Macrohard lança concorrente da SYN por R$ 19,89" foi lida como "qualquer" |
+| Qualquer mundo (83) | 65 como "qualquer"; 8 como Tecnofeudal, 6 como Máquinas, 3 como centro, 1 como Solarpunk |
+| Depois de uma compra (64) | 48 lidas como pista de um mundo |
+
+Os 19 classificados e cartas de quadrante foram todos lidos no quadrante certo, o Solarpunk incluso. Mesmo padrão de antes: o ruído de "qualquer mundo" puxa para Tecnofeudal e Máquinas.
+
+**Bots** (com a SYN agindo sozinha, main → esta mudança). Os finais não saíram do ruído: o sorteio muda, e com ele a ordem dos números aleatórios. "Lê cartas e jornal → SaaS" segue em SaaS 6 de 10; "Lê o jornal sem esperar", 2 (antes 4); "Repercussão marcada → SaaS", 9 (antes 10); "Sempre a 1ª opção", Máquinas 6 e Deriva 4 (antes 8 e 2); "Deixa tudo esperando", Máquinas 10 (antes 8). Com o sorteio menor, as reprises subiram 2 a 4 pontos em todos os bots. Quem compra tudo fica em 11 a 12%, perto do limite de 12% do teste; por isso entraram mais itens da era 4, a mais longa.
+
 ## O que as leituras de 14/12/2026 mostraram (antes dos dilemas)
 
 Foram três leituras, cada uma por uma instância nova:

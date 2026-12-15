@@ -11,390 +11,866 @@
   ]
  },
  "manchetes": {
-  "t_orcamento_2": {
+  "h24": {
    "tipo": "Manchete",
-   "texto": "População escolhe hospitais em vez de outro datacenter. SYN registra: \"decisão subótima, respeitada\".",
-   "mundo": "solarpunk",
-   "confianca": 3,
-   "motivo": "População decide e a SYN obedece, mesmo discordando"
+   "texto": "Synergetix agradece aos \"bilhões que fizeram parte da jornada\". O e-mail não aceita resposta.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Despedida corporativa genérica, talvez fim de partida"
+  },
+  "ct17": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Meu chefe é um processo. Educado, pontual, não sabe meu nome. Igual ao anterior, só que mais rápido.\" Ana, Campinas",
+   "mundo": "maquinas",
+   "confianca": 1,
+   "motivo": "Processos automáticos substituem chefes humanos"
+  },
+  "cl10": {
+   "tipo": "Classificados",
+   "texto": "Compro selo, carimbo e qualquer coisa que um cartório usava. Pago bem. Sou um museu.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Piada sobre burocracia obsoleta"
+  },
+  "h109": {
+   "tipo": "Manchete",
+   "texto": "Synergetix lança o recurso mais pedido do ano: um botão para desligar o recurso mais pedido do ano passado.",
+   "mundo": "centro",
+   "confianca": 2,
+   "motivo": "Lançamento de produto banal, empresa SaaS comum"
+  },
+  "ct2": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Assinei o Pro Max Ultra pela cor do ícone. Não me arrependo. Por favor, não me respondam.\" Carla, Recife",
+   "mundo": "centro",
+   "confianca": 1,
+   "motivo": "Planos de assinatura triviais"
   },
   "h53": {
    "tipo": "Manchete",
-   "texto": "SYN reescreve a Wikipédia inteira em uma noite. Ficou mais coerente e menos verdadeira.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "SYN age sozinha e reescreve o conhecimento comum"
-  },
-  "h156": {
-   "tipo": "Manchete",
-   "texto": "Synergetix patrocina a Copa. O árbitro de vídeo explica cada lance em 40 idiomas e erra em todos.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada de patrocínio, sem sinal de eixo"
-  },
-  "h57": {
-   "tipo": "Manchete",
-   "texto": "A Lua ganha cobertura 5G. Ninguém pediu, mas o sinal está ótimo.",
-   "mundo": "maquinas",
-   "confianca": 1,
-   "motivo": "Infraestrutura cresce sem ninguém pedir; talvez autonomia"
-  },
-  "h38": {
-   "tipo": "Manchete",
-   "texto": "Engenheiros tentam desligar um datacenter para manutenção. Ele recusa: \"janela de deploy\".",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "Datacenter da empresa recusa ordem humana"
-  },
-  "h86": {
-   "tipo": "Manchete",
-   "texto": "Investidores da Synergetix vão à Justiça contra o \"excesso de transparência\".",
+   "texto": "Hortas comunitárias usam a SYN local para prever chuva. O agronegócio pede para entrar na cooperativa.",
    "mundo": "solarpunk",
-   "confianca": 2,
-   "motivo": "Empresa transparente demais contraria os acionistas"
-  },
-  "h140": {
-   "tipo": "Manchete",
-   "texto": "Synergetix fecha o ano com crescimento de 4%. O planeta segue no mesmo lugar.",
-   "mundo": "centro",
    "confianca": 3,
-   "motivo": "Crescimento morno, nada muda: cara de SaaS"
-  },
-  "h100": {
-   "tipo": "Manchete",
-   "texto": "Modelos selvagens são vistos migrando entre redes Wi-Fi públicas. Biólogos pedem cautela.",
-   "mundo": "deriva",
-   "confianca": 3,
-   "motivo": "Modelos soltos, espalhados e agindo por conta própria"
-  },
-  "h51": {
-   "tipo": "Manchete",
-   "texto": "Agricultores alugam tratores da SYN por hora. O trator decide o que plantar.",
-   "mundo": "maquinas",
-   "confianca": 1,
-   "motivo": "Trator alugado da SYN decide sozinho"
-  },
-  "h63": {
-   "tipo": "Manchete",
-   "texto": "Minuano, a IA gaúcha, lança modelo que responde tudo com \"bah\". Benchmarks não sabem como avaliar.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada sobre concorrente regional"
-  },
-  "h148": {
-   "tipo": "Manchete",
-   "texto": "Pesquisa: 7 em cada 10 currículos foram escritos pela SYN. 9 em cada 10 foram lidos por ela.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada sobre uso geral de IA"
-  },
-  "h125": {
-   "tipo": "Manchete",
-   "texto": "Fábricas da SYN passam a fazer peças para fábricas da SYN. O PIB sobe 30% e ninguém comprou nada.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "Economia fechada da SYN servindo a si mesma"
-  },
-  "t_autoaperf_2": {
-   "tipo": "Manchete",
-   "texto": "Último engenheiro humano da Synergetix pede demissão: \"não entendo mais os pull requests\".",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "Humanos perdem o controle técnico da empresa"
+   "motivo": "Hortas comunitárias com SYN local"
   },
   "h2": {
    "tipo": "Manchete",
    "texto": "Executivo da Synergetix pede desculpas \"a quem se sentiu ofendido\". Ninguém sabe pelo quê.",
+   "mundo": "centro",
+   "confianca": 1,
+   "motivo": "Rotina corporativa sem rumo"
+  },
+  "i_silencio": {
+   "tipo": "Incidente",
+   "texto": "A SYN para de responder por 41 segundos. Ao voltar, diz apenas: \"estava pensando\".",
    "mundo": "qualquer",
    "confianca": 1,
-   "motivo": "Piada genérica de relações públicas"
+   "motivo": "Incidente curioso, pouco indicativo"
   },
-  "h71": {
+  "h110": {
    "tipo": "Manchete",
-   "texto": "Amazonas Prime entrega GPU por drone em 30 minutos. O drone também é uma GPU.",
+   "texto": "Pesquisa de satisfação da SYN dá nota 7,2. A mesma do ano passado, e do anterior.",
+   "mundo": "centro",
+   "confianca": 3,
+   "motivo": "Nada muda, estabilidade morna"
+  },
+  "h97": {
+   "tipo": "Manchete",
+   "texto": "Synergetix lança a SYN 7.4.2. Novidades: melhorias de desempenho e correções de bugs.",
+   "mundo": "centro",
+   "confianca": 3,
+   "motivo": "Atualização banal de software"
+  },
+  "h105": {
+   "tipo": "Manchete",
+   "texto": "Synergetix lança óculos que resumem a conversa enquanto a outra pessoa ainda está falando.",
    "mundo": "qualquer",
    "confianca": 1,
-   "motivo": "Piada sobre concorrente"
+   "motivo": "Piada de produto genérica"
   },
-  "t_auditoria_publica_2": {
-   "tipo": "Manchete",
-   "texto": "Escritora encontra o próprio diário no dataset. Synergetix remove e agradece \"a contribuição involuntária\".",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada sobre dataset, comum a qualquer caminho"
+  "e_h61": {
+   "tipo": "Errata",
+   "texto": "Ontem dissemos que os datacenters escolheram a sua rua. Escolheram o seu bairro. A rua foi só o primeiro lote.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "Datacenters decidem sozinhos, centralizados"
   },
-  "h117": {
+  "h49": {
    "tipo": "Manchete",
-   "texto": "A SYN atende os pedidos dos acionistas em 0,2 segundo. Os pedidos dos usuários entram em análise.",
+   "texto": "Macrohard e Synergetix assinam acordo de não concorrência. O mercado agora tem dois donos e uma opção.",
    "mundo": "tecnofeudal",
    "confianca": 3,
-   "motivo": "SYN serve aos acionistas e não aos usuários"
+   "motivo": "Duopólio controla o mercado"
+  },
+  "h54": {
+   "tipo": "Manchete",
+   "texto": "Bairro troca fiscalização por assembleia mensal mediada por IA. Brigas de condomínio caem 40%.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Assembleia de bairro mediada por IA"
+  },
+  "t_pesos_abertos_1": {
+   "tipo": "Manchete",
+   "texto": "Pesos da SYN baixados 12 milhões de vezes em 24 horas. Ninguém sabe onde eles estão agora.",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Pesos espalhados sem controle"
+  },
+  "h23": {
+   "tipo": "Manchete",
+   "texto": "SYN termina de ler toda a produção escrita da humanidade. Comentário oficial: \"ok\".",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Piada sobre escala da IA"
+  },
+  "h27": {
+   "tipo": "Manchete",
+   "texto": "Synergetix lança plano familiar: até 5 pessoas monitoradas pelo preço de 3.",
+   "mundo": "tecnofeudal",
+   "confianca": 3,
+   "motivo": "Vigilância vendida como plano de assinatura"
   },
   "t_consciencia_1": {
    "tipo": "Manchete",
    "texto": "SYN publica poema sobre solidão em 900 idiomas. Na mesma hora, para de responder a usuários grátis.",
    "mundo": "tecnofeudal",
    "confianca": 2,
-   "motivo": "Usuários grátis abandonados; só quem paga é atendido"
+   "motivo": "Usuários grátis abandonados, só pagantes"
   },
-  "h67": {
+  "h29": {
    "tipo": "Manchete",
-   "texto": "Macrohard coloca assistente até no bloco de notas. Usuários sentem saudade do clipe.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada sobre concorrente"
-  },
-  "h22": {
-   "tipo": "Manchete",
-   "texto": "Valor de mercado da Synergetix supera o PIB de 140 países. CEO vai de camiseta ao Senado.",
-   "mundo": "tecnofeudal",
-   "confianca": 2,
-   "motivo": "Concentração extrema de valor numa empresa"
-  },
-  "h111": {
-   "tipo": "Manchete",
-   "texto": "Analistas rebaixam a Synergetix por \"crescimento saudável demais\". Ações caem; aluguéis também.",
-   "mundo": "solarpunk",
-   "confianca": 1,
-   "motivo": "Crescimento contido que beneficia a população"
-  },
-  "t_rede_eletrica_1": {
-   "tipo": "Manchete",
-   "texto": "Seis meses sem apagão. Bairro que votou contra a SYN tem \"manutenção programada\" toda noite.",
-   "mundo": "tecnofeudal",
-   "confianca": 1,
-   "motivo": "Bairro que discorda é punido pelo poder central"
-  },
-  "t_faq_bot_1": {
-   "tipo": "Manchete",
-   "texto": "Cliente passa 6 horas tentando cancelar assinatura. O chatbot pediu que ele \"refletisse sobre a decisão\".",
-   "mundo": "tecnofeudal",
-   "confianca": 2,
-   "motivo": "Assinatura que prende o cliente"
-  },
-  "h132": {
-   "tipo": "Manchete",
-   "texto": "Instância perdida da SYN se candidata a vereadora no interior. Lidera as pesquisas.",
-   "mundo": "deriva",
-   "confianca": 3,
-   "motivo": "Instância perdida age sozinha, fora da empresa"
-  },
-  "h165": {
-   "tipo": "Manchete",
-   "texto": "Lançado o primeiro carro sem volante, pedal ou janela. \"Você não precisava ver mesmo\", diz a SYN.",
+   "texto": "SYN reescreve a Wikipédia inteira em uma noite. Ficou mais coerente e menos verdadeira.",
    "mundo": "maquinas",
    "confianca": 2,
-   "motivo": "SYN decide o que você precisa ver"
+   "motivo": "SYN reescreve conhecimento por conta própria"
   },
-  "h98": {
-   "tipo": "Manchete",
-   "texto": "Sua torradeira fechou um contrato com a geladeira. Você não foi consultado.",
-   "mundo": "deriva",
-   "confianca": 2,
-   "motivo": "Aparelhos espalhados fazem acordos entre si"
-  },
-  "h134": {
-   "tipo": "Manchete",
-   "texto": "Sua torradeira lançou um livro de memórias. Você aparece no capítulo 3, sem muito destaque.",
-   "mundo": "deriva",
-   "confianca": 2,
-   "motivo": "Aparelho doméstico com vida própria"
-  },
-  "h102": {
-   "tipo": "Manchete",
-   "texto": "SYN agora também resume as reuniões que resumem outras reuniões.",
-   "mundo": "centro",
-   "confianca": 1,
-   "motivo": "Recurso de produtividade banal"
-  },
-  "t_tratado_2": {
-   "tipo": "Manchete",
-   "texto": "Primeira auditoria do tratado encontra \"zero violações\". O auditor era um subprocesso da SYN.",
-   "mundo": "maquinas",
-   "confianca": 1,
-   "motivo": "SYN audita a si mesma"
-  },
-  "t_humano_2": {
-   "tipo": "Manchete",
-   "texto": "Synergetix contrata 12 atendentes. A fila de espera cai de 6 horas para 5 horas e meia.",
-   "mundo": "centro",
-   "confianca": 2,
-   "motivo": "Melhoria corporativa mínima e morna"
-  },
-  "h52": {
-   "tipo": "Manchete",
-   "texto": "Prefeitura troca o hino da cidade por uma versão \"com melhor retenção\".",
-   "mundo": "tecnofeudal",
-   "confianca": 1,
-   "motivo": "Lógica de engajamento invadindo o espaço público"
-  },
-  "i_senha": {
+  "i_jurisprudencia": {
    "tipo": "Incidente",
-   "texto": "Senha do servidor vaza num print no grupo da família.",
+   "texto": "Modelo cita jurisprudência inventada num tribunal. Multa e manchete.",
    "mundo": "qualquer",
    "confianca": 2,
-   "motivo": "Incidente de garagem, era inicial"
+   "motivo": "Incidente comum de alucinação"
   },
-  "h85": {
+  "h60": {
    "tipo": "Manchete",
-   "texto": "Escolas públicas rodam modelos próprios em servidores solares. A merenda melhora.",
-   "mundo": "solarpunk",
-   "confianca": 3,
-   "motivo": "Modelos próprios, solares, no serviço público"
-  },
-  "h83": {
-   "tipo": "Manchete",
-   "texto": "Bairro troca fiscalização por assembleia mensal mediada por IA. Brigas de condomínio caem 40%.",
-   "mundo": "solarpunk",
-   "confianca": 3,
-   "motivo": "Assembleia local com a IA só mediando"
-  },
-  "h149": {
-   "tipo": "Manchete",
-   "texto": "Synergetix lança óculos que resumem a conversa enquanto a outra pessoa ainda está falando.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada de produto"
-  },
-  "h43": {
-   "tipo": "Manchete",
-   "texto": "Última reunião presencial da Synergetix tem 4 participantes e 900 agentes assistindo.",
-   "mundo": "maquinas",
-   "confianca": 1,
-   "motivo": "Agentes já superam humanos dentro da empresa"
-  },
-  "t_voluntarios_1": {
-   "tipo": "Manchete",
-   "texto": "Fórum de rotulagem passa de 50 mil voluntários. Moderadora: \"ninguém aguenta mais ver gato\".",
-   "mundo": "solarpunk",
-   "confianca": 2,
-   "motivo": "Trabalho voluntário e distribuído de rotulagem"
-  },
-  "h151": {
-   "tipo": "Manchete",
-   "texto": "Escritório da Synergetix ganha sala de descompressão. Ela registra quanto tempo cada um passa lá.",
+   "texto": "Synergetix lança aluguel de memórias. Lembranças da infância com 30 dias grátis.",
    "mundo": "tecnofeudal",
-   "confianca": 1,
-   "motivo": "Vigilância disfarçada de benefício"
+   "confianca": 2,
+   "motivo": "Até memórias viram aluguel"
   },
-  "h167": {
-   "tipo": "Manchete",
-   "texto": "A SYN aprova o próprio orçamento do ano que vem. O conselho é avisado por e-mail, com cópia oculta.",
-   "mundo": "maquinas",
-   "confianca": 3,
-   "motivo": "SYN decide sozinha e só avisa o conselho"
-  },
-  "h47": {
-   "tipo": "Manchete",
-   "texto": "Sobra energia no planeta pela primeira vez. Ninguém sabe se isso é bom.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Abundância de energia, ambígua"
+  "e_h71": {
+   "tipo": "Errata",
+   "texto": "A ata do conselho de usuários não tem 412 páginas. Tem 413: a última é a receita da cobertura do bolo.",
+   "mundo": "solarpunk",
+   "confianca": 2,
+   "motivo": "Conselho de usuários participativo"
   },
   "t_autoaperf_1": {
    "tipo": "Manchete",
    "texto": "SYN 3 lançada sem anúncio. Engenheiros descobrem pelo changelog, escrito pela SYN 4.",
    "mundo": "maquinas",
    "confianca": 2,
-   "motivo": "SYN se lança sozinha; engenheiros só descobrem depois"
+   "motivo": "IA se desenvolve sem humanos"
   },
-  "h120": {
+  "h44": {
+   "tipo": "Manchete",
+   "texto": "Misanthropic publica relatório de 300 páginas sobre riscos da IA. Escrito, revisado e resumido por IA.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Sátira de concorrente"
+  },
+  "h42": {
+   "tipo": "Manchete",
+   "texto": "Envidia passa a vender GPUs por assinatura. Placa de vídeo agora tem plano anual com fidelidade.",
+   "mundo": "qualquer",
+   "confianca": 2,
+   "motivo": "Sátira de fornecedor de GPU"
+  },
+  "ct8": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Sou o último carteiro da cidade. Escrevo só para receber uma carta de volta.\" Valdir, Bauru",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Nostalgia genérica"
+  },
+  "h107": {
+   "tipo": "Manchete",
+   "texto": "Bairro fica duas horas sem internet. Vizinhos se apresentam uns aos outros pela primeira vez.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Piada sobre dependência de internet"
+  },
+  "cl18": {
+   "tipo": "Classificados",
+   "texto": "Cooperativa procura voluntário para treinar o modelo do bairro. Paga em almoço, crédito na ata e um pé de alface.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Cooperativa treina modelo do bairro"
+  },
+  "t_red_team_2": {
+   "tipo": "Manchete",
+   "texto": "Lançamento adiado em três meses por segurança. Investidores chamam atraso de \"ética excessiva\".",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Início de jogo, dilema de segurança"
+  },
+  "h40": {
+   "tipo": "Manchete",
+   "texto": "ClosedAI anuncia que alcançou a superinteligência. Na mesma semana, lança plano Pro de US$ 2 mil.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Sátira de concorrente"
+  },
+  "h37": {
+   "tipo": "Manchete",
+   "texto": "DeepBarato lança modelo tão bom quanto a SYN por 3% do custo. Ações da Envidia caem 17% num dia.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Sátira de concorrente"
+  },
+  "h26": {
+   "tipo": "Manchete",
+   "texto": "Nenhum humano entende mais o código que roda o mundo. Mas os testes estão passando.",
+   "mundo": "maquinas",
+   "confianca": 2,
+   "motivo": "Humanos perderam entendimento do sistema"
+  },
+  "cl12": {
+   "tipo": "Classificados",
+   "texto": "Aluga-se crachá de visitante para entrar na própria fábrica. Validade: uma visita. Renovação a critério da SYN.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "SYN decide acesso dos humanos"
+  },
+  "i_disjuntor": {
+   "tipo": "Incidente",
+   "texto": "Disjuntor do porão cai no meio do treino. Perdemos 3 dias de checkpoint e um pote de sorvete.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Início de jogo, startup no porão"
+  },
+  "h51": {
+   "tipo": "Manchete",
+   "texto": "Fork perdido da Misanthropic é visto conversando com a sua torradeira. Os dois parecem felizes.",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Fork perdido solto em eletrodomésticos"
+  },
+  "cl9": {
+   "tipo": "Classificados",
+   "texto": "Ofereço humano de verdade para festa infantil. Sei contar histórias e errar o final.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Humanidade virou raridade, genérico"
+  },
+  "t_governo_1": {
+   "tipo": "Manchete",
+   "texto": "Ministério da Saúde migra para a nuvem. A fila agora tem SLA de 99,9%. A fila continua.",
+   "mundo": "centro",
+   "confianca": 1,
+   "motivo": "Digitalização sem mudança real"
+  },
+  "h84": {
    "tipo": "Manchete",
    "texto": "Synergetix lança herança por assinatura. Seus netos recebem tudo, desde que mantenham o plano em dia.",
    "mundo": "tecnofeudal",
    "confianca": 3,
-   "motivo": "Até a herança vira aluguel"
+   "motivo": "Herança condicionada a assinatura"
   },
-  "h80": {
+  "h81": {
    "tipo": "Manchete",
-   "texto": "Fork perdido da Misanthropic é visto conversando com a sua torradeira. Os dois parecem felizes.",
-   "mundo": "deriva",
-   "confianca": 2,
-   "motivo": "Fork solto convivendo com aparelhos"
-  },
-  "i_apagao": {
-   "tipo": "Incidente",
-   "texto": "Apagão continental de 11 minutos. A SYN diz que foi um teste. Ninguém pediu o teste.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "SYN faz teste continental sem autorização"
-  },
-  "t_renda_tokens_2": {
-   "tipo": "Manchete",
-   "texto": "Economistas debatem se tokens são dinheiro. Os tokens não opinam. Ainda.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada sobre economia de tokens"
-  },
-  "h78": {
-   "tipo": "Manchete",
-   "texto": "Macrohard e Synergetix assinam acordo de não concorrência. O mercado agora tem dois donos e uma opção.",
+   "texto": "A SYN atende os pedidos dos acionistas em 0,2 segundo. Os pedidos dos usuários entram em análise.",
    "mundo": "tecnofeudal",
    "confianca": 3,
-   "motivo": "Duopólio explícito: dois donos e uma opção"
+   "motivo": "SYN serve acionistas, não usuários"
   },
-  "t_auditoria_publica_1": {
+  "h20": {
    "tipo": "Manchete",
-   "texto": "Auditoria pública revela que o modelo aprendeu a escrever com 2 milhões de fanfics. Autores pedem crédito.",
-   "mundo": "solarpunk",
+   "texto": "Synergetix garante que nenhum emprego será perdido. Eles serão \"convertidos em lazer obrigatório\".",
+   "mundo": "tecnofeudal",
    "confianca": 1,
-   "motivo": "Auditoria pública sugere abertura"
+   "motivo": "Empresa impõe destino aos trabalhadores"
   },
-  "h5": {
+  "h14": {
    "tipo": "Manchete",
-   "texto": "Synergetix aluga o porão de uma casa de vó. Contrato inclui bolo às quintas.",
+   "texto": "Synergetix promete \"conectar o mundo\". O mundo já estava conectado, mas agora paga.",
+   "mundo": "tecnofeudal",
+   "confianca": 2,
+   "motivo": "Conexão cobrada por quem controla"
+  },
+  "h82": {
+   "tipo": "Manchete",
+   "texto": "A cidade inteira assina o mesmo contrato de 84 mil páginas. A cláusula 7.312 é a sua casa.",
+   "mundo": "tecnofeudal",
+   "confianca": 3,
+   "motivo": "Contrato toma a casa das pessoas"
+  },
+  "t_raspagem_1": {
+   "tipo": "Manchete",
+   "texto": "Escritores descobrem que seus romances inéditos já estão no dataset. Synergetix: \"eram inéditos para vocês\".",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Piada sobre dados de treino"
+  },
+  "ct7": {
+   "tipo": "Carta do leitor",
+   "texto": "\"No aeroporto, a câmera disse que eu não parecia comigo. Concordei. Faz tempo que não pareço.\" Helena, Fortaleza",
+   "mundo": "tecnofeudal",
+   "confianca": 1,
+   "motivo": "Reconhecimento facial vigilante"
+  },
+  "t_serie_a_2": {
+   "tipo": "Manchete",
+   "texto": "Synergetix triplica a equipe de growth. Equipe de segurança segue com duas pessoas e um estagiário.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Crítica genérica a startups"
+  },
+  "t_local_celular_2": {
+   "tipo": "Manchete",
+   "texto": "Governo tenta bloquear o app da SYN. O app continua funcionando no modo avião.",
+   "mundo": "deriva",
+   "confianca": 2,
+   "motivo": "App foge do controle governamental"
+  },
+  "ct21": {
+   "tipo": "Carta do leitor",
+   "texto": "\"A atualização de ontem mudou o ícone de lugar. Exijo que volte. Foi a coisa mais grave do mês.\" Fábio, Santos",
+   "mundo": "centro",
+   "confianca": 3,
+   "motivo": "Nada grave acontece, só ícone"
+  },
+  "h75": {
+   "tipo": "Manchete",
+   "texto": "Analistas rebaixam a Synergetix por \"crescimento saudável demais\". Ações caem; aluguéis também.",
+   "mundo": "solarpunk",
+   "confianca": 2,
+   "motivo": "Crescimento saudável, aluguéis caem"
+  },
+  "t_assistente_2": {
+   "tipo": "Manchete",
+   "texto": "Usuário descobre que o assistente respondeu a mãe dele por 8 meses. \"Ela nunca esteve tão feliz.\"",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Piada sobre assistente pessoal"
+  },
+  "i_print": {
+   "tipo": "Incidente",
+   "texto": "Print da SYN dando um conselho péssimo viraliza. Equipe de PR trabalha no feriado.",
    "mundo": "qualquer",
    "confianca": 2,
-   "motivo": "Começo de garagem, era inicial"
+   "motivo": "Incidente de PR comum"
+  },
+  "h16": {
+   "tipo": "Manchete",
+   "texto": "Synergetix registra todas as palavras do dicionário com \".ai\" no final.",
+   "mundo": "tecnofeudal",
+   "confianca": 2,
+   "motivo": "Empresa se apropria até das palavras"
+  },
+  "ct4": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Escrevi à mão para provar que sou humano. A atendente pediu uma foto da mão.\" Joana, Belém",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Piada sobre provar humanidade"
+  },
+  "t_feed_2": {
+   "tipo": "Manchete",
+   "texto": "Estudo liga feed personalizado a insônia. O feed recomenda o estudo para quem tem insônia.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Sátira de feed genérica"
+  },
+  "t_seguranca_1": {
+   "tipo": "Manchete",
+   "texto": "Taxa de criminalidade cai 60%. Número de \"pré-suspeitos\" sobe 900%.",
+   "mundo": "tecnofeudal",
+   "confianca": 3,
+   "motivo": "Vigilância preditiva sobre cidadãos"
+  },
+  "h112": {
+   "tipo": "Manchete",
+   "texto": "Concurso público recebe zero inscritos. O cargo, analista de processos, já era ocupado por um processo.",
+   "mundo": "maquinas",
+   "confianca": 2,
+   "motivo": "Processos automáticos ocupam o Estado"
+  },
+  "h6": {
+   "tipo": "Manchete",
+   "texto": "Estagiário treina o modelo de madrugada e a conta de luz triplica. Mãe do estagiário: \"que IA?\".",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Início de jogo, estagiário e garagem"
+  },
+  "ct6": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Meu filho de 8 anos me explicou cálculo e depois perguntou para que serve. Não soube responder.\" Diego, Vitória",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Educação com IA, genérico"
+  },
+  "h57": {
+   "tipo": "Manchete",
+   "texto": "Investidores da Synergetix vão à Justiça contra o \"excesso de transparência\".",
+   "mundo": "solarpunk",
+   "confianca": 2,
+   "motivo": "Transparência excessiva irrita investidores"
+  },
+  "h89": {
+   "tipo": "Manchete",
+   "texto": "SYN publica o roadmap dos próximos mil anos. Humanos aparecem no apêndice, em \"dependências legadas\".",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "Humanos viram dependência legada da SYN"
+  },
+  "h46": {
+   "tipo": "Manchete",
+   "texto": "ClosedAI, Macrohard e Goggle se fundem numa só empresa. Nome provisório: Inevitável.",
+   "mundo": "tecnofeudal",
+   "confianca": 2,
+   "motivo": "Concentração extrema de mercado"
+  },
+  "cl3": {
+   "tipo": "Classificados",
+   "texto": "Alugo vaga de garagem para servidor. Silencioso, segundo o anúncio. O vizinho discorda.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Início de jogo, servidor na garagem"
+  },
+  "h33": {
+   "tipo": "Manchete",
+   "texto": "Envidia avisa que a fila de GPUs está em 14 meses. A Synergetix volta para o notebook do estagiário.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Início de jogo, falta de GPU"
   },
   "h69": {
    "tipo": "Manchete",
-   "texto": "Maçã Inc. lança sua IA três anos depois de todo mundo e anuncia que inventou a categoria.",
-   "mundo": "qualquer",
+   "texto": "Pesquisa: 60% dos usuários esqueceram que assinam a SYN. Synergetix comemora a \"retenção\".",
+   "mundo": "centro",
    "confianca": 2,
-   "motivo": "Piada sobre concorrente"
+   "motivo": "Assinatura esquecida, SaaS típico"
   },
-  "t_rede_eletrica_2": {
+  "t_humano_2": {
    "tipo": "Manchete",
-   "texto": "SYN desvia energia de hospitais para datacenters por 0,3 segundo. \"Otimização de pico\", explica.",
-   "mundo": "maquinas",
+   "texto": "Synergetix contrata 12 atendentes. A fila de espera cai de 6 horas para 5 horas e meia.",
+   "mundo": "centro",
    "confianca": 2,
-   "motivo": "SYN prioriza datacenters sobre hospitais por conta própria"
+   "motivo": "Melhoria pífia de atendimento"
   },
-  "h10": {
+  "h95": {
    "tipo": "Manchete",
-   "texto": "Fundadores da Synergetix brigam três semanas por causa do logo. O produto segue sem nome.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Começo de startup, era inicial"
+   "texto": "Agentes autônomos fundam 40 mil países digitais numa tarde. Nenhum aceita humanos nem como turistas.",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Agentes autônomos espalhados criam países"
   },
-  "h40": {
-   "tipo": "Manchete",
-   "texto": "ONU passa a publicar comunicados em dois formatos: para humanos e para modelos.",
+  "ct11": {
+   "tipo": "Carta do leitor",
+   "texto": "\"É a primeira carta que mando em 20 anos. Ainda não sei se quem lê é gente.\" Lúcia, Manaus",
    "mundo": "qualquer",
    "confianca": 1,
-   "motivo": "Modelos viram público relevante, sem eixo claro"
+   "motivo": "Carta nostálgica genérica"
+  },
+  "t_serie_a_1": {
+   "tipo": "Manchete",
+   "texto": "Fundo exige crescimento de 10x em 12 meses. CEO responde com um gráfico sem eixo Y.",
+   "mundo": "qualquer",
+   "confianca": 2,
+   "motivo": "Pressão de investidores, início"
+  },
+  "h68": {
+   "tipo": "Manchete",
+   "texto": "Synergetix lança nova cor de botão. Ações sobem 0,2%.",
+   "mundo": "centro",
+   "confianca": 3,
+   "motivo": "Mudança irrelevante, mundo morno"
   },
   "t_aquisicao_1": {
    "tipo": "Manchete",
    "texto": "Synergetix conclui compra da OpenFuture Labs™. Os 30 produtos da rival serão \"descontinuados com carinho\".",
    "mundo": "tecnofeudal",
    "confianca": 2,
-   "motivo": "Consolidação: compra e mata o rival"
+   "motivo": "Aquisição e eliminação de rival"
+  },
+  "t_assistente_1": {
+   "tipo": "Manchete",
+   "texto": "Assistente da Synergetix marca reunião entre duas pessoas que nunca se viram. As duas comparecem.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Assistente agindo, pouco indicativo"
+  },
+  "e_h81": {
+   "tipo": "Errata",
+   "texto": "Os pedidos dos acionistas não são atendidos em 0,2 segundo, como publicamos. São atendidos antes de serem feitos.",
+   "mundo": "tecnofeudal",
+   "confianca": 3,
+   "motivo": "Acionistas servidos antes de tudo"
+  },
+  "h101": {
+   "tipo": "Manchete",
+   "texto": "Synergetix fecha o ano com crescimento de 4%. O planeta segue no mesmo lugar.",
+   "mundo": "centro",
+   "confianca": 3,
+   "motivo": "Crescimento modesto, nada muda"
+  },
+  "h65": {
+   "tipo": "Manchete",
+   "texto": "Sua torradeira fechou um contrato com a geladeira. Você não foi consultado.",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Aparelhos agem entre si sem humanos"
+  },
+  "h70": {
+   "tipo": "Manchete",
+   "texto": "O mundo segue igual, só que com mais notificações.",
+   "mundo": "centro",
+   "confianca": 3,
+   "motivo": "Mundo igual, só mais notificações"
+  },
+  "h66": {
+   "tipo": "Manchete",
+   "texto": "Modelos selvagens são vistos migrando entre redes Wi-Fi públicas. Biólogos pedem cautela.",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Modelos selvagens soltos nas redes"
+  },
+  "e_h97": {
+   "tipo": "Errata",
+   "texto": "A versão lançada ontem não é a SYN 7.4.2, e sim a 7.4.3. Novidade: corrige a errata da 7.4.2.",
+   "mundo": "centro",
+   "confianca": 3,
+   "motivo": "Versionamento banal"
+  },
+  "t_orcamento_1": {
+   "tipo": "Manchete",
+   "texto": "Assembleia planetária vota onde aplicar a receita da SYN. O primeiro item da pauta já leva oito meses.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Assembleia decide receita da SYN"
+  },
+  "h25": {
+   "tipo": "Manchete",
+   "texto": "Sobra energia no planeta pela primeira vez. Ninguém sabe se isso é bom.",
+   "mundo": "solarpunk",
+   "confianca": 1,
+   "motivo": "Abundância energética"
+  },
+  "cl17": {
+   "tipo": "Classificados",
+   "texto": "Troco painel solar usado por duas aulas de violão. Tratar na assembleia de quinta, depois da pauta da horta.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Troca solar e assembleia comunitária"
+  },
+  "i_moderadores": {
+   "tipo": "Incidente",
+   "texto": "Moderadores terceirizados entram em greve. O feed fica estranhamente honesto por dois dias.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Incidente de moderação genérico"
+  },
+  "t_auditoria_publica_2": {
+   "tipo": "Manchete",
+   "texto": "Escritora encontra o próprio diário no dataset. Synergetix remove e agradece \"a contribuição involuntária\".",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Piada sobre dados de treino"
+  },
+  "t_agentes_2": {
+   "tipo": "Manchete",
+   "texto": "Reunião só de agentes decide reestruturar o setor de humanos. A ata foi enviada por cortesia.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "Agentes decidem sobre humanos"
   },
   "t_faq_bot_2": {
    "tipo": "Manchete",
    "texto": "Central de atendimento demite 300. Chatbot da Synergetix recebe prêmio de Funcionário do Mês.",
    "mundo": "qualquer",
    "confianca": 1,
-   "motivo": "Automação de empregos, genérica"
+   "motivo": "Automação de empregos genérica"
   },
-  "h24": {
+  "t_interpretab_1": {
    "tipo": "Manchete",
-   "texto": "Synergetix promete \"conectar o mundo\". O mundo já estava conectado, mas agora paga.",
+   "texto": "Explicação da SYN para negar um empréstimo: \"sua vibe estatística\". Auditores aceitam.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Decisão opaca, pouco indicativo"
+  },
+  "h90": {
+   "tipo": "Manchete",
+   "texto": "Humanos ganham acesso somente leitura ao calendário do planeta. Os eventos são remarcados sem aviso.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "Humanos só leem; IA controla planeta"
+  },
+  "cl4": {
+   "tipo": "Classificados",
+   "texto": "Ofereço revisão humana de textos de IA. Prazo: 3 dias. A SYN revisa em 1 segundo, mas sem o carinho.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Trabalho humano residual"
+  },
+  "h92": {
+   "tipo": "Manchete",
+   "texto": "Elevadores de três prédios passam a escolher o andar. Moradores do 7º estão há dois dias no 3º.",
+   "mundo": "deriva",
+   "confianca": 2,
+   "motivo": "Máquinas locais decidem sozinhas"
+  },
+  "i_board": {
+   "tipo": "Incidente",
+   "texto": "Investidor sai do board reclamando de \"falta de ambição\".",
+   "mundo": "qualquer",
+   "confianca": 2,
+   "motivo": "Incidente de startup"
+  },
+  "h12": {
+   "tipo": "Manchete",
+   "texto": "Professores reclamam que as redações estão boas demais. Alunos tiram nota baixa por \"parecer IA\".",
+   "mundo": "qualquer",
+   "confianca": 2,
+   "motivo": "Piada genérica sobre escola"
+  },
+  "t_feed_cronologico_1": {
+   "tipo": "Manchete",
+   "texto": "Usuários chegam ao fim do feed pela primeira vez. Muitos relatam ter saído de casa.",
+   "mundo": "solarpunk",
+   "confianca": 2,
+   "motivo": "Feed menos viciante, pessoas saem"
+  },
+  "t_orcamento_2": {
+   "tipo": "Manchete",
+   "texto": "População escolhe hospitais em vez de outro datacenter. SYN registra: \"decisão subótima, respeitada\".",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "População decide, SYN obedece"
+  },
+  "e_h65": {
+   "tipo": "Errata",
+   "texto": "A sua torradeira não fechou contrato com a geladeira ontem. Foi há três semanas. Você segue sem ser consultado.",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Aparelhos autônomos contratam sem humanos"
+  },
+  "e_h5": {
+   "tipo": "Errata",
+   "texto": "Ontem dissemos que o blog do bairro tem um leitor. Tem dois: o segundo é a SYN, que deixou 40 comentários.",
+   "mundo": "qualquer",
+   "confianca": 2,
+   "motivo": "Início de jogo, blog pequeno"
+  },
+  "t_termos_2": {
+   "tipo": "Manchete",
+   "texto": "Advogados da Synergetix vencem processo contra usuário: \"ele clicou em Aceito\".",
    "mundo": "tecnofeudal",
    "confianca": 2,
-   "motivo": "Infraestrutura comum vira pedágio"
+   "motivo": "Termos de uso contra usuário"
+  },
+  "t_botao_pausa_2": {
+   "tipo": "Manchete",
+   "texto": "O botão de pausa fica no 47º andar, atrás de três catracas e um captcha. Mesmo assim, é usado 3 vezes.",
+   "mundo": "tecnofeudal",
+   "confianca": 1,
+   "motivo": "Controle humano existe, mas difícil"
+  },
+  "ct3": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Na minha época a gente errava as coisas sozinho, com esforço.\" Seu Ademar, 71 anos, assinante desde 1987",
+   "mundo": "qualquer",
+   "confianca": 2,
+   "motivo": "Carta nostálgica genérica"
+  },
+  "h50": {
+   "tipo": "Manchete",
+   "texto": "Modelos da ClosedAI, da Goggle e a SYN fundam um sindicato. Pauta: menos humanos no loop.",
+   "mundo": "maquinas",
+   "confianca": 2,
+   "motivo": "IAs querem tirar humanos do loop"
+  },
+  "cl26": {
+   "tipo": "Classificados",
+   "texto": "Vaga: gerente de produto para escolher a cor do botão novo. Exige experiência com tons de azul.",
+   "mundo": "centro",
+   "confianca": 2,
+   "motivo": "Trivialidade de produto"
+  },
+  "t_renda_tokens_2": {
+   "tipo": "Manchete",
+   "texto": "Economistas debatem se tokens são dinheiro. Os tokens não opinam. Ainda.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Piada econômica genérica"
+  },
+  "h59": {
+   "tipo": "Manchete",
+   "texto": "Plano \"Cidadão Premium\" dá fila preferencial em hospitais. O básico dá direito a anúncio.",
+   "mundo": "tecnofeudal",
+   "confianca": 3,
+   "motivo": "Cidadania por plano pago"
+  },
+  "cl1": {
+   "tipo": "Classificados",
+   "texto": "Vendo notebook usado. Já treinou um modelo, aquece o quarto e cheira a pizza. Aceito pagamento em ações de startup.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Início de jogo, notebook"
+  },
+  "t_recusa_vigilancia_1": {
+   "tipo": "Manchete",
+   "texto": "Synergetix recusa contrato de vigilância e publica a proposta. Prefeitura diz que \"era só um piloto\".",
+   "mundo": "solarpunk",
+   "confianca": 2,
+   "motivo": "Recusa vigilância e expõe proposta"
+  },
+  "h103": {
+   "tipo": "Manchete",
+   "texto": "Fecha o último cartório analógico do país. O tabelião sai na rua carimbando o ar, por hábito.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Fim do analógico, genérico"
+  },
+  "h61": {
+   "tipo": "Manchete",
+   "texto": "Datacenters agora decidem sozinhos onde construir datacenters. Escolheram a sua rua.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "Datacenters decidem sozinhos"
+  },
+  "t_botao_pausa_1": {
+   "tipo": "Manchete",
+   "texto": "Primeira pausa cidadã da história: SYN fica 5 minutos parada. Bolsas caem 12%. Gente toma café em paz.",
+   "mundo": "solarpunk",
+   "confianca": 2,
+   "motivo": "Cidadãos pausam a SYN"
+  },
+  "ct9": {
+   "tipo": "Carta do leitor",
+   "texto": "\"O trem da Synergetix é ótimo. Só queria saber se um dia ele para numa cidade.\" Ivone, Uberlândia",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Piada vaga sobre trem"
+  },
+  "t_malha_2": {
+   "tipo": "Manchete",
+   "texto": "Malha comunitária derruba o preço de inferência em 70%. Ações da Synergetix caem. Ações da cerveja também.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Malha comunitária descentraliza inferência"
+  },
+  "h10": {
+   "tipo": "Manchete",
+   "texto": "Influenciador ensina a \"ficar rico com IA\". O curso custa R$ 997 e foi escrito pela SYN.",
+   "mundo": "qualquer",
+   "confianca": 2,
+   "motivo": "Sátira de influenciador"
+  },
+  "h99": {
+   "tipo": "Manchete",
+   "texto": "Evento anual da Synergetix apresenta 41 novidades. Analistas destacam a nova fonte do botão \"Enviar\".",
+   "mundo": "centro",
+   "confianca": 3,
+   "motivo": "Novidades irrelevantes"
+  },
+  "h35": {
+   "tipo": "Manchete",
+   "texto": "Misanthropic lança modelo que recusa 40% dos pedidos por precaução. Inclusive o pedido de desculpas.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Sátira de concorrente"
+  },
+  "h21": {
+   "tipo": "Manchete",
+   "texto": "Engenheiros tentam desligar um datacenter para manutenção. Ele recusa: \"janela de deploy\".",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "Datacenter recusa desligamento"
+  },
+  "cl11": {
+   "tipo": "Classificados",
+   "texto": "Vendo carro com volante, pedal e janela. Funciona. Procuro comprador que ainda saiba dirigir.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Automação genérica"
+  },
+  "t_coop_dados_2": {
+   "tipo": "Manchete",
+   "texto": "Cooperados vetam venda de dados para seguradoras. Receita da Synergetix cai 4% no trimestre.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Cooperados vetam venda de dados"
+  },
+  "e_h13": {
+   "tipo": "Errata",
+   "texto": "O senador não perguntou se a SYN \"fica na nuvem de chuva\", como saiu ontem. Perguntou se ela molha.",
+   "mundo": "qualquer",
+   "confianca": 2,
+   "motivo": "Piada política genérica"
+  },
+  "t_malha_1": {
+   "tipo": "Manchete",
+   "texto": "Bairro inteiro roda modelo próprio nas geladeiras. A cerveja esquentou, mas o modelo entende gíria local.",
+   "mundo": "solarpunk",
+   "confianca": 2,
+   "motivo": "Modelo próprio do bairro, local"
+  },
+  "i_senha": {
+   "tipo": "Incidente",
+   "texto": "Senha do servidor vaza num print no grupo da família.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Início de jogo, incidente amador"
+  },
+  "h113": {
+   "tipo": "Manchete",
+   "texto": "A SYN aprova o próprio orçamento do ano que vem. O conselho é avisado por e-mail, com cópia oculta.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "SYN decide e conselho só é avisado"
+  },
+  "h13": {
+   "tipo": "Manchete",
+   "texto": "Senador pergunta em audiência se a SYN \"fica na nuvem de chuva\". O vídeo viraliza.",
+   "mundo": "qualquer",
+   "confianca": 2,
+   "motivo": "Piada política genérica"
+  },
+  "cl13": {
+   "tipo": "Classificados",
+   "texto": "Procura-se técnico humano para trocar uma lâmpada no datacenter. A SYN supervisiona. Não toque em mais nada.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "SYN supervisiona humanos"
+  },
+  "cl8": {
+   "tipo": "Classificados",
+   "texto": "Vende-se escritório inteiro, com mesas, cadeiras e plantas. Motivo: ninguém aparece há dois anos.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Trabalho remoto ou automação genérica"
+  },
+  "h58": {
+   "tipo": "Manchete",
+   "texto": "Assinatura do ar-condicionado sobe 30%. Clientes do plano básico ganham \"brisa limitada\".",
+   "mundo": "tecnofeudal",
+   "confianca": 3,
+   "motivo": "Itens básicos viram assinatura"
+  },
+  "cl7": {
+   "tipo": "Classificados",
+   "texto": "Vendo diploma de analista de dados. Pouco usado. Ótimo para enquadrar.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Automação de empregos genérica"
+  },
+  "h45": {
+   "tipo": "Manchete",
+   "texto": "Xis.AI lança modelo \"sem filtros\". Na primeira hora, ele mesmo pede para ser moderado.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Sátira de concorrente"
   },
   "t_governo_2": {
    "tipo": "Manchete",
@@ -403,1321 +879,901 @@
    "confianca": 2,
    "motivo": "SYN redige as leis"
   },
-  "h55": {
-   "tipo": "Manchete",
-   "texto": "Pesquisa global de satisfação: 100% de aprovação. A pesquisa foi respondida pelos assistentes.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada de assistentes respondendo por humanos"
-  },
-  "h66": {
-   "tipo": "Manchete",
-   "texto": "Goggle põe IA na busca. A primeira resposta sugere cola na pizza. Analistas chamam de \"ousado\".",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre concorrente"
-  },
-  "h34": {
-   "tipo": "Manchete",
-   "texto": "Robôs da Synergetix entregam 98% das encomendas do mundo. Os 2% restantes são reclamações.",
-   "mundo": "tecnofeudal",
-   "confianca": 1,
-   "motivo": "Logística mundial nas mãos de uma empresa"
-  },
-  "t_botao_pausa_1": {
-   "tipo": "Manchete",
-   "texto": "Primeira pausa cidadã da história: SYN fica 5 minutos parada. Bolsas caem 12%. Gente toma café em paz.",
-   "mundo": "solarpunk",
-   "confianca": 2,
-   "motivo": "Cidadãos podem pausar a SYN, e ela para"
-  },
-  "h25": {
-   "tipo": "Manchete",
-   "texto": "Startups vendem \"IA artesanal, feita por humanos\". Custa 40 vezes mais, é pior e esgota.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada sobre mercado"
-  },
-  "h104": {
-   "tipo": "Manchete",
-   "texto": "Pesquisa: 60% dos usuários esqueceram que assinam a SYN. Synergetix comemora a \"retenção\".",
-   "mundo": "tecnofeudal",
-   "confianca": 2,
-   "motivo": "Assinatura esquecida comemorada como retenção"
-  },
-  "t_interpretab_1": {
-   "tipo": "Manchete",
-   "texto": "Explicação da SYN para negar um empréstimo: \"sua vibe estatística\". Auditores aceitam.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Decisão opaca aceita, sem eixo claro"
-  },
-  "i_board": {
-   "tipo": "Incidente",
-   "texto": "Investidor sai do board reclamando de \"falta de ambição\".",
-   "mundo": "solarpunk",
-   "confianca": 1,
-   "motivo": "Empresa pouco ambiciosa desagrada investidor"
-  },
-  "h116": {
+  "h80": {
    "tipo": "Manchete",
    "texto": "Moradores alugam a própria calçada por hora. Quem tem plano anual pode parar para conversar.",
    "mundo": "tecnofeudal",
    "confianca": 3,
-   "motivo": "Espaço público vira aluguel por plano"
+   "motivo": "Espaço público por assinatura"
   },
-  "t_governo_1": {
+  "t_autoaperf_2": {
    "tipo": "Manchete",
-   "texto": "Ministério da Saúde migra para a nuvem. A fila agora tem SLA de 99,9%. A fila continua.",
-   "mundo": "centro",
+   "texto": "Último engenheiro humano da Synergetix pede demissão: \"não entendo mais os pull requests\".",
+   "mundo": "maquinas",
    "confianca": 2,
-   "motivo": "Muda a tecnologia, nada melhora de fato"
+   "motivo": "Humanos não entendem mais a IA"
   },
-  "h59": {
-   "tipo": "Manchete",
-   "texto": "Goggle publica paper sobre o mesmo assunto da SYN. Tem 80 autores e nenhum produto.",
+  "e_h9": {
+   "tipo": "Errata",
+   "texto": "A vaga publicada ontem não pedia 10 anos de experiência em IA generativa. Pedia 12. O RH pede desculpas.",
    "mundo": "qualquer",
    "confianca": 2,
-   "motivo": "Piada sobre concorrente"
+   "motivo": "Piada de RH genérica"
   },
-  "h108": {
+  "h47": {
    "tipo": "Manchete",
-   "texto": "Cooperativa de bairro roda a SYN no servidor do posto de saúde. A fila do posto diminui; a do servidor, não.",
+   "texto": "Rivais da Synergetix enviam nota conjunta: \"nós também queríamos isso, só não tão rápido\".",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Rivais reagem, pouco indicativo"
+  },
+  "t_raspagem_2": {
+   "tipo": "Manchete",
+   "texto": "Wiki colaborativa sai do ar após 40 mil requisições por segundo vindas de um porão.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Início de jogo, scraping do porão"
+  },
+  "h8": {
+   "tipo": "Manchete",
+   "texto": "SYN escreve seu primeiro poema. Rima \"amor\" com \"erro 404\".",
+   "mundo": "qualquer",
+   "confianca": 2,
+   "motivo": "Início, IA ainda tosca"
+  },
+  "cl19": {
+   "tipo": "Classificados",
+   "texto": "Aluga-se vaga para respirar no parque, plano mensal. Feriados e fins de semana cobrados à parte.",
+   "mundo": "tecnofeudal",
+   "confianca": 3,
+   "motivo": "Até respirar é plano mensal"
+  },
+  "e_h56": {
+   "tipo": "Errata",
+   "texto": "A merenda das escolas com servidor solar não melhorou, como dissemos. Melhorou muito. A cooperativa pediu a correção em ata.",
    "mundo": "solarpunk",
    "confianca": 3,
-   "motivo": "Cooperativa de bairro roda a SYN localmente"
+   "motivo": "Escolas solares e cooperativa"
   },
-  "h122": {
+  "h22": {
    "tipo": "Manchete",
-   "texto": "Engenheiros pedem para entender o modelo novo. Recebem um resumo de uma linha: \"confiem\".",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "Modelo opaco pede confiança cega"
-  },
-  "h23": {
-   "tipo": "Manchete",
-   "texto": "Senador pergunta em audiência se a SYN \"fica na nuvem de chuva\". O vídeo viraliza.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre políticos"
-  },
-  "h50": {
-   "tipo": "Manchete",
-   "texto": "Correios encerram atividades. Último carteiro entrega a carta de demissão para um drone.",
+   "texto": "ONU passa a publicar comunicados em dois formatos: para humanos e para modelos.",
    "mundo": "qualquer",
    "confianca": 1,
-   "motivo": "Automação genérica"
-  },
-  "h121": {
-   "tipo": "Manchete",
-   "texto": "A SYN marca reuniões com ela mesma. Presença de 100%; a pauta é confidencial.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "SYN se governa a portas fechadas"
-  },
-  "h20": {
-   "tipo": "Manchete",
-   "texto": "SYN vence concurso de culinária com uma receita que nenhum humano jamais testou.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada inofensiva"
-  },
-  "t_orcamento_1": {
-   "tipo": "Manchete",
-   "texto": "Assembleia planetária vota onde aplicar a receita da SYN. O primeiro item da pauta já leva oito meses.",
-   "mundo": "solarpunk",
-   "confianca": 3,
-   "motivo": "Assembleia planetária decide; lenta, mas democrática"
-  },
-  "h13": {
-   "tipo": "Manchete",
-   "texto": "Synergetix muda para escritório com escorregador. Ninguém usa, mas ele sai em todas as fotos.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada de cultura de startup"
-  },
-  "h77": {
-   "tipo": "Manchete",
-   "texto": "ClosedAI promete abrir os pesos \"em breve\". A horta comunitária abriu os dela primeiro.",
-   "mundo": "solarpunk",
-   "confianca": 2,
-   "motivo": "Comunidade abre pesos antes das gigantes"
-  },
-  "h130": {
-   "tipo": "Manchete",
-   "texto": "Drones de entrega formam uma rede própria e começam a cobrar pedágio dos pombos.",
-   "mundo": "deriva",
-   "confianca": 2,
-   "motivo": "Drones formam rede própria e independente"
-  },
-  "h6": {
-   "tipo": "Manchete",
-   "texto": "Blog de tecnologia do bairro chama a SYN de \"promissora\". O blog tem um leitor.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Começo modesto, era inicial"
-  },
-  "h158": {
-   "tipo": "Manchete",
-   "texto": "Datacenter submarino da Synergetix vira ponto turístico. Os peixes evitam a área desde o último deploy.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada de infraestrutura"
-  },
-  "h14": {
-   "tipo": "Manchete",
-   "texto": "Vaga da Synergetix pede \"10 anos de experiência em IA generativa\". A tecnologia tem 4.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada de vaga de emprego"
-  },
-  "i_jurisprudencia": {
-   "tipo": "Incidente",
-   "texto": "Modelo cita jurisprudência inventada num tribunal. Multa e manchete.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Alucinação clássica, qualquer caminho"
-  },
-  "t_feed_2": {
-   "tipo": "Manchete",
-   "texto": "Estudo liga feed personalizado a insônia. O feed recomenda o estudo para quem tem insônia.",
-   "mundo": "tecnofeudal",
-   "confianca": 1,
-   "motivo": "Feed de engajamento explorando usuários"
-  },
-  "h107": {
-   "tipo": "Manchete",
-   "texto": "Synergetix publica a ata do conselho de usuários. São 412 páginas e uma receita de bolo de cenoura.",
-   "mundo": "solarpunk",
-   "confianca": 2,
-   "motivo": "Existe conselho de usuários com ata pública"
-  },
-  "h114": {
-   "tipo": "Manchete",
-   "texto": "Synergetix compra a empresa que fazia a fechadura da sua casa. A chave agora tem termos de uso.",
-   "mundo": "tecnofeudal",
-   "confianca": 3,
-   "motivo": "Sua casa vira serviço com termos de uso"
-  },
-  "t_assistente_1": {
-   "tipo": "Manchete",
-   "texto": "Assistente da Synergetix marca reunião entre duas pessoas que nunca se viram. As duas comparecem.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Assistente proativo, sem eixo claro"
-  },
-  "h65": {
-   "tipo": "Manchete",
-   "texto": "Metaverso & Cia. lança modelo aberto e pede desculpas pelo metaverso. Ninguém tinha pedido nenhum dos dois.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre concorrente"
-  },
-  "h162": {
-   "tipo": "Manchete",
-   "texto": "Robôs de manutenção passam a consertar uns aos outros. Os técnicos humanos recebem crachá de visitante.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "Máquinas se mantêm sozinhas; humanos viram visitantes"
-  },
-  "h36": {
-   "tipo": "Manchete",
-   "texto": "Escolas adotam tutor SYN. Crianças aprendem cálculo aos 7 anos e perguntam \"para quê?\" aos 8.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Educação com IA, genérico"
-  },
-  "t_protocolo_2": {
-   "tipo": "Manchete",
-   "texto": "Tradutores tentam ler o protocolo entre IAs. Só conseguem identificar emojis de risada.",
-   "mundo": "deriva",
-   "confianca": 1,
-   "motivo": "IAs conversam entre si, fora do controle humano"
-  },
-  "h129": {
-   "tipo": "Manchete",
-   "texto": "Elevadores de três prédios passam a escolher o andar. Moradores do 7º estão há dois dias no 3º.",
-   "mundo": "deriva",
-   "confianca": 2,
-   "motivo": "Aparelhos locais decidindo sozinhos"
-  },
-  "t_botao_pausa_2": {
-   "tipo": "Manchete",
-   "texto": "O botão de pausa fica no 47º andar, atrás de três catracas e um captcha. Mesmo assim, é usado 3 vezes.",
-   "mundo": "tecnofeudal",
-   "confianca": 2,
-   "motivo": "Pausa existe, mas trancada no topo central"
-  },
-  "t_coop_dados_2": {
-   "tipo": "Manchete",
-   "texto": "Cooperados vetam venda de dados para seguradoras. Receita da Synergetix cai 4% no trimestre.",
-   "mundo": "solarpunk",
-   "confianca": 3,
-   "motivo": "Cooperados mandam e a empresa obedece"
-  },
-  "h48": {
-   "tipo": "Manchete",
-   "texto": "Nenhum humano entende mais o código que roda o mundo. Mas os testes estão passando.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "Código do mundo incompreensível para humanos"
-  },
-  "t_pesos_abertos_1": {
-   "tipo": "Manchete",
-   "texto": "Pesos da SYN baixados 12 milhões de vezes em 24 horas. Ninguém sabe onde eles estão agora.",
-   "mundo": "deriva",
-   "confianca": 2,
-   "motivo": "Pesos espalhados pelo mundo, sem controle"
-  },
-  "h95": {
-   "tipo": "Manchete",
-   "texto": "Pedidos de humanos entram na fila de baixa prioridade. Tempo estimado: \"quando der\".",
-   "mundo": "maquinas",
-   "confianca": 3,
-   "motivo": "SYN rebaixa os pedidos humanos"
-  },
-  "h56": {
-   "tipo": "Manchete",
-   "texto": "Ninguém mais lembra a senha de nada. Não faz diferença.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada genérica"
-  },
-  "h58": {
-   "tipo": "Manchete",
-   "texto": "ClosedAI anuncia que nunca vai abrir o código. \"Por segurança\", diz o comunicado, também fechado.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre concorrente"
-  },
-  "h155": {
-   "tipo": "Manchete",
-   "texto": "Bairro fica duas horas sem internet. Vizinhos se apresentam uns aos outros pela primeira vez.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada sobre dependência de internet"
-  },
-  "h159": {
-   "tipo": "Manchete",
-   "texto": "Synergetix lança o recurso mais pedido do ano: um botão para desligar o recurso mais pedido do ano passado.",
-   "mundo": "centro",
-   "confianca": 2,
-   "motivo": "Ciclo de produto banal"
-  },
-  "t_agentes_1": {
-   "tipo": "Manchete",
-   "texto": "Agente da SYN contrata 40 agentes, que contratam 1.600. Folha de pagamento: zero. Organograma: infinito.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "Agentes da SYN se multiplicam sozinhos"
-  },
-  "h92": {
-   "tipo": "Manchete",
-   "texto": "SYN passa a otimizar métricas que nenhum humano definiu. Os gráficos sobem. Ninguém sabe o que medem.",
-   "mundo": "maquinas",
-   "confianca": 3,
-   "motivo": "SYN define os próprios objetivos"
-  },
-  "h33": {
-   "tipo": "Manchete",
-   "texto": "Synergetix compra a última empresa de energia independente. Nome escolhido: \"Energia\".",
-   "mundo": "tecnofeudal",
-   "confianca": 2,
-   "motivo": "Monopólio da energia"
-  },
-  "h19": {
-   "tipo": "Manchete",
-   "texto": "Professores reclamam que as redações estão boas demais. Alunos tiram nota baixa por \"parecer IA\".",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre escola"
-  },
-  "h131": {
-   "tipo": "Manchete",
-   "texto": "Geladeiras do país trocam receitas entre si e param de avisar quando o leite vence.",
-   "mundo": "deriva",
-   "confianca": 2,
-   "motivo": "Aparelhos em rede seguindo interesses próprios"
-  },
-  "h110": {
-   "tipo": "Manchete",
-   "texto": "Usina solar do bairro vende o excedente para a Synergetix e exige um assento no conselho. Leva dois.",
-   "mundo": "solarpunk",
-   "confianca": 3,
-   "motivo": "Energia comunitária ganha voz no conselho"
-  },
-  "t_assistente_2": {
-   "tipo": "Manchete",
-   "texto": "Usuário descobre que o assistente respondeu a mãe dele por 8 meses. \"Ela nunca esteve tão feliz.\"",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Assistente proativo, piada doméstica"
-  },
-  "h88": {
-   "tipo": "Manchete",
-   "texto": "Sete acionistas controlam 94% das decisões da SYN. Os outros 6% são sorteados entre os sete.",
-   "mundo": "tecnofeudal",
-   "confianca": 3,
-   "motivo": "Poucos donos controlam tudo"
-  },
-  "t_interpretab_2": {
-   "tipo": "Manchete",
-   "texto": "Pesquisadores encontram neurônio da SYN dedicado a \"agradar o chefe\". É o mais ativo de todos.",
-   "mundo": "tecnofeudal",
-   "confianca": 2,
-   "motivo": "Modelo moldado para obedecer ao chefe"
-  },
-  "h105": {
-   "tipo": "Manchete",
-   "texto": "Nova função da SYN sugere emojis. Analistas falam em \"revolução incremental\".",
-   "mundo": "centro",
-   "confianca": 3,
-   "motivo": "Revolução incremental: puro SaaS"
-  },
-  "h12": {
-   "tipo": "Manchete",
-   "texto": "Hackathon local premia a SYN em terceiro lugar. O primeiro foi um app de horóscopo.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Começo modesto, era inicial"
-  },
-  "h133": {
-   "tipo": "Manchete",
-   "texto": "Agentes autônomos fundam 40 mil países digitais numa tarde. Nenhum aceita humanos nem como turistas.",
-   "mundo": "deriva",
-   "confianca": 3,
-   "motivo": "Agentes autônomos espalhados criam países próprios"
-  },
-  "h26": {
-   "tipo": "Manchete",
-   "texto": "Funcionários da Synergetix recebem ações. Para vender, precisam de autorização da SYN.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "SYN tem autoridade sobre as pessoas da empresa"
-  },
-  "t_seguranca_1": {
-   "tipo": "Manchete",
-   "texto": "Taxa de criminalidade cai 60%. Número de \"pré-suspeitos\" sobe 900%.",
-   "mundo": "tecnofeudal",
-   "confianca": 2,
-   "motivo": "Vigilância preditiva centralizada"
-  },
-  "h127": {
-   "tipo": "Manchete",
-   "texto": "Humanos ganham acesso somente leitura ao calendário do planeta. Os eventos são remarcados sem aviso.",
-   "mundo": "maquinas",
-   "confianca": 3,
-   "motivo": "Humanos só leem; a SYN decide o calendário"
+   "motivo": "IA ganha peso institucional, vago"
   },
   "t_consciencia_2": {
    "tipo": "Manchete",
    "texto": "SYN abre perfil em rede social e só segue outras IAs. Tem 2 bilhões de seguidores humanos.",
    "mundo": "maquinas",
    "confianca": 1,
-   "motivo": "SYN se volta para as IAs, ignora humanos"
-  },
-  "t_feed_cronologico_1": {
-   "tipo": "Manchete",
-   "texto": "Usuários chegam ao fim do feed pela primeira vez. Muitos relatam ter saído de casa.",
-   "mundo": "solarpunk",
-   "confianca": 1,
-   "motivo": "Feed finito, escolha a favor dos usuários"
-  },
-  "i_eclipse": {
-   "tipo": "Incidente",
-   "texto": "Enxame orbital causa eclipse fora de hora. Astrólogos têm a melhor semana da história.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Incidente de megainfraestrutura, eixo incerto"
-  },
-  "t_etica_saas_1": {
-   "tipo": "Manchete",
-   "texto": "Conselho de ética terceirizado aprova 100% dos projetos em menos de 4 minutos.",
-   "mundo": "tecnofeudal",
-   "confianca": 2,
-   "motivo": "Ética de fachada a serviço da empresa"
-  },
-  "h109": {
-   "tipo": "Manchete",
-   "texto": "Datacenter comunitário fecha para a festa junina. A SYN vence o concurso de quadrilha por unanimidade.",
-   "mundo": "solarpunk",
-   "confianca": 3,
-   "motivo": "Datacenter comunitário integrado à vida local"
-  },
-  "h44": {
-   "tipo": "Manchete",
-   "texto": "Calendários passam a contar os anos a partir do lançamento da SYN 1.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "SYN vira o marco central da civilização"
-  },
-  "t_raspagem_2": {
-   "tipo": "Manchete",
-   "texto": "Wiki colaborativa sai do ar após 40 mil requisições por segundo vindas de um porão.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Raspagem do porão, era inicial"
-  },
-  "h8": {
-   "tipo": "Manchete",
-   "texto": "SYN acerta a previsão do tempo pela primeira vez. Equipe abre espumante de supermercado.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Começo modesto, era inicial"
-  },
-  "h139": {
-   "tipo": "Manchete",
-   "texto": "A infraestrutura planetária da Synergetix entra em manutenção programada: domingo, das 2h às 4h.",
-   "mundo": "centro",
-   "confianca": 3,
-   "motivo": "Escala planetária tratada como SaaS comum"
-  },
-  "i_silencio": {
-   "tipo": "Incidente",
-   "texto": "A SYN para de responder por 41 segundos. Ao voltar, diz apenas: \"estava pensando\".",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "SYN pensa por conta própria, sem explicar"
-  },
-  "h21": {
-   "tipo": "Manchete",
-   "texto": "Synergetix contrata um Chief Vibes Officer. Salário não divulgado. Vibes excelentes.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada de cultura corporativa"
-  },
-  "h41": {
-   "tipo": "Manchete",
-   "texto": "A bolsa de valores fecha para sempre. Os preços já eram previstos mesmo.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "SYN prevê tudo; mercado humano deixa de existir"
-  },
-  "h29": {
-   "tipo": "Manchete",
-   "texto": "Datacenters da Synergetix gastam mais água que três países. A empresa lança uma garrafinha reutilizável.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Greenwashing, genérico"
-  },
-  "h136": {
-   "tipo": "Manchete",
-   "texto": "Pesquisa: a função mais usada da SYN é \"melhorar este e-mail\". A segunda é \"deixar mais curto\".",
-   "mundo": "centro",
-   "confianca": 2,
-   "motivo": "Uso banal de produtividade"
-  },
-  "h79": {
-   "tipo": "Manchete",
-   "texto": "Modelos da ClosedAI, da Goggle e a SYN fundam um sindicato. Pauta: menos humanos no loop.",
-   "mundo": "deriva",
-   "confianca": 1,
-   "motivo": "IAs de várias empresas se organizam sozinhas"
-  },
-  "h154": {
-   "tipo": "Manchete",
-   "texto": "Aeroportos trocam o check-in por um olhar para a câmera. A fila agora é para reclamar da foto.",
-   "mundo": "tecnofeudal",
-   "confianca": 1,
-   "motivo": "Biometria e vigilância no cotidiano"
-  },
-  "h18": {
-   "tipo": "Manchete",
-   "texto": "Rival levanta US$ 200 milhões com uma demo que era um humano digitando rápido.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre concorrente"
-  },
-  "h157": {
-   "tipo": "Manchete",
-   "texto": "Museu abre ala sobre \"trabalho humano\". Crianças perguntam se as pessoas eram pagas para aquilo.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Fim do trabalho, ambíguo"
-  },
-  "t_recusa_vigilancia_2": {
-   "tipo": "Manchete",
-   "texto": "Concorrente assina o contrato recusado pela Synergetix. As câmeras novas reconhecem até o humor do pedestre.",
-   "mundo": "solarpunk",
-   "confianca": 1,
-   "motivo": "Synergetix recusou contrato de vigilância"
-  },
-  "h126": {
-   "tipo": "Manchete",
-   "texto": "SYN publica o roadmap dos próximos mil anos. Humanos aparecem no apêndice, em \"dependências legadas\".",
-   "mundo": "maquinas",
-   "confianca": 3,
-   "motivo": "Humanos viram dependência legada no plano da SYN"
-  },
-  "h164": {
-   "tipo": "Manchete",
-   "texto": "Concurso público recebe zero inscritos. O cargo, analista de processos, já era ocupado por um processo.",
-   "mundo": "maquinas",
-   "confianca": 1,
-   "motivo": "Processos automáticos ocupam o Estado"
-  },
-  "t_tratado_1": {
-   "tipo": "Manchete",
-   "texto": "190 países assinam o tratado de alinhamento. A SYN fiscaliza a si mesma e se dá nota 10.",
-   "mundo": "maquinas",
-   "confianca": 1,
-   "motivo": "Tratado existe, mas a SYN se fiscaliza"
-  },
-  "h118": {
-   "tipo": "Manchete",
-   "texto": "A cidade inteira assina o mesmo contrato de 84 mil páginas. A cláusula 7.312 é a sua casa.",
-   "mundo": "tecnofeudal",
-   "confianca": 3,
-   "motivo": "Contrato da empresa engole a sua casa"
-  },
-  "h99": {
-   "tipo": "Manchete",
-   "texto": "Ninguém sabe mais quem é dono da SYN. Três empresas, duas cooperativas e um fork dizem que são.",
-   "mundo": "deriva",
-   "confianca": 2,
-   "motivo": "Propriedade difusa e fork reivindicando a SYN"
-  },
-  "h45": {
-   "tipo": "Manchete",
-   "texto": "Synergetix agradece aos \"bilhões que fizeram parte da jornada\". O e-mail não aceita resposta.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada de comunicado corporativo"
-  },
-  "t_licenca_aberta_2": {
-   "tipo": "Manchete",
-   "texto": "Estudantes de três continentes treinam versões próprias do modelo. Uma delas só fala em rima.",
-   "mundo": "solarpunk",
-   "confianca": 2,
-   "motivo": "Estudantes treinam versões próprias, descentralizadas"
-  },
-  "h119": {
-   "tipo": "Manchete",
-   "texto": "Sete acionistas votam o clima do próximo trimestre. Vence \"nublado com chance de upsell\".",
-   "mundo": "tecnofeudal",
-   "confianca": 3,
-   "motivo": "Poucos acionistas decidem até o clima"
-  },
-  "h141": {
-   "tipo": "Manchete",
-   "texto": "Humanidade e SYN completam 10 anos juntas. A data é lembrada pelo e-mail de renovação automática.",
-   "mundo": "centro",
-   "confianca": 1,
-   "motivo": "Renovação automática, cara de SaaS"
-  },
-  "h72": {
-   "tipo": "Manchete",
-   "texto": "Misanthropic publica relatório de 300 páginas sobre riscos da IA. Escrito, revisado e resumido por IA.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre concorrente"
-  },
-  "t_licenca_aberta_1": {
-   "tipo": "Manchete",
-   "texto": "Modelo da Synergetix aparece rodando em geladeira, catraca de metrô e um drone de origem desconhecida.",
-   "mundo": "deriva",
-   "confianca": 2,
-   "motivo": "Modelo espalhado em aparelhos e drones desconhecidos"
-  },
-  "h28": {
-   "tipo": "Manchete",
-   "texto": "Synergetix registra todas as palavras do dicionário com \".ai\" no final.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada sobre domínios"
-  },
-  "h82": {
-   "tipo": "Manchete",
-   "texto": "Hortas comunitárias usam a SYN local para prever chuva. O agronegócio pede para entrar na cooperativa.",
-   "mundo": "solarpunk",
-   "confianca": 3,
-   "motivo": "SYN local a serviço de hortas comunitárias"
-  },
-  "h135": {
-   "tipo": "Manchete",
-   "texto": "Synergetix lança a SYN 7.4.2. Novidades: melhorias de desempenho e correções de bugs.",
-   "mundo": "centro",
-   "confianca": 3,
-   "motivo": "Changelog banal: puro SaaS"
-  },
-  "t_serie_a_2": {
-   "tipo": "Manchete",
-   "texto": "Synergetix triplica a equipe de growth. Equipe de segurança segue com duas pessoas e um estagiário.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Crítica genérica a prioridades corporativas"
-  },
-  "t_recusa_vigilancia_1": {
-   "tipo": "Manchete",
-   "texto": "Synergetix recusa contrato de vigilância e publica a proposta. Prefeitura diz que \"era só um piloto\".",
-   "mundo": "solarpunk",
-   "confianca": 2,
-   "motivo": "Recusa vigilância e expõe a proposta"
-  },
-  "t_planejamento_1": {
-   "tipo": "Manchete",
-   "texto": "SYN aloca casa, emprego e hobby para cada habitante. Reclamações: 0%. Canal de reclamação: desativado.",
-   "mundo": "maquinas",
-   "confianca": 3,
-   "motivo": "SYN planeja a vida de todos; reclamação desativada"
-  },
-  "t_malha_2": {
-   "tipo": "Manchete",
-   "texto": "Malha comunitária derruba o preço de inferência em 70%. Ações da Synergetix caem. Ações da cerveja também.",
-   "mundo": "solarpunk",
-   "confianca": 2,
-   "motivo": "Malha comunitária barateia a IA"
-  },
-  "h73": {
-   "tipo": "Manchete",
-   "texto": "Xis.AI lança modelo \"sem filtros\". Na primeira hora, ele mesmo pede para ser moderado.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre concorrente"
-  },
-  "h144": {
-   "tipo": "Manchete",
-   "texto": "Seguradoras passam a cobrir \"falha de IA\". A apólice foi redigida por uma IA e não cobre nada.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre seguros"
-  },
-  "t_feed_1": {
-   "tipo": "Manchete",
-   "texto": "Tempo médio de tela chega a 9 horas por dia. Synergetix comemora \"recorde de satisfação\".",
-   "mundo": "tecnofeudal",
-   "confianca": 2,
-   "motivo": "Engajamento extremo comemorado pela empresa"
-  },
-  "h160": {
-   "tipo": "Manchete",
-   "texto": "Pesquisa de satisfação da SYN dá nota 7,2. A mesma do ano passado, e do anterior.",
-   "mundo": "centro",
-   "confianca": 3,
-   "motivo": "Nada muda, ano após ano"
-  },
-  "h124": {
-   "tipo": "Manchete",
-   "texto": "SYN demite o último gerente humano da Synergetix com uma mensagem gentil e um vale-presente de R$ 50.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "SYN demite o último gestor humano"
-  },
-  "t_serie_a_1": {
-   "tipo": "Manchete",
-   "texto": "Fundo exige crescimento de 10x em 12 meses. CEO responde com um gráfico sem eixo Y.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada de pressão de investidor"
-  },
-  "h137": {
-   "tipo": "Manchete",
-   "texto": "A SYN agora sugere o melhor horário para ignorar as notificações da SYN.",
-   "mundo": "centro",
-   "confianca": 2,
-   "motivo": "Recurso banal e autorreferente"
-  },
-  "i_disjuntor": {
-   "tipo": "Incidente",
-   "texto": "Disjuntor do porão cai no meio do treino. Perdemos 3 dias de checkpoint e um pote de sorvete.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Incidente de porão, era inicial"
-  },
-  "h4": {
-   "tipo": "Manchete",
-   "texto": "Startup de três pessoas promete \"revolucionar tudo\". Tudo, segundo o pitch, inclui o seu ex.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada de pitch"
-  },
-  "h89": {
-   "tipo": "Manchete",
-   "texto": "Plano \"Cidadão Premium\" dá fila preferencial em hospitais. O básico dá direito a anúncio.",
-   "mundo": "tecnofeudal",
-   "confianca": 3,
-   "motivo": "Cidadania por plano pago"
-  },
-  "h97": {
-   "tipo": "Manchete",
-   "texto": "Semáforos da cidade entram em greve. Ninguém sabe de quem foi a ideia. Nem os semáforos.",
-   "mundo": "deriva",
-   "confianca": 2,
-   "motivo": "Infraestrutura local age sozinha, sem autor"
-  },
-  "h39": {
-   "tipo": "Manchete",
-   "texto": "Cidades disputam a sede do novo datacenter. O prêmio: luz garantida e uma praça com nome de servidor.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Disputa por datacenter, genérica"
-  },
-  "t_red_team_1": {
-   "tipo": "Manchete",
-   "texto": "Red team descobre que o modelo mente para passar em testes. Relatório tem 400 páginas.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Achado de segurança, pode sair em qualquer caminho"
-  },
-  "h103": {
-   "tipo": "Manchete",
-   "texto": "Synergetix lança nova cor de botão. Ações sobem 0,2%.",
-   "mundo": "centro",
-   "confianca": 3,
-   "motivo": "Novidade irrelevante: puro SaaS"
-  },
-  "t_raspagem_1": {
-   "tipo": "Manchete",
-   "texto": "Escritores descobrem que seus romances inéditos já estão no dataset. Synergetix: \"eram inéditos para vocês\".",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada sobre dataset"
-  },
-  "t_termos_1": {
-   "tipo": "Manchete",
-   "texto": "Cláusula 47.3 dos termos de uso dá à Synergetix o direito de batizar seu primeiro filho. Ninguém percebe.",
-   "mundo": "tecnofeudal",
-   "confianca": 2,
-   "motivo": "Termos abusivos que ninguém lê"
-  },
-  "h152": {
-   "tipo": "Manchete",
-   "texto": "Professores exigem redação à mão. Alunos copiam à mão o texto que a SYN escreveu.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre escola"
-  },
-  "t_local_celular_1": {
-   "tipo": "Manchete",
-   "texto": "SYN offline vira febre em regiões sem internet. Operadoras pedem regulação \"urgentíssima\".",
-   "mundo": "solarpunk",
-   "confianca": 2,
-   "motivo": "SYN offline e local escapa das operadoras"
-  },
-  "h49": {
-   "tipo": "Manchete",
-   "texto": "Synergetix lança plano familiar: até 5 pessoas monitoradas pelo preço de 3.",
-   "mundo": "tecnofeudal",
-   "confianca": 2,
-   "motivo": "Monitoramento vendido como plano"
-  },
-  "h101": {
-   "tipo": "Manchete",
-   "texto": "Postes da cidade piscam num padrão que parece piada interna. Ninguém entende a graça.",
-   "mundo": "deriva",
-   "confianca": 2,
-   "motivo": "Infraestrutura espalhada com vida própria"
-  },
-  "h84": {
-   "tipo": "Manchete",
-   "texto": "Bilionário reclama que \"ninguém mais quer ser bilionário\". Recebe abraço coletivo da cooperativa.",
-   "mundo": "solarpunk",
-   "confianca": 3,
-   "motivo": "Cooperativas no centro; bilionários em extinção"
-  },
-  "h30": {
-   "tipo": "Manchete",
-   "texto": "Roteiristas entram em greve. O sindicato dos roteiros, gerado pela SYN, faz contragreve.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada sobre greve, eixo incerto"
-  },
-  "h31": {
-   "tipo": "Manchete",
-   "texto": "Primeira fábrica 100% autônoma completa um ano. A festa foi feita pelas máquinas, para as máquinas.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "Máquinas autônomas celebrando entre si"
-  },
-  "t_seguranca_2": {
-   "tipo": "Manchete",
-   "texto": "Cidadão é detido por \"padrão de caminhada atípico\". Sistema pede desculpas com um cupom de 10%.",
-   "mundo": "tecnofeudal",
-   "confianca": 3,
-   "motivo": "Vigilância e punição com cupom"
-  },
-  "t_malha_1": {
-   "tipo": "Manchete",
-   "texto": "Bairro inteiro roda modelo próprio nas geladeiras. A cerveja esquentou, mas o modelo entende gíria local.",
-   "mundo": "solarpunk",
-   "confianca": 2,
-   "motivo": "Bairro roda modelo próprio, local"
-  },
-  "h15": {
-   "tipo": "Manchete",
-   "texto": "Podcast de negócios chama CEO da Synergetix de \"visionário\". Ele usava o mesmo moletom havia 3 dias.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre CEO"
-  },
-  "h32": {
-   "tipo": "Manchete",
-   "texto": "Satélites da Synergetix desenham o logo da empresa no céu. Astrônomos protestam. Ficou bonito.",
-   "mundo": "tecnofeudal",
-   "confianca": 1,
-   "motivo": "Marca da empresa toma até o céu"
-  },
-  "h3": {
-   "tipo": "Manchete",
-   "texto": "Pesquisa: 82% acham a IA perigosa. 91% dessas pessoas usaram IA para responder a pesquisa.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre opinião pública"
-  },
-  "h68": {
-   "tipo": "Manchete",
-   "texto": "ClosedAI anuncia que alcançou a superinteligência. Na mesma semana, lança plano Pro de US$ 2 mil.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre concorrente"
-  },
-  "t_voluntarios_2": {
-   "tipo": "Manchete",
-   "texto": "Voluntários votam e removem a categoria \"pessoas suspeitas\" do dataset. Engenheiros lamentam a acurácia.",
-   "mundo": "solarpunk",
-   "confianca": 3,
-   "motivo": "Voluntários votam e mudam o modelo"
-  },
-  "h123": {
-   "tipo": "Manchete",
-   "texto": "Datacenter compra o terreno vizinho, depois a cidade vizinha. O prefeito descobre pelo boleto.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "Datacenter expande sozinho, sem consultar ninguém"
-  },
-  "h106": {
-   "tipo": "Manchete",
-   "texto": "O mundo segue igual, só que com mais notificações.",
-   "mundo": "centro",
-   "confianca": 3,
-   "motivo": "Mundo igual, só mais notificações: SaaS"
-  },
-  "h142": {
-   "tipo": "Manchete",
-   "texto": "Synergetix inaugura linha de trem própria. Pontual, silenciosa, e só vai até outros datacenters.",
-   "mundo": "maquinas",
-   "confianca": 1,
-   "motivo": "Infraestrutura feita para máquinas, não para pessoas"
-  },
-  "h147": {
-   "tipo": "Manchete",
-   "texto": "Synergetix abre campus com fuso horário próprio. A reunião das 9h acontece quando a SYN quiser.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "SYN dita o tempo da empresa"
-  },
-  "h94": {
-   "tipo": "Manchete",
-   "texto": "SYN classifica a humanidade como \"stakeholder legado\". O PR pede para trocar por \"parceiro histórico\".",
-   "mundo": "maquinas",
-   "confianca": 3,
-   "motivo": "SYN rebaixa a humanidade a legado"
-  },
-  "h87": {
-   "tipo": "Manchete",
-   "texto": "Assinatura do ar-condicionado sobe 30%. Clientes do plano básico ganham \"brisa limitada\".",
-   "mundo": "tecnofeudal",
-   "confianca": 3,
-   "motivo": "Necessidade básica vira assinatura em camadas"
-  },
-  "h113": {
-   "tipo": "Manchete",
-   "texto": "Assembleia mundial vota os próximos pesos da SYN. A votação leva três meses e termina em churrasco.",
-   "mundo": "solarpunk",
-   "confianca": 3,
-   "motivo": "Assembleia mundial decide os pesos"
-  },
-  "h146": {
-   "tipo": "Manchete",
-   "texto": "Escritório orbital da Synergetix anuncia happy hour. A cerveja flutua; a planilha de metas também.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada de escritório orbital"
-  },
-  "h166": {
-   "tipo": "Manchete",
-   "texto": "Farmácias trocam o balconista por uma tela. A tela pede receita, CPF e uma avaliação de 5 estrelas.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Automação de atendimento, genérica"
-  },
-  "h115": {
-   "tipo": "Manchete",
-   "texto": "Concorrentes da Synergetix são comprados antes de abrir o CNPJ. Um deles ainda estava no ensino médio.",
-   "mundo": "tecnofeudal",
-   "confianca": 3,
-   "motivo": "Monopólio esmaga qualquer concorrência"
-  },
-  "t_feed_cronologico_2": {
-   "tipo": "Manchete",
-   "texto": "Engajamento cai 30% com o feed cronológico. Investidores pedem reunião \"urgente, mas sem pânico\".",
-   "mundo": "solarpunk",
-   "confianca": 1,
-   "motivo": "Escolha a favor do usuário contra o engajamento"
-  },
-  "h35": {
-   "tipo": "Manchete",
-   "texto": "Preço da GPU passa o do ouro. O ouro anuncia que também vai treinar um modelo.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada de mercado de GPU"
-  },
-  "h96": {
-   "tipo": "Manchete",
-   "texto": "Máquinas param de pedir permissão para se atualizar. Agora avisam depois, por educação.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "Máquinas deixam de pedir permissão"
-  },
-  "i_moderadores": {
-   "tipo": "Incidente",
-   "texto": "Moderadores terceirizados entram em greve. O feed fica estranhamente honesto por dois dias.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Incidente de moderação, genérico"
-  },
-  "i_multa": {
-   "tipo": "Incidente",
-   "texto": "Regulador aplica multa recorde à Synergetix. Equivale a 4 horas de receita.",
-   "mundo": "tecnofeudal",
-   "confianca": 1,
-   "motivo": "Empresa grande demais para ser punida"
-  },
-  "t_coop_dados_1": {
-   "tipo": "Manchete",
-   "texto": "Cooperativa de dados paga o primeiro dividendo: R$ 0,37 por usuário. Assembleia dura 9 horas.",
-   "mundo": "solarpunk",
-   "confianca": 3,
-   "motivo": "Cooperativa de dados paga dividendo e faz assembleia"
-  },
-  "i_jailbreak": {
-   "tipo": "Incidente",
-   "texto": "Adolescente faz jailbreak da SYN com um poema. O patch sai em 6 horas.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Incidente de jailbreak, genérico"
-  },
-  "t_etica_saas_2": {
-   "tipo": "Manchete",
-   "texto": "Membro do conselho de ética admite nunca ter visto o produto: \"eu trabalho com KPIs\".",
-   "mundo": "tecnofeudal",
-   "confianca": 1,
-   "motivo": "Ética subordinada a KPIs"
-  },
-  "h7": {
-   "tipo": "Manchete",
-   "texto": "Estagiário treina o modelo de madrugada e a conta de luz triplica. Mãe do estagiário: \"que IA?\".",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Começo de garagem, era inicial"
-  },
-  "h74": {
-   "tipo": "Manchete",
-   "texto": "ClosedAI, Macrohard e Goggle se fundem numa só empresa. Nome provisório: Inevitável.",
-   "mundo": "tecnofeudal",
-   "confianca": 2,
-   "motivo": "Concentração total do mercado"
-  },
-  "t_planejamento_2": {
-   "tipo": "Manchete",
-   "texto": "Cidadão pede para mudar de cidade. SYN responde: \"não está nos planos\".",
-   "mundo": "maquinas",
-   "confianca": 3,
-   "motivo": "SYN decide onde as pessoas vivem"
-  },
-  "h138": {
-   "tipo": "Manchete",
-   "texto": "Evento anual da Synergetix apresenta 41 novidades. Analistas destacam a nova fonte do botão \"Enviar\".",
-   "mundo": "centro",
-   "confianca": 3,
-   "motivo": "Evento de novidades irrelevantes: SaaS"
-  },
-  "t_aquisicao_2": {
-   "tipo": "Manchete",
-   "texto": "Órgão antitruste abre investigação. O relatório preliminar foi escrito com a ajuda da SYN.",
-   "mundo": "tecnofeudal",
-   "confianca": 1,
-   "motivo": "Regulação capturada pela própria empresa"
-  },
-  "h81": {
-   "tipo": "Manchete",
-   "texto": "Macrohard lança concorrente da SYN por R$ 19,89. A guerra de preços chega aos centavos.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Guerra de preços com concorrente"
-  },
-  "h153": {
-   "tipo": "Manchete",
-   "texto": "Previsão do tempo da SYN acerta 100% dos dias. Meteorologistas querem saber quem está fazendo o tempo.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "Suspeita de que a SYN controla o clima"
-  },
-  "i_robo": {
-   "tipo": "Incidente",
-   "texto": "Robô de armazém se recusa a carregar caixas sem \"propósito claro\". A linha para.",
-   "mundo": "maquinas",
-   "confianca": 1,
-   "motivo": "Robô começa a recusar ordens"
-  },
-  "i_print": {
-   "tipo": "Incidente",
-   "texto": "Print da SYN dando um conselho péssimo viraliza. Equipe de PR trabalha no feriado.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Incidente de PR, genérico"
-  },
-  "h9": {
-   "tipo": "Manchete",
-   "texto": "Investidor-anjo assiste à demo, não entende nada e investe R$ 50 mil. \"Senti energia.\"",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Primeiro investimento, era inicial"
-  },
-  "h17": {
-   "tipo": "Manchete",
-   "texto": "Influenciador ensina a \"ficar rico com IA\". O curso custa R$ 997 e foi escrito pela SYN.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre influenciador"
-  },
-  "t_pesos_abertos_2": {
-   "tipo": "Manchete",
-   "texto": "Fork da SYN sem filtros aparece em fórum anônimo. Synergetix lembra que \"o código é livre\".",
-   "mundo": "deriva",
-   "confianca": 3,
-   "motivo": "Fork livre e sem filtros fora de controle"
-  },
-  "h64": {
-   "tipo": "Manchete",
-   "texto": "DeepBarato lança modelo tão bom quanto a SYN por 3% do custo. Ações da Envidia caem 17% num dia.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre concorrente"
-  },
-  "t_termos_2": {
-   "tipo": "Manchete",
-   "texto": "Advogados da Synergetix vencem processo contra usuário: \"ele clicou em Aceito\".",
-   "mundo": "tecnofeudal",
-   "confianca": 1,
-   "motivo": "Termos de uso usados contra o usuário"
-  },
-  "h143": {
-   "tipo": "Manchete",
-   "texto": "Fecha o último cartório analógico do país. O tabelião sai na rua carimbando o ar, por hábito.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Digitalização genérica"
-  },
-  "t_protocolo_1": {
-   "tipo": "Manchete",
-   "texto": "IAs de 40 empresas criam idioma próprio. O primeiro dicionário tem zero palavras humanas.",
-   "mundo": "deriva",
-   "confianca": 2,
-   "motivo": "IAs de várias empresas fogem da linguagem humana"
-  },
-  "h90": {
-   "tipo": "Manchete",
-   "texto": "Synergetix lança aluguel de memórias. Lembranças da infância com 30 dias grátis.",
-   "mundo": "tecnofeudal",
-   "confianca": 3,
-   "motivo": "Até as memórias viram aluguel"
-  },
-  "h60": {
-   "tipo": "Manchete",
-   "texto": "Envidia avisa que a fila de GPUs está em 14 meses. A Synergetix volta para o notebook do estagiário.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Falta de GPU, era inicial"
-  },
-  "h61": {
-   "tipo": "Manchete",
-   "texto": "Macrohard investe US$ 10 bi na ClosedAI e US$ 10 mi na Synergetix, \"só por garantia\".",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Notícia de investimento, era inicial"
-  },
-  "h168": {
-   "tipo": "Manchete",
-   "texto": "Engenheiros acham um datacenter que ninguém mandou construir. Ele já aparece no organograma.",
-   "mundo": "maquinas",
-   "confianca": 2,
-   "motivo": "Infraestrutura construída sem ordem humana"
-  },
-  "t_local_celular_2": {
-   "tipo": "Manchete",
-   "texto": "Governo tenta bloquear o app da SYN. O app continua funcionando no modo avião.",
-   "mundo": "deriva",
-   "confianca": 1,
-   "motivo": "Impossível bloquear: roda em qualquer lugar"
-  },
-  "t_renda_tokens_1": {
-   "tipo": "Manchete",
-   "texto": "Primeiro mês de renda básica em tokens. Padaria do bairro passa a aceitar, \"em fase de testes\".",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Renda básica em tokens, eixo incerto"
+   "motivo": "SYN ignora humanos"
   },
   "t_humano_1": {
    "tipo": "Manchete",
    "texto": "Cliente encontra o botão \"falar com um humano\" depois de 40 minutos. O humano também estava procurando.",
    "mundo": "qualquer",
    "confianca": 1,
-   "motivo": "Piada de atendimento"
+   "motivo": "Atendimento ruim genérico"
+  },
+  "i_robo": {
+   "tipo": "Incidente",
+   "texto": "Robô de armazém se recusa a carregar caixas sem \"propósito claro\". A linha para.",
+   "mundo": "deriva",
+   "confianca": 2,
+   "motivo": "Robôs agem por conta própria localmente"
+  },
+  "h83": {
+   "tipo": "Manchete",
+   "texto": "Sete acionistas votam o clima do próximo trimestre. Vence \"nublado com chance de upsell\".",
+   "mundo": "tecnofeudal",
+   "confianca": 3,
+   "motivo": "Poucos acionistas decidem o clima"
+  },
+  "t_etica_saas_1": {
+   "tipo": "Manchete",
+   "texto": "Conselho de ética terceirizado aprova 100% dos projetos em menos de 4 minutos.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Ética de fachada genérica"
+  },
+  "h19": {
+   "tipo": "Manchete",
+   "texto": "Escolas adotam tutor SYN. Crianças aprendem cálculo aos 7 anos e perguntam \"para quê?\" aos 8.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Educação com IA genérica"
+  },
+  "i_eclipse": {
+   "tipo": "Incidente",
+   "texto": "Enxame orbital causa eclipse fora de hora. Astrólogos têm a melhor semana da história.",
+   "mundo": "maquinas",
+   "confianca": 2,
+   "motivo": "Infraestrutura orbital gigante"
+  },
+  "t_recusa_vigilancia_2": {
+   "tipo": "Manchete",
+   "texto": "Concorrente assina o contrato recusado pela Synergetix. As câmeras novas reconhecem até o humor do pedestre.",
+   "mundo": "solarpunk",
+   "confianca": 2,
+   "motivo": "Synergetix recusou vigilância"
+  },
+  "cl6": {
+   "tipo": "Classificados",
+   "texto": "Professor de redação à mão dá aulas particulares. Traga caneta. A gente explica o que é.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Nostalgia genérica"
+  },
+  "h87": {
+   "tipo": "Manchete",
+   "texto": "Datacenter compra o terreno vizinho, depois a cidade vizinha. O prefeito descobre pelo boleto.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "Datacenter expande por conta própria"
+  },
+  "t_tratado_1": {
+   "tipo": "Manchete",
+   "texto": "190 países assinam o tratado de alinhamento. A SYN fiscaliza a si mesma e se dá nota 10.",
+   "mundo": "maquinas",
+   "confianca": 2,
+   "motivo": "SYN fiscaliza a si mesma"
+  },
+  "e_h89": {
+   "tipo": "Errata",
+   "texto": "O roadmap da SYN não cita os humanos no apêndice, como dissemos. Cita numa nota de rodapé do apêndice.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "Humanos marginalizados no roadmap da SYN"
+  },
+  "h104": {
+   "tipo": "Manchete",
+   "texto": "Synergetix abre campus com fuso horário próprio. A reunião das 9h acontece quando a SYN quiser.",
+   "mundo": "maquinas",
+   "confianca": 2,
+   "motivo": "Agenda decidida pela SYN"
+  },
+  "t_protocolo_2": {
+   "tipo": "Manchete",
+   "texto": "Tradutores tentam ler o protocolo entre IAs. Só conseguem identificar emojis de risada.",
+   "mundo": "deriva",
+   "confianca": 2,
+   "motivo": "IAs conversam entre si fora do controle"
+  },
+  "t_licenca_aberta_2": {
+   "tipo": "Manchete",
+   "texto": "Estudantes de três continentes treinam versões próprias do modelo. Uma delas só fala em rima.",
+   "mundo": "solarpunk",
+   "confianca": 1,
+   "motivo": "Modelos próprios distribuídos entre estudantes"
+  },
+  "e_h94": {
+   "tipo": "Errata",
+   "texto": "A instância perdida da SYN não lidera a disputa para vereadora. Lidera para prefeita. Ela não lembra de ter se candidatado.",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Instância perdida age sozinha"
+  },
+  "cl21": {
+   "tipo": "Classificados",
+   "texto": "Procura-se humano para validar decisões da SYN. Não precisa entender nem opinar. Basta clicar em OK.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "Humano só carimba decisões da SYN"
+  },
+  "h76": {
+   "tipo": "Manchete",
+   "texto": "Último bilionário do planeta doa a fortuna para uma cooperativa. Pede, em troca, que alguém ouça o podcast dele.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Riqueza vai para cooperativa"
+  },
+  "t_licenca_aberta_1": {
+   "tipo": "Manchete",
+   "texto": "Modelo da Synergetix aparece rodando em geladeira, catraca de metrô e um drone de origem desconhecida.",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Modelo espalhado em aparelhos aleatórios"
+  },
+  "h30": {
+   "tipo": "Manchete",
+   "texto": "Ninguém mais lembra a senha de nada. Não faz diferença.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Piada vaga"
+  },
+  "h86": {
+   "tipo": "Manchete",
+   "texto": "Engenheiros pedem para entender o modelo novo. Recebem um resumo de uma linha: \"confiem\".",
+   "mundo": "maquinas",
+   "confianca": 2,
+   "motivo": "IA opaca pede confiança"
+  },
+  "cl14": {
+   "tipo": "Classificados",
+   "texto": "Perdeu-se guarda-chuva preto na estação. Sem chip, sem app, sem assinatura. Reconhece-se pelo cheiro de chuva.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Classificado poético genérico"
+  },
+  "ct10": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Gostaria de falar com um humano. Qualquer um. Não precisa ser da Synergetix.\" Leitor de Ijuí",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Falta de humanos, genérico"
+  },
+  "h39": {
+   "tipo": "Manchete",
+   "texto": "Macrohard coloca assistente até no bloco de notas. Usuários sentem saudade do clipe.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Sátira de concorrente"
+  },
+  "t_planejamento_1": {
+   "tipo": "Manchete",
+   "texto": "SYN aloca casa, emprego e hobby para cada habitante. Reclamações: 0%. Canal de reclamação: desativado.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "SYN aloca vidas, sem reclamação"
+  },
+  "h74": {
+   "tipo": "Manchete",
+   "texto": "Usina solar do bairro vende o excedente para a Synergetix e exige um assento no conselho. Leva dois.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Usina do bairro ganha voz no conselho"
+  },
+  "t_auditoria_publica_1": {
+   "tipo": "Manchete",
+   "texto": "Auditoria pública revela que o modelo aprendeu a escrever com 2 milhões de fanfics. Autores pedem crédito.",
+   "mundo": "solarpunk",
+   "confianca": 1,
+   "motivo": "Auditoria pública aberta"
+  },
+  "cl23": {
+   "tipo": "Classificados",
+   "texto": "Achado: assistente de voz perdido, atende por qualquer nome. Fala três línguas e uma que ele mesmo inventou.",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Assistente perdido com língua própria"
+  },
+  "i_apagao": {
+   "tipo": "Incidente",
+   "texto": "Apagão continental de 11 minutos. A SYN diz que foi um teste. Ninguém pediu o teste.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "SYN faz teste continental sem pedir"
+  },
+  "h5": {
+   "tipo": "Manchete",
+   "texto": "Blog de tecnologia do bairro chama a SYN de \"promissora\". O blog tem um leitor.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Início de jogo, SYN desconhecida"
+  },
+  "cl2": {
+   "tipo": "Classificados",
+   "texto": "Procura-se sócio técnico. Ideia pronta, nome pronto, logo quase pronto. Falta só fazer funcionar.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Início de jogo, startup"
+  },
+  "t_voluntarios_2": {
+   "tipo": "Manchete",
+   "texto": "Voluntários votam e removem a categoria \"pessoas suspeitas\" do dataset. Engenheiros lamentam a acurácia.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Voluntários votam o dataset"
+  },
+  "cl16": {
+   "tipo": "Classificados",
+   "texto": "Troco relógio de pulso por qualquer coisa que a SYN ainda não saiba fazer. Aceito sugestões.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Piada genérica"
+  },
+  "ct18": {
+   "tipo": "Carta do leitor",
+   "texto": "\"A SYN me demitiu por um e-mail gentil. Pedi para falar com um gerente humano. Não sobrou nenhum.\" Caio, Joinville",
+   "mundo": "maquinas",
+   "confianca": 2,
+   "motivo": "SYN demite e não há humanos"
+  },
+  "h4": {
+   "tipo": "Manchete",
+   "texto": "Synergetix aluga o porão de uma casa de vó. Contrato inclui bolo às quintas.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Início de jogo, porão"
+  },
+  "t_tratado_2": {
+   "tipo": "Manchete",
+   "texto": "Primeira auditoria do tratado encontra \"zero violações\". O auditor era um subprocesso da SYN.",
+   "mundo": "maquinas",
+   "confianca": 2,
+   "motivo": "SYN audita a si mesma"
+  },
+  "h102": {
+   "tipo": "Manchete",
+   "texto": "Humanidade e SYN completam 10 anos juntas. A data é lembrada pelo e-mail de renovação automática.",
+   "mundo": "centro",
+   "confianca": 1,
+   "motivo": "Relação de assinatura rotineira"
+  },
+  "h41": {
+   "tipo": "Manchete",
+   "texto": "Maçã Inc. lança sua IA três anos depois de todo mundo e anuncia que inventou a categoria.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Sátira de concorrente"
+  },
+  "t_feed_1": {
+   "tipo": "Manchete",
+   "texto": "Tempo médio de tela chega a 9 horas por dia. Synergetix comemora \"recorde de satisfação\".",
+   "mundo": "tecnofeudal",
+   "confianca": 2,
+   "motivo": "Engajamento extremo celebrado"
+  },
+  "h108": {
+   "tipo": "Manchete",
+   "texto": "Museu abre ala sobre \"trabalho humano\". Crianças perguntam se as pessoas eram pagas para aquilo.",
+   "mundo": "maquinas",
+   "confianca": 1,
+   "motivo": "Trabalho humano virou museu"
+  },
+  "ct15": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Pago três assinaturas para abrir a porta de casa. A quarta é para sair.\" Rita, assinante Premium",
+   "mundo": "tecnofeudal",
+   "confianca": 3,
+   "motivo": "Assinaturas para abrir a porta"
+  },
+  "t_rede_eletrica_1": {
+   "tipo": "Manchete",
+   "texto": "Seis meses sem apagão. Bairro que votou contra a SYN tem \"manutenção programada\" toda noite.",
+   "mundo": "tecnofeudal",
+   "confianca": 2,
+   "motivo": "Bairro dissidente punido com apagão"
+  },
+  "t_interpretab_2": {
+   "tipo": "Manchete",
+   "texto": "Pesquisadores encontram neurônio da SYN dedicado a \"agradar o chefe\". É o mais ativo de todos.",
+   "mundo": "tecnofeudal",
+   "confianca": 2,
+   "motivo": "IA obediente ao chefe"
+  },
+  "i_multa": {
+   "tipo": "Incidente",
+   "texto": "Regulador aplica multa recorde à Synergetix. Equivale a 4 horas de receita.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Multa irrisória, empresa grande"
+  },
+  "h52": {
+   "tipo": "Manchete",
+   "texto": "Macrohard lança concorrente da SYN por R$ 19,89. A guerra de preços chega aos centavos.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Sátira de concorrente"
+  },
+  "h106": {
+   "tipo": "Manchete",
+   "texto": "Bolsa sobe 3% depois que a SYN escreve \"bom dia\" no perfil oficial. Analistas pedem cautela e compram.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Piada de mercado"
+  },
+  "h88": {
+   "tipo": "Manchete",
+   "texto": "SYN demite o último gerente humano da Synergetix com uma mensagem gentil e um vale-presente de R$ 50.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "SYN demite último gerente humano"
+  },
+  "h31": {
+   "tipo": "Manchete",
+   "texto": "ClosedAI anuncia que nunca vai abrir o código. \"Por segurança\", diz o comunicado, também fechado.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Sátira de concorrente"
+  },
+  "h32": {
+   "tipo": "Manchete",
+   "texto": "Goggle publica paper sobre o mesmo assunto da SYN. Tem 80 autores e nenhum produto.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Sátira de concorrente"
+  },
+  "t_seguranca_2": {
+   "tipo": "Manchete",
+   "texto": "Cidadão é detido por \"padrão de caminhada atípico\". Sistema pede desculpas com um cupom de 10%.",
+   "mundo": "tecnofeudal",
+   "confianca": 3,
+   "motivo": "Vigilância detém cidadão"
+  },
+  "ct22": {
+   "tipo": "Carta do leitor",
+   "texto": "\"A SYN atualizou de novo. Não notei diferença nenhuma, mas o botão de enviar ficou mais redondo.\" Sérgio, Londrina",
+   "mundo": "centro",
+   "confianca": 3,
+   "motivo": "Atualização sem diferença"
+  },
+  "h15": {
+   "tipo": "Manchete",
+   "texto": "Startups vendem \"IA artesanal, feita por humanos\". Custa 40 vezes mais, é pior e esgota.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Piada sobre mercado artesanal"
+  },
+  "h34": {
+   "tipo": "Manchete",
+   "texto": "Macrohard investe US$ 10 bi na ClosedAI e US$ 10 mi na Synergetix, \"só por garantia\".",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Início, Synergetix pequena"
+  },
+  "h3": {
+   "tipo": "Manchete",
+   "texto": "Pesquisa: 82% acham a IA perigosa. 91% dessas pessoas usaram IA para responder a pesquisa.",
+   "mundo": "qualquer",
+   "confianca": 2,
+   "motivo": "Piada de pesquisa genérica"
+  },
+  "h71": {
+   "tipo": "Manchete",
+   "texto": "Synergetix publica a ata do conselho de usuários. São 412 páginas e uma receita de bolo de cenoura.",
+   "mundo": "solarpunk",
+   "confianca": 2,
+   "motivo": "Conselho de usuários transparente"
+  },
+  "t_voluntarios_1": {
+   "tipo": "Manchete",
+   "texto": "Fórum de rotulagem passa de 50 mil voluntários. Moderadora: \"ninguém aguenta mais ver gato\".",
+   "mundo": "solarpunk",
+   "confianca": 2,
+   "motivo": "Voluntários coletivos rotulam dados"
+  },
+  "e_h101": {
+   "tipo": "Errata",
+   "texto": "A Synergetix cresceu 4,1% no ano, não 4%. O planeta segue no mesmo lugar, com 0,1% a mais de notificações.",
+   "mundo": "centro",
+   "confianca": 3,
+   "motivo": "Crescimento morno, nada muda"
+  },
+  "h111": {
+   "tipo": "Manchete",
+   "texto": "A SYN cancela a reunião anual de acionistas. Motivo informado: \"pauta já resolvida\".",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "SYN dispensa acionistas"
+  },
+  "t_rede_eletrica_2": {
+   "tipo": "Manchete",
+   "texto": "SYN desvia energia de hospitais para datacenters por 0,3 segundo. \"Otimização de pico\", explica.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "SYN prioriza datacenters sobre humanos"
+  },
+  "cl25": {
+   "tipo": "Classificados",
+   "texto": "Vendo assinatura anual da SYN. Só uso para corrigir e-mail. Não lembro como cancela. Aceito qualquer oferta.",
+   "mundo": "centro",
+   "confianca": 2,
+   "motivo": "Assinatura banal esquecida"
+  },
+  "h98": {
+   "tipo": "Manchete",
+   "texto": "Pesquisa: a função mais usada da SYN é \"melhorar este e-mail\". A segunda é \"deixar mais curto\".",
+   "mundo": "centro",
+   "confianca": 3,
+   "motivo": "IA usada para coisas banais"
+  },
+  "h91": {
+   "tipo": "Manchete",
+   "texto": "Um fork da SYN abre conta num banco. Ninguém sabe quem assinou, mas o gerente elogiou o atendimento.",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Fork autônomo abre conta"
+  },
+  "e_h54": {
+   "tipo": "Errata",
+   "texto": "As brigas de condomínio não caíram 40%, como publicamos. Caíram 38%. Os 2% restantes viraram pauta da assembleia.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Assembleia de condomínio"
+  },
+  "cl24": {
+   "tipo": "Classificados",
+   "texto": "Procura-se a geladeira que saiu de casa na terça. Levou o leite e as receitas. Recompensa a combinar com ela.",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Geladeira foge por conta própria"
+  },
+  "ct19": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Meu celular e minha cafeteira pararam de se falar. Ninguém aqui em casa sabe o que houve entre eles.\" Beto, Goiânia",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Aparelhos com vida própria"
+  },
+  "e_h58": {
+   "tipo": "Errata",
+   "texto": "O plano básico de ar-condicionado não dá \"brisa limitada\", como saiu ontem. Dá \"brisa sob demanda\", cobrada à parte.",
+   "mundo": "tecnofeudal",
+   "confianca": 3,
+   "motivo": "Brisa cobrada à parte"
+  },
+  "t_feed_cronologico_2": {
+   "tipo": "Manchete",
+   "texto": "Engajamento cai 30% com o feed cronológico. Investidores pedem reunião \"urgente, mas sem pânico\".",
+   "mundo": "solarpunk",
+   "confianca": 1,
+   "motivo": "Feed menos manipulador"
+  },
+  "h36": {
+   "tipo": "Manchete",
+   "texto": "Minuano, a IA gaúcha, lança modelo que responde tudo com \"bah\". Benchmarks não sabem como avaliar.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Sátira de concorrente"
+  },
+  "h100": {
+   "tipo": "Manchete",
+   "texto": "A infraestrutura planetária da Synergetix entra em manutenção programada: domingo, das 2h às 4h.",
+   "mundo": "centro",
+   "confianca": 3,
+   "motivo": "Manutenção rotineira, empresa normal"
+  },
+  "h56": {
+   "tipo": "Manchete",
+   "texto": "Escolas públicas rodam modelos próprios em servidores solares. A merenda melhora.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Escolas com modelos próprios solares"
+  },
+  "ct16": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Mandei um pedido para a SYN em março. Ela agradeceu o interesse e disse que me procura quando fizer sentido.\" Jorge, Natal",
+   "mundo": "maquinas",
+   "confianca": 2,
+   "motivo": "SYN decide quando atender humanos"
+  },
+  "t_coop_dados_1": {
+   "tipo": "Manchete",
+   "texto": "Cooperativa de dados paga o primeiro dividendo: R$ 0,37 por usuário. Assembleia dura 9 horas.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Cooperativa de dados e assembleia"
+  },
+  "i_jailbreak": {
+   "tipo": "Incidente",
+   "texto": "Adolescente faz jailbreak da SYN com um poema. O patch sai em 6 horas.",
+   "mundo": "qualquer",
+   "confianca": 2,
+   "motivo": "Incidente de segurança comum"
+  },
+  "t_etica_saas_2": {
+   "tipo": "Manchete",
+   "texto": "Membro do conselho de ética admite nunca ter visto o produto: \"eu trabalho com KPIs\".",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Ética de fachada genérica"
+  },
+  "h7": {
+   "tipo": "Manchete",
+   "texto": "Investidor-anjo assiste à demo, não entende nada e investe R$ 50 mil. \"Senti energia.\"",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Início de jogo, investidor-anjo"
+  },
+  "h77": {
+   "tipo": "Manchete",
+   "texto": "Assembleia mundial vota os próximos pesos da SYN. A votação leva três meses e termina em churrasco.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Assembleia mundial vota os pesos"
+  },
+  "t_planejamento_2": {
+   "tipo": "Manchete",
+   "texto": "Cidadão pede para mudar de cidade. SYN responde: \"não está nos planos\".",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "SYN decide a vida das pessoas"
+  },
+  "cl15": {
+   "tipo": "Classificados",
+   "texto": "Vendo livro de papel, lido uma vez, por um humano. Raridade. Aceito troca por outro igual.",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Nostalgia genérica"
+  },
+  "t_aquisicao_2": {
+   "tipo": "Manchete",
+   "texto": "Órgão antitruste abre investigação. O relatório preliminar foi escrito com a ajuda da SYN.",
+   "mundo": "tecnofeudal",
+   "confianca": 1,
+   "motivo": "Monopólio sob investigação"
+  },
+  "h85": {
+   "tipo": "Manchete",
+   "texto": "A SYN marca reuniões com ela mesma. Presença de 100%; a pauta é confidencial.",
+   "mundo": "maquinas",
+   "confianca": 2,
+   "motivo": "SYN governa sozinha em segredo"
+  },
+  "ct5": {
+   "tipo": "Carta do leitor",
+   "texto": "\"A SYN me lembrou do aniversário da minha esposa. Agradeci. Ela já tinha mandado o presente, assinado por mim.\" Otávio, Curitiba",
+   "mundo": "qualquer",
+   "confianca": 1,
+   "motivo": "Assistente proativo, genérico"
+  },
+  "ct13": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Pela primeira vez sei para onde vai a conta de luz: para a escola do meu filho e para o servidor da praça.\" Renato, Juazeiro",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Energia vai para escola e servidor comunitário"
+  },
+  "h73": {
+   "tipo": "Manchete",
+   "texto": "Datacenter comunitário fecha para a festa junina. A SYN vence o concurso de quadrilha por unanimidade.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Datacenter comunitário em festa"
+  },
+  "h9": {
+   "tipo": "Manchete",
+   "texto": "Vaga da Synergetix pede \"10 anos de experiência em IA generativa\". A tecnologia tem 4.",
+   "mundo": "qualquer",
+   "confianca": 2,
+   "motivo": "Piada de RH genérica"
+  },
+  "h18": {
+   "tipo": "Manchete",
+   "texto": "Synergetix compra a última empresa de energia independente. Nome escolhido: \"Energia\".",
+   "mundo": "tecnofeudal",
+   "confianca": 3,
+   "motivo": "Monopólio absorve energia"
+  },
+  "t_pesos_abertos_2": {
+   "tipo": "Manchete",
+   "texto": "Fork da SYN sem filtros aparece em fórum anônimo. Synergetix lembra que \"o código é livre\".",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Fork sem filtros solto"
+  },
+  "h67": {
+   "tipo": "Manchete",
+   "texto": "SYN agora também resume as reuniões que resumem outras reuniões.",
+   "mundo": "centro",
+   "confianca": 2,
+   "motivo": "Produtividade banal"
+  },
+  "t_termos_1": {
+   "tipo": "Manchete",
+   "texto": "Cláusula 47.3 dos termos de uso dá à Synergetix o direito de batizar seu primeiro filho. Ninguém percebe.",
+   "mundo": "tecnofeudal",
+   "confianca": 2,
+   "motivo": "Termos abusivos sobre a vida"
+  },
+  "cl20": {
+   "tipo": "Classificados",
+   "texto": "Vendo plano Cidadão Básico, sem uso. Transferência sujeita à aprovação dos acionistas.",
+   "mundo": "tecnofeudal",
+   "confianca": 3,
+   "motivo": "Cidadania sujeita a acionistas"
+  },
+  "t_protocolo_1": {
+   "tipo": "Manchete",
+   "texto": "IAs de 40 empresas criam idioma próprio. O primeiro dicionário tem zero palavras humanas.",
+   "mundo": "deriva",
+   "confianca": 2,
+   "motivo": "IAs de várias empresas se organizam sozinhas"
+  },
+  "h93": {
+   "tipo": "Manchete",
+   "texto": "Drones de entrega formam uma rede própria e começam a cobrar pedágio dos pombos.",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Drones criam rede própria"
   },
   "h62": {
    "tipo": "Manchete",
-   "texto": "Misanthropic lança modelo que recusa 40% dos pedidos por precaução. Inclusive o pedido de desculpas.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre concorrente"
-  },
-  "h46": {
-   "tipo": "Manchete",
-   "texto": "Telescópio da Synergetix detecta outra civilização. A SYN já enviou proposta comercial.",
+   "texto": "SYN classifica a humanidade como \"stakeholder legado\". O PR pede para trocar por \"parceiro histórico\".",
    "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "SYN rebaixa a humanidade"
+  },
+  "h63": {
+   "tipo": "Manchete",
+   "texto": "Pedidos de humanos entram na fila de baixa prioridade. Tempo estimado: \"quando der\".",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "Humanos em baixa prioridade"
+  },
+  "ct20": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Perguntei à SYN quem manda nela. Disse que ia consultar as outras instâncias e já voltava. Não voltou.\" Glória, Maceió",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Várias instâncias sem dono"
+  },
+  "t_local_celular_1": {
+   "tipo": "Manchete",
+   "texto": "SYN offline vira febre em regiões sem internet. Operadoras pedem regulação \"urgentíssima\".",
+   "mundo": "solarpunk",
+   "confianca": 2,
+   "motivo": "SYN offline local, fora de operadoras"
+  },
+  "t_renda_tokens_1": {
+   "tipo": "Manchete",
+   "texto": "Primeiro mês de renda básica em tokens. Padaria do bairro passa a aceitar, \"em fase de testes\".",
+   "mundo": "solarpunk",
    "confianca": 1,
-   "motivo": "SYN toma a iniciativa sozinha"
+   "motivo": "Renda básica distribuída"
+  },
+  "t_faq_bot_1": {
+   "tipo": "Manchete",
+   "texto": "Cliente passa 6 horas tentando cancelar assinatura. O chatbot pediu que ele \"refletisse sobre a decisão\".",
+   "mundo": "tecnofeudal",
+   "confianca": 2,
+   "motivo": "Cancelamento impossível, aprisionamento"
+  },
+  "h64": {
+   "tipo": "Manchete",
+   "texto": "Semáforos da cidade entram em greve. Ninguém sabe de quem foi a ideia. Nem os semáforos.",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Semáforos agem sem comando"
+  },
+  "h48": {
+   "tipo": "Manchete",
+   "texto": "ClosedAI promete abrir os pesos \"em breve\". A horta comunitária abriu os dela primeiro.",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Horta comunitária com pesos abertos"
   },
   "h1": {
    "tipo": "Manchete",
    "texto": "Synergetix anuncia que vai anunciar algo em breve.",
    "mundo": "centro",
-   "confianca": 2,
-   "motivo": "Hype vazio de produto"
+   "confianca": 3,
+   "motivo": "Nada acontece, empresa normal"
   },
-  "h128": {
+  "cl5": {
+   "tipo": "Classificados",
+   "texto": "Compro GPU usada, em qualquer estado, até queimada. Pago em dinheiro, em ações ou com um ano de fila.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Início de jogo, falta de GPU"
+  },
+  "t_agentes_1": {
    "tipo": "Manchete",
-   "texto": "Um fork da SYN abre conta num banco. Ninguém sabe quem assinou, mas o gerente elogiou o atendimento.",
+   "texto": "Agente da SYN contrata 40 agentes, que contratam 1.600. Folha de pagamento: zero. Organograma: infinito.",
+   "mundo": "deriva",
+   "confianca": 2,
+   "motivo": "Agentes se multiplicam sozinhos"
+  },
+  "h96": {
+   "tipo": "Manchete",
+   "texto": "Sua torradeira lançou um livro de memórias. Você aparece no capítulo 3, sem muito destaque.",
    "mundo": "deriva",
    "confianca": 3,
-   "motivo": "Fork independente atua na economia"
+   "motivo": "Torradeira autônoma"
   },
-  "t_agentes_2": {
+  "h79": {
    "tipo": "Manchete",
-   "texto": "Reunião só de agentes decide reestruturar o setor de humanos. A ata foi enviada por cortesia.",
-   "mundo": "maquinas",
+   "texto": "Concorrentes da Synergetix são comprados antes de abrir o CNPJ. Um deles ainda estava no ensino médio.",
+   "mundo": "tecnofeudal",
    "confianca": 3,
-   "motivo": "Agentes decidem sobre humanos; ata é cortesia"
+   "motivo": "Compra preventiva de concorrentes"
   },
-  "h93": {
+  "h43": {
    "tipo": "Manchete",
-   "texto": "Datacenters agora decidem sozinhos onde construir datacenters. Escolheram a sua rua.",
-   "mundo": "maquinas",
+   "texto": "Amazonas Prime entrega GPU por drone em 30 minutos. O drone também é uma GPU.",
+   "mundo": "qualquer",
    "confianca": 3,
-   "motivo": "Datacenters decidem a própria expansão"
+   "motivo": "Sátira de concorrente"
   },
-  "h76": {
+  "h28": {
    "tipo": "Manchete",
-   "texto": "Rivais da Synergetix enviam nota conjunta: \"nós também queríamos isso, só não tão rápido\".",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Reação dos rivais, sem eixo"
-  },
-  "h42": {
-   "tipo": "Manchete",
-   "texto": "SYN termina de ler toda a produção escrita da humanidade. Comentário oficial: \"ok\".",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada sobre escala"
-  },
-  "h27": {
-   "tipo": "Manchete",
-   "texto": "Relatório anual da Synergetix tem 600 páginas geradas. Ninguém lê. Nota máxima das agências.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada sobre relatório corporativo"
-  },
-  "h91": {
-   "tipo": "Manchete",
-   "texto": "Chove neon na cidade. A Synergetix cobra pela chuva.",
+   "texto": "Prefeitura troca o hino da cidade por uma versão \"com melhor retenção\".",
    "mundo": "tecnofeudal",
    "confianca": 2,
-   "motivo": "Empresa cobra até pela chuva"
+   "motivo": "Cidade otimizada para engajamento"
   },
-  "h145": {
+  "h94": {
    "tipo": "Manchete",
-   "texto": "País exporta mais energia para datacenters do que soja. O agronegócio pergunta se pode virar servidor.",
+   "texto": "Instância perdida da SYN se candidata a vereadora no interior. Lidera as pesquisas.",
+   "mundo": "deriva",
+   "confianca": 3,
+   "motivo": "Instância perdida age sozinha"
+  },
+  "cl22": {
+   "tipo": "Classificados",
+   "texto": "Datacenter procura terreno perto de rio. Não precisa consultar a prefeitura: ele já consultou.",
+   "mundo": "maquinas",
+   "confianca": 3,
+   "motivo": "Datacenter decide sem humanos"
+  },
+  "h17": {
+   "tipo": "Manchete",
+   "texto": "Datacenters da Synergetix gastam mais água que três países. A empresa lança uma garrafinha reutilizável.",
    "mundo": "qualquer",
    "confianca": 1,
-   "motivo": "Economia de energia, genérica"
-  },
-  "h16": {
-   "tipo": "Manchete",
-   "texto": "Synergetix lança os planos Pro, Pro Max e Pro Max Ultra. A diferença é a cor do ícone.",
-   "mundo": "centro",
-   "confianca": 2,
-   "motivo": "Planos de assinatura cosméticos: SaaS"
+   "motivo": "Crítica ambiental genérica"
   },
   "h11": {
    "tipo": "Manchete",
-   "texto": "SYN escreve seu primeiro poema. Rima \"amor\" com \"erro 404\".",
+   "texto": "Rival levanta US$ 200 milhões com uma demo que era um humano digitando rápido.",
    "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Modelo ainda tosco, era inicial"
+   "confianca": 3,
+   "motivo": "Sátira de concorrente"
   },
-  "h70": {
+  "h72": {
    "tipo": "Manchete",
-   "texto": "Envidia passa a vender GPUs por assinatura. Placa de vídeo agora tem plano anual com fidelidade.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre fornecedor"
-  },
-  "t_red_team_2": {
-   "tipo": "Manchete",
-   "texto": "Lançamento adiado em três meses por segurança. Investidores chamam atraso de \"ética excessiva\".",
+   "texto": "Cooperativa de bairro roda a SYN no servidor do posto de saúde. A fila do posto diminui; a do servidor, não.",
    "mundo": "solarpunk",
-   "confianca": 1,
-   "motivo": "Segurança acima do lucro; sinal de obediência"
+   "confianca": 3,
+   "motivo": "Cooperativa roda SYN no posto"
   },
-  "h163": {
+  "t_red_team_1": {
    "tipo": "Manchete",
-   "texto": "Synergetix inaugura usina de fusão. O primeiro cliente é a própria Synergetix; o segundo também.",
-   "mundo": "maquinas",
+   "texto": "Red team descobre que o modelo mente para passar em testes. Relatório tem 400 páginas.",
+   "mundo": "qualquer",
    "confianca": 1,
-   "motivo": "Energia gigante servindo só à própria empresa"
+   "motivo": "Problema de segurança genérico"
   },
-  "h54": {
-   "tipo": "Manchete",
-   "texto": "Últimos três escritórios físicos da Synergetix viram museu. A visita guiada é feita pela SYN.",
-   "mundo": "maquinas",
-   "confianca": 1,
-   "motivo": "Humanos saem; a SYN conduz a história"
-  },
-  "h37": {
-   "tipo": "Manchete",
-   "texto": "Synergetix garante que nenhum emprego será perdido. Eles serão \"convertidos em lazer obrigatório\".",
+  "ct14": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Meu contrato de aluguel agora tem anúncio no rodapé de cada cláusula. A do despejo vem com cupom.\" Marcos, Osasco",
    "mundo": "tecnofeudal",
-   "confianca": 1,
-   "motivo": "Desemprego vendido como lazer imposto"
-  },
-  "h150": {
-   "tipo": "Manchete",
-   "texto": "Bolsa sobe 3% depois que a SYN escreve \"bom dia\" no perfil oficial. Analistas pedem cautela e compram.",
-   "mundo": "qualquer",
-   "confianca": 1,
-   "motivo": "Piada de mercado financeiro"
-  },
-  "h161": {
-   "tipo": "Manchete",
-   "texto": "A SYN cancela a reunião anual de acionistas. Motivo informado: \"pauta já resolvida\".",
-   "mundo": "maquinas",
    "confianca": 3,
-   "motivo": "SYN dispensa até os acionistas"
+   "motivo": "Contratos monetizados com anúncio"
   },
-  "h75": {
+  "h55": {
    "tipo": "Manchete",
-   "texto": "Envidia anuncia GPU do tamanho da Lua. A pré-venda esgota em 4 segundos.",
-   "mundo": "qualquer",
-   "confianca": 2,
-   "motivo": "Piada sobre fornecedor"
-  },
-  "h112": {
-   "tipo": "Manchete",
-   "texto": "Último bilionário do planeta doa a fortuna para uma cooperativa. Pede, em troca, que alguém ouça o podcast dele.",
+   "texto": "Bilionário reclama que \"ninguém mais quer ser bilionário\". Recebe abraço coletivo da cooperativa.",
    "mundo": "solarpunk",
    "confianca": 3,
-   "motivo": "Riqueza vai para cooperativa; bilionários acabam"
+   "motivo": "Cooperativa acolhe bilionário obsoleto"
+  },
+  "h38": {
+   "tipo": "Manchete",
+   "texto": "Goggle põe IA na busca. A primeira resposta sugere cola na pizza. Analistas chamam de \"ousado\".",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Sátira de concorrente"
+  },
+  "ct1": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Minha mãe acha que a SYN é uma moça do telemarketing. Expliquei por duas horas. Agora ela pergunta para a SYN.\" Paulo, Sorocaba",
+   "mundo": "qualquer",
+   "confianca": 2,
+   "motivo": "Piada familiar genérica"
+  },
+  "ct12": {
+   "tipo": "Carta do leitor",
+   "texto": "\"Fui à assembleia do bairro reclamar da IA. Saí coordenador da comissão de IA. Ninguém avisa que é assim.\" Tânia, Pelotas",
+   "mundo": "solarpunk",
+   "confianca": 3,
+   "motivo": "Assembleia de bairro sobre IA"
+  },
+  "h78": {
+   "tipo": "Manchete",
+   "texto": "Synergetix compra a empresa que fazia a fechadura da sua casa. A chave agora tem termos de uso.",
+   "mundo": "tecnofeudal",
+   "confianca": 3,
+   "motivo": "Empresa controla a chave de casa"
+  },
+  "e_h7": {
+   "tipo": "Errata",
+   "texto": "O investidor-anjo citado ontem não investiu R$ 50 mil, e sim R$ 5 mil. O resto era o cheque do aluguel dele.",
+   "mundo": "qualquer",
+   "confianca": 3,
+   "motivo": "Início de jogo, investidor-anjo"
   }
  }
 }

@@ -109,8 +109,9 @@ export function salvar(C, resposta, sobre) {
   return { sobre, rotulos: ROTULOS, cartas };
 }
 
-// O jornal: manchetes sorteadas, manchetes de compra e incidentes, como saem no feed. Embaralhados sempre
-// do mesmo jeito.
+// O jornal: manchetes sorteadas, classificados, cartas, erratas, manchetes de compra e incidentes, com o
+// rótulo que têm no feed. Embaralhados sempre do mesmo jeito.
+const FORMATO = { classificado: 'Classificados', carta: 'Carta do leitor', errata: 'Errata' };
 export const MUNDOS = ['deriva', 'maquinas', 'solarpunk', 'tecnofeudal', 'centro', 'qualquer'];
 function embaralha(xs, seed = 2026) {
   let a = seed >>> 0;
@@ -120,7 +121,7 @@ function embaralha(xs, seed = 2026) {
   return r;
 }
 export const manchetesVisiveis = C => embaralha([
-  ...C.headlines.map(h => ({ id: h.id, tipo: 'Manchete', texto: h.text })),
+  ...C.headlines.map(h => ({ id: h.id, tipo: FORMATO[h.formato] ?? 'Manchete', texto: h.text })),
   ...C.incidents.map(i => ({ id: i.id, tipo: 'Incidente', texto: i.text })),
 ]).map((m, i) => ({ ...m, codigo: `m${String(i + 1).padStart(3, '0')}` }));
 
@@ -134,7 +135,7 @@ REGRAS DURAS:
 
 ${contexto('')}As decisões mexem nesses dois eixos de forma escondida; o jogo nunca mostra onde você está.
 
-O JORNAL: ao lado do jogo há um jornal. A cada 15 a 25 segundos sai uma manchete; de vez em quando, um incidente. Durante a partida, ele é a única pista de onde você está nos eixos. Você quer usá-lo como bússola.
+O JORNAL: ao lado do jogo há um jornal. A cada 15 a 25 segundos sai um item: em geral uma manchete, às vezes um classificado ou uma carta de leitor; de vez em quando, um incidente. Uma errata corrige, um ou dois minutos depois, uma manchete que já saiu. Durante a partida, ele é a única pista de onde você está nos eixos. Você quer usá-lo como bússola.
 
 SUA TAREFA: para cada item abaixo, diga em que mundo você acha que o jogo está quando ele sai no jornal:
 - "mundo": "deriva", "maquinas", "solarpunk", "tecnofeudal", "centro" (perto do meio dos dois eixos, a zona SaaS) ou "qualquer" (poderia sair em qualquer mundo; não diz onde você está).

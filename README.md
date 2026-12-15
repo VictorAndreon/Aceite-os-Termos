@@ -7,6 +7,6 @@ Clicker satírico de IA: você dirige a Synergetix de um script de garagem até 
 - **Deploy:** todo push no `main` publica no GitHub Pages (`.github/workflows/pages.yml`), que roda os testes sem navegador e carimba o commit no cache do service worker.
 - **Ícones:** gerados a partir do chip SYN do `index.html` com `node tools/icons.mjs`.
 - **Testes:** `node --test` (Node 22+). Os testes de interface usam Playwright com Chromium.
-- **Bots:** `node tools/bots.mjs` mostra onde cada estilo de jogador termina (só lucro, compra tudo, leitores que miram um final só pelo texto). Detalhes em `docs/bots.md`.
+- **Bots:** `node tools/bots.mjs` mostra onde cada estilo de jogador termina (só lucro, compra tudo, leitores que miram um final pelo texto das cartas e do jornal). Detalhes em `docs/bots.md`.
 - **Telas e estilos:** `docs/telas.md` lista todas as telas e estados, o que o JavaScript espera do HTML e do CSS, e traz screenshots de referência. Para regenerar as imagens: `node tools/screenshots.mjs`.
 - **Design e plano:** pasta `docs/`.

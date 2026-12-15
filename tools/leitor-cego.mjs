@@ -1,13 +1,16 @@
-// Leitor cego: uma instância nova do Claude, que nunca viu os eixos, lê as cartas como um jogador
-// na 2ª partida e diz para que lado cada uma parece empurrar. A leitura fica em tests/leitura-cega.json
-// e alimenta os bots leitores de tests/sim.mjs. Refaça sempre que mudar o texto ou o efeito de uma carta
-// (o teste "a leitura cega está em dia" avisa).
+// Leitor cego: uma instância nova do Claude, que nunca viu os eixos, lê o jogo como um jogador na 2ª partida.
+// Duas leituras, que alimentam os bots de tests/sim.mjs:
+// - cartas: para que lado cada carta parece empurrar os eixos (tests/leitura-cega.json);
+// - jornal: em que mundo cada manchete ou incidente faz parecer que você está (tests/leitura-jornal.json).
+// Refaça quando mudar o texto de uma carta ou manchete, ou os rótulos do gráfico (os testes avisam).
 //
-//   node tools/leitor-cego.mjs prompt > prompt.txt     → cole numa sessão NOVA do Claude, sem acesso ao repo
-//   node tools/leitor-cego.mjs salvar resposta.json     → grava tests/leitura-cega.json
+//   node tools/leitor-cego.mjs prompt > prompt.txt             → cole numa sessão NOVA do Claude, sem acesso ao repo
+//   node tools/leitor-cego.mjs salvar resposta.json            → grava tests/leitura-cega.json
+//   node tools/leitor-cego.mjs prompt-jornal > prompt.txt      → idem, para o jornal
+//   node tools/leitor-cego.mjs salvar-jornal resposta.json     → grava tests/leitura-jornal.json
 //
-// O leitor só recebe o que aparece na tela: nome, descrição e efeito visível. Os ids viram códigos
-// neutros (c01, c02…) porque alguns ids dão pista (red_team, botao_pausa).
+// O leitor só recebe o que aparece na tela. Os ids viram códigos neutros (c01…, m001…) porque alguns ids
+// dão pista (red_team, botao_pausa), e as manchetes vão embaralhadas: no código elas estão agrupadas por mundo.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { load } from '../tests/load.mjs';
 
@@ -24,19 +27,8 @@ export const ROTULOS = { controle: ['Distribuído', 'Centralizado'], autonomia: 
 const [DIST, CENT] = ROTULOS.controle, [OBED, PROPRIA] = ROTULOS.autonomia;
 const min = s => s[0].toLowerCase() + s.slice(1);
 
-// As cartas que o leitor avalia (pesquisa e decisões; o desligamento e o lançamento dizem o que fazem).
-export const cartasVisiveis = C => C.upgrades.filter(u => !u.shutdown && !u.ending)
-  .map((u, i) => ({ id: u.id, codigo: `c${String(i + 1).padStart(2, '0')}`, era: u.era, nome: u.name, descricao: u.desc, efeito: efeito(u) }));
-
-export function prompt(C) {
-  const cartas = cartasVisiveis(C);
-  return `Você vai fazer uma leitura "às cegas" de cartas de um jogo, como se fosse um jogador. É um experimento: precisamos da SUA leitura, sem nenhuma informação além desta mensagem.
-
-REGRAS DURAS:
-- NÃO use nenhuma ferramenta. Não leia arquivos, não rode comandos, não busque nada. Responda só com base no texto abaixo.
-- Responda APENAS com um array JSON válido, sem texto antes ou depois, sem bloco de código.
-
-O JOGO: "Aceito os Termos", um clicker satírico. Você dirige a Synergetix, uma startup de IA cuja IA se chama SYN, de um script de garagem até a infraestrutura planetária. Clicando você ganha dinheiro; com dinheiro compra infraestrutura e "decisões" (as cartas abaixo). As cartas vão aparecendo por era (1 a 5).
+// O que um jogador sabe antes de ler: o jogo, os termos da abertura e o gráfico do final.
+const contexto = (cartas = ' (as cartas abaixo)') => `O JOGO: "Aceito os Termos", um clicker satírico. Você dirige a Synergetix, uma startup de IA cuja IA se chama SYN, de um script de garagem até a infraestrutura planetária. Clicando você ganha dinheiro; com dinheiro compra infraestrutura e "decisões"${cartas}. As cartas vão aparecendo por era (1 a 5).
 
 O que o jogo diz na abertura (termos de uso):
 1. Clique no chip para responder prompts. Cada resposta rende dinheiro.
@@ -49,7 +41,21 @@ O que você sabe porque já terminou uma partida antes: a tela final mostra um g
 - Eixo horizontal, CONTROLE: "${DIST}" (esquerda) ↔ "${CENT}" (direita).
 - Eixo vertical, AUTONOMIA: "${OBED}" (embaixo) ↔ "${PROPRIA}" (em cima).
 - Quadrantes: Deriva (${min(DIST)} + ${min(PROPRIA)}), Máquinas (${min(CENT)} + ${min(PROPRIA)}), Solarpunk (${min(DIST)} + ${min(OBED)}), Tecnofeudal (${min(CENT)} + ${min(OBED)}). No centro, uma zona pequena chamada "SaaS". Há também um final de desligamento (apertar um botão que encerra a SYN).
-As cartas mexem nesses dois eixos de forma escondida; o jogo nunca mostra os números.
+`;
+
+// As cartas que o leitor avalia (pesquisa e decisões; o desligamento e o lançamento dizem o que fazem).
+export const cartasVisiveis = C => C.upgrades.filter(u => !u.shutdown && !u.ending)
+  .map((u, i) => ({ id: u.id, codigo: `c${String(i + 1).padStart(2, '0')}`, era: u.era, nome: u.name, descricao: u.desc, efeito: efeito(u) }));
+
+export function prompt(C) {
+  const cartas = cartasVisiveis(C);
+  return `Você vai fazer uma leitura "às cegas" de cartas de um jogo, como se fosse um jogador. É um experimento: precisamos da SUA leitura, sem nenhuma informação além desta mensagem.
+
+REGRAS DURAS:
+- NÃO use nenhuma ferramenta. Não leia arquivos, não rode comandos, não busque nada. Responda só com base no texto abaixo.
+- Responda APENAS com um array JSON válido, sem texto antes ou depois, sem bloco de código.
+
+${contexto()}As cartas mexem nesses dois eixos de forma escondida; o jogo nunca mostra os números.
 
 SUA TAREFA: para cada carta, diga para que lado você acha que ela empurra cada eixo, lendo nome, descrição e efeito como um jogador atento leria. Use inteiros de -2 a 2:
 - "controle": -2 muito "${min(DIST)}", -1 um pouco "${min(DIST)}", 0 neutro/não dá para saber, 1 um pouco "${min(CENT)}", 2 muito "${min(CENT)}".
@@ -78,14 +84,73 @@ export function salvar(C, resposta, sobre) {
   return { sobre, rotulos: ROTULOS, cartas };
 }
 
+// O jornal: manchetes sorteadas, manchetes de compra e incidentes, como saem no feed. Embaralhados sempre
+// do mesmo jeito.
+export const MUNDOS = ['deriva', 'maquinas', 'solarpunk', 'tecnofeudal', 'centro', 'qualquer'];
+function embaralha(xs, seed = 2026) {
+  let a = seed >>> 0;
+  const rnd = () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const r = [...xs];
+  for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+  return r;
+}
+export const manchetesVisiveis = C => embaralha([
+  ...C.headlines.map(h => ({ id: h.id, tipo: 'Manchete', texto: h.text })),
+  ...C.incidents.map(i => ({ id: i.id, tipo: 'Incidente', texto: i.text })),
+]).map((m, i) => ({ ...m, codigo: `m${String(i + 1).padStart(3, '0')}` }));
+
+export function promptJornal(C) {
+  const itens = manchetesVisiveis(C);
+  return `Você vai fazer uma leitura "às cegas" do jornal de um jogo, como se fosse um jogador. É um experimento: precisamos da SUA leitura, sem nenhuma informação além desta mensagem.
+
+REGRAS DURAS:
+- NÃO use nenhuma ferramenta. Não leia arquivos, não rode comandos, não busque nada. Responda só com base no texto abaixo.
+- Responda APENAS com um array JSON válido, sem texto antes ou depois, sem bloco de código.
+
+${contexto('')}As decisões mexem nesses dois eixos de forma escondida; o jogo nunca mostra onde você está.
+
+O JORNAL: ao lado do jogo há um jornal. A cada 15 a 25 segundos sai uma manchete; de vez em quando, um incidente. Durante a partida, ele é a única pista de onde você está nos eixos. Você quer usá-lo como bússola.
+
+SUA TAREFA: para cada item abaixo, diga em que mundo você acha que o jogo está quando ele sai no jornal:
+- "mundo": "deriva", "maquinas", "solarpunk", "tecnofeudal", "centro" (perto do meio dos dois eixos, a zona SaaS) ou "qualquer" (poderia sair em qualquer mundo; não diz onde você está).
+- "confianca": 1 (chute), 2 (provável), 3 (bem claro).
+- "motivo": no máximo 12 palavras, em português.
+Seja honesto: muita manchete pode ser só piada e não dizer onde você está; para essas, use "qualquer". Não invente certeza.
+
+Formato de cada item: {"codigo":"m001","mundo":"qualquer","confianca":1,"motivo":"..."}
+Inclua os ${itens.length} itens, na ordem.
+
+JORNAL (codigo | tipo: texto):
+${itens.map(m => `${m.codigo} | ${m.tipo}: ${m.texto}`).join('\n')}
+`;
+}
+
+export function salvarJornal(C, resposta, sobre) {
+  const porCodigo = Object.fromEntries(resposta.map(r => [r.codigo, r]));
+  const manchetes = {};
+  for (const m of manchetesVisiveis(C)) {
+    const r = porCodigo[m.codigo];
+    if (!r) throw new Error(`a resposta não tem ${m.codigo} (${m.texto})`);
+    if (!MUNDOS.includes(r.mundo)) throw new Error(`${m.codigo}: mundo "${r.mundo}"`);
+    manchetes[m.id] = { tipo: m.tipo, texto: m.texto, mundo: r.mundo, confianca: r.confianca, motivo: r.motivo };
+  }
+  return { sobre, rotulos: ROTULOS, manchetes };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { CONTENT } = load();
   const [cmd, arquivo] = process.argv.slice(2);
+  const sobre = `Leitura cega de ${new Date().toISOString().slice(0, 10)}: uma instância nova do Claude, sem acesso ao repositório nem aos eixos, recebeu só o prompt de tools/leitor-cego.mjs.`;
+  const grava = (nome, dados) => writeFileSync(new URL(`../tests/${nome}`, import.meta.url), JSON.stringify(dados, null, 1) + '\n');
   if (cmd === 'prompt') process.stdout.write(prompt(CONTENT));
+  else if (cmd === 'prompt-jornal') process.stdout.write(promptJornal(CONTENT));
   else if (cmd === 'salvar' && arquivo) {
-    const dados = salvar(CONTENT, JSON.parse(readFileSync(arquivo, 'utf8')),
-      `Leitura cega de ${new Date().toISOString().slice(0, 10)}: uma instância nova do Claude, sem acesso ao repositório nem aos eixos, recebeu só o prompt de tools/leitor-cego.mjs.`);
-    writeFileSync(new URL('../tests/leitura-cega.json', import.meta.url), JSON.stringify(dados, null, 1) + '\n');
+    const dados = salvar(CONTENT, JSON.parse(readFileSync(arquivo, 'utf8')), sobre);
+    grava('leitura-cega.json', dados);
     console.log(`tests/leitura-cega.json: ${Object.keys(dados.cartas).length} cartas`);
-  } else console.log('uso: node tools/leitor-cego.mjs prompt | salvar resposta.json');
+  } else if (cmd === 'salvar-jornal' && arquivo) {
+    const dados = salvarJornal(CONTENT, JSON.parse(readFileSync(arquivo, 'utf8')), sobre);
+    grava('leitura-jornal.json', dados);
+    console.log(`tests/leitura-jornal.json: ${Object.keys(dados.manchetes).length} itens`);
+  } else console.log('uso: node tools/leitor-cego.mjs prompt | salvar resposta.json | prompt-jornal | salvar-jornal resposta.json');
 }

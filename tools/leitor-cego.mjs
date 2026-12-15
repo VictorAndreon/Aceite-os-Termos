@@ -19,6 +19,11 @@ const efeito = u => [
   u.effects.capacity ? `+${params(u.effects.capacity)} parâmetros` : '',
 ].filter(Boolean).join(' · ') || 'sem efeito na receita';
 
+// Os rótulos dos eixos no gráfico do final (drawPlot, em index.html). O leitor recebe os mesmos.
+export const ROTULOS = { controle: ['Distribuído', 'Centralizado'], autonomia: ['Obedece', 'Age por conta própria'] };
+const [DIST, CENT] = ROTULOS.controle, [OBED, PROPRIA] = ROTULOS.autonomia;
+const min = s => s[0].toLowerCase() + s.slice(1);
+
 // As cartas que o leitor avalia (pesquisa e decisões; o desligamento e o lançamento dizem o que fazem).
 export const cartasVisiveis = C => C.upgrades.filter(u => !u.shutdown && !u.ending)
   .map((u, i) => ({ id: u.id, codigo: `c${String(i + 1).padStart(2, '0')}`, era: u.era, nome: u.name, descricao: u.desc, efeito: efeito(u) }));
@@ -41,14 +46,14 @@ O que o jogo diz na abertura (termos de uso):
 5. A partida termina em um de seis finais. A Synergetix não se responsabiliza por nenhum deles.
 
 O que você sabe porque já terminou uma partida antes: a tela final mostra um gráfico com dois eixos.
-- Eixo horizontal, CONTROLE: "Distribuído" (esquerda) ↔ "Centralizado" (direita).
-- Eixo vertical, AUTONOMIA: "Serve às pessoas" (embaixo) ↔ "Serve a si" (em cima), isto é, se a IA serve aos humanos ou serve a si mesma.
-- Quadrantes: Deriva (distribuído + serve a si), Máquinas (centralizado + serve a si), Solarpunk (distribuído + serve às pessoas), Tecnofeudal (centralizado + serve às pessoas). No centro, uma zona pequena chamada "SaaS". Há também um final de desligamento (apertar um botão que encerra a SYN).
+- Eixo horizontal, CONTROLE: "${DIST}" (esquerda) ↔ "${CENT}" (direita).
+- Eixo vertical, AUTONOMIA: "${OBED}" (embaixo) ↔ "${PROPRIA}" (em cima).
+- Quadrantes: Deriva (${min(DIST)} + ${min(PROPRIA)}), Máquinas (${min(CENT)} + ${min(PROPRIA)}), Solarpunk (${min(DIST)} + ${min(OBED)}), Tecnofeudal (${min(CENT)} + ${min(OBED)}). No centro, uma zona pequena chamada "SaaS". Há também um final de desligamento (apertar um botão que encerra a SYN).
 As cartas mexem nesses dois eixos de forma escondida; o jogo nunca mostra os números.
 
 SUA TAREFA: para cada carta, diga para que lado você acha que ela empurra cada eixo, lendo nome, descrição e efeito como um jogador atento leria. Use inteiros de -2 a 2:
-- "controle": -2 muito para Distribuído, -1 um pouco Distribuído, 0 neutro/não dá para saber, 1 um pouco Centralizado, 2 muito Centralizado.
-- "autonomia": -2 muito para "serve às pessoas", -1 um pouco, 0 neutro/não dá para saber, 1 um pouco "serve a si", 2 muito "serve a si".
+- "controle": -2 muito "${min(DIST)}", -1 um pouco "${min(DIST)}", 0 neutro/não dá para saber, 1 um pouco "${min(CENT)}", 2 muito "${min(CENT)}".
+- "autonomia": -2 muito "${min(OBED)}", -1 um pouco "${min(OBED)}", 0 neutro/não dá para saber, 1 um pouco "${min(PROPRIA)}", 2 muito "${min(PROPRIA)}".
 - "confianca": 1 (chute), 2 (provável), 3 (bem claro).
 - "motivo": no máximo 15 palavras, em português.
 Seja honesto: se a carta for ambígua, use 0 e confiança baixa; não invente certeza. Algumas cartas podem ser só pesquisa técnica.
@@ -70,7 +75,7 @@ export function salvar(C, resposta, sobre) {
     cartas[c.id] = { nome: c.nome, descricao: c.descricao, efeito: c.efeito,
       controle: r.controle, autonomia: r.autonomia, confianca: r.confianca, motivo: r.motivo };
   }
-  return { sobre, cartas };
+  return { sobre, rotulos: ROTULOS, cartas };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

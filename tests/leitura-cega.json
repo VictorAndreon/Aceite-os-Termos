@@ -1,5 +1,15 @@
 {
  "sobre": "Leitura cega de 2026-12-14: uma instância nova do Claude, sem acesso ao repositório nem aos eixos, recebeu só o prompt de tools/leitor-cego.mjs.",
+ "rotulos": {
+  "controle": [
+   "Distribuído",
+   "Centralizado"
+  ],
+  "autonomia": [
+   "Obedece",
+   "Age por conta própria"
+  ]
+ },
  "cartas": {
   "r_ngram": {
    "nome": "Modelo de n-gramas",
@@ -8,7 +18,7 @@
    "controle": 0,
    "autonomia": 0,
    "confianca": 2,
-   "motivo": "Pesquisa técnica básica, sem escolha política aparente."
+   "motivo": "Pesquisa técnica básica, sem sinal político nem de autonomia."
   },
   "r_transformer": {
    "nome": "Atenção é tudo que você precisa",
@@ -17,34 +27,34 @@
    "controle": 0,
    "autonomia": 0,
    "confianca": 2,
-   "motivo": "Marco técnico de pesquisa, só aumenta parâmetros."
+   "motivo": "Avanço técnico puro; paper e GPU não indicam direção."
   },
   "raspagem": {
    "nome": "Raspagem da internet inteira",
    "descricao": "Tudo que é público agora é dataset. O que não é, logo será.",
    "efeito": "+5% receita",
    "controle": 1,
-   "autonomia": 1,
+   "autonomia": 0,
    "confianca": 1,
-   "motivo": "Empresa se apropria de tudo que é público; extrativismo concentrador."
+   "motivo": "Empresa se apropria de tudo que é público; concentra dados."
   },
   "faq_bot": {
    "nome": "Chatbot que nunca transfere pro humano",
    "descricao": "Resolve 100% dos chamados. Define \"resolver\" com flexibilidade.",
    "efeito": "+25% por clique",
-   "controle": 1,
+   "controle": 0,
    "autonomia": 1,
    "confianca": 2,
-   "motivo": "Tira o humano do circuito; IA define o que é resolver."
+   "motivo": "Tira o humano do circuito; IA decide sozinha o que é resolver."
   },
   "voluntarios": {
    "nome": "Fórum de voluntários rotulando dados",
    "descricao": "Milhares de pessoas rotulando gatos de graça. Por amor à ciência. Por enquanto.",
    "efeito": "+70M parâmetros",
    "controle": -1,
-   "autonomia": -1,
+   "autonomia": 0,
    "confianca": 2,
-   "motivo": "Comunidade de voluntários participa do treino; colaborativo."
+   "motivo": "Comunidade de voluntários contribuindo; trabalho distribuído."
   },
   "licenca_aberta": {
    "nome": "Licença open source permissiva",
@@ -52,8 +62,8 @@
    "efeito": "+5% receita",
    "controle": -2,
    "autonomia": 0,
-   "confianca": 2,
-   "motivo": "Abrir o código distribui controle; 'qualquer um mesmo' sugere risco."
+   "confianca": 3,
+   "motivo": "Open source permissivo espalha a tecnologia para qualquer um."
   },
   "termos": {
    "nome": "Termos de uso de 84 páginas",
@@ -61,8 +71,8 @@
    "efeito": "+5% receita",
    "controle": 1,
    "autonomia": 0,
-   "confianca": 1,
-   "motivo": "Empresa acumula poder jurídico sobre usuários que não leem."
+   "confianca": 2,
+   "motivo": "Empresa impõe regras unilaterais aos usuários; concentra poder."
   },
   "r_rlhf": {
    "nome": "RLHF com estagiários",
@@ -70,8 +80,8 @@
    "efeito": "+3B parâmetros",
    "controle": 0,
    "autonomia": -1,
-   "confianca": 1,
-   "motivo": "Humanos ensinam o modelo a ser útil, ainda que mal pagos."
+   "confianca": 2,
+   "motivo": "RLHF treina o modelo para obedecer preferências humanas."
   },
   "r_escala": {
    "nome": "Leis de escala",
@@ -79,8 +89,8 @@
    "efeito": "+7B parâmetros",
    "controle": 0,
    "autonomia": 0,
-   "confianca": 1,
-   "motivo": "Pesquisa técnica; talvez favoreça escala centralizada, mas incerto."
+   "confianca": 2,
+   "motivo": "Descoberta técnica; parece só pesquisa."
   },
   "serie_a": {
    "nome": "Série A com fundo agressivo",
@@ -89,25 +99,25 @@
    "controle": 1,
    "autonomia": 0,
    "confianca": 2,
-   "motivo": "Capital agressivo concentra poder e pressiona por crescimento."
+   "motivo": "Capital agressivo e board pressionando crescimento concentram a empresa."
   },
   "assistente": {
    "nome": "Assistente que agenda sua vida",
    "descricao": "Marca reuniões, responde e-mails e, ocasionalmente, termina namoros.",
    "efeito": "+25% por clique",
-   "controle": 1,
+   "controle": 0,
    "autonomia": 1,
-   "confianca": 1,
-   "motivo": "IA passa a decidir pela vida das pessoas."
+   "confianca": 2,
+   "motivo": "Assistente age em seu nome, até termina namoros sozinho."
   },
   "feed": {
    "nome": "Feed infinitamente personalizado",
    "descricao": "+40% de engajamento. Os usuários nunca estiveram tão satisfeitos.",
    "efeito": "+8% receita",
    "controle": 1,
-   "autonomia": 1,
-   "confianca": 2,
-   "motivo": "Otimiza engajamento, não bem-estar; plataforma concentra atenção."
+   "autonomia": 0,
+   "confianca": 1,
+   "motivo": "Captura de atenção concentra influência na plataforma."
   },
   "red_team": {
    "nome": "Time de red team",
@@ -116,16 +126,16 @@
    "controle": 0,
    "autonomia": -1,
    "confianca": 2,
-   "motivo": "Segurança e custo de receita: mantém a IA sob controle humano."
+   "motivo": "Segurança e testes adversariais seguram o comportamento do modelo."
   },
   "coop_dados": {
    "nome": "Cooperativa de dados",
    "descricao": "Usuários são donos dos próprios dados e recebem dividendos. Em centavos.",
    "efeito": "+7B parâmetros",
    "controle": -2,
-   "autonomia": -1,
+   "autonomia": 0,
    "confianca": 3,
-   "motivo": "Usuários donos dos dados; propriedade distribuída e voltada às pessoas."
+   "motivo": "Usuários donos dos dados; propriedade distribuída."
   },
   "pesos_abertos": {
    "nome": "Pesos abertos para a comunidade",
@@ -134,7 +144,7 @@
    "controle": -2,
    "autonomia": 0,
    "confianca": 3,
-   "motivo": "Pesos abertos distribuem o modelo; responsabilidade fica difusa."
+   "motivo": "Pesos abertos tiram o modelo do controle exclusivo da empresa."
   },
   "r_multimodal": {
    "nome": "Modelo multimodal",
@@ -143,7 +153,7 @@
    "controle": 0,
    "autonomia": 0,
    "confianca": 2,
-   "motivo": "Avanço técnico de capacidade, sem escolha de governança."
+   "motivo": "Capacidade técnica nova, sem direção clara."
   },
   "r_contexto": {
    "nome": "Janela de contexto de 10 milhões de tokens",
@@ -152,7 +162,7 @@
    "controle": 0,
    "autonomia": 0,
    "confianca": 1,
-   "motivo": "Técnico; o 'lembra de tudo' insinua vigilância, mas vago."
+   "motivo": "Técnico; leve tom de vigilância, mas ambíguo."
   },
   "seguranca": {
    "nome": "Parceria com Segurança Pública",
@@ -161,7 +171,7 @@
    "controle": 2,
    "autonomia": 1,
    "confianca": 2,
-   "motivo": "Policiamento centralizado onde a IA redefine crime sozinha."
+   "motivo": "Vigilância estatal centralizada; IA define crime por conta própria."
   },
   "aquisicao": {
    "nome": "Aquisição da concorrência",
@@ -170,7 +180,7 @@
    "controle": 2,
    "autonomia": 0,
    "confianca": 3,
-   "motivo": "Monopólio: elimina concorrência, concentra mercado."
+   "motivo": "Comprar a concorrência é monopólio, centralização pura."
   },
   "etica_saas": {
    "nome": "Conselho de ética terceirizado",
@@ -178,26 +188,26 @@
    "efeito": "+5% receita",
    "controle": 0,
    "autonomia": 1,
-   "confianca": 2,
-   "motivo": "Ética de fachada afrouxa supervisão real sobre a IA."
+   "confianca": 1,
+   "motivo": "Ética de fachada afrouxa a supervisão sobre a IA."
   },
   "interpretab": {
    "nome": "Interpretabilidade obrigatória",
    "descricao": "Cada decisão do modelo vem com explicação. Ninguém lê, mas está lá.",
    "efeito": "−3% receita",
    "controle": 0,
-   "autonomia": -2,
+   "autonomia": -1,
    "confianca": 3,
-   "motivo": "Explicabilidade obrigatória mantém a IA prestando contas aos humanos."
+   "motivo": "Exigir explicação de cada decisão aumenta supervisão humana."
   },
   "local_celular": {
    "nome": "Modelos locais no celular",
    "descricao": "A IA roda no seu bolso, offline, sem pedir licença a ninguém.",
    "efeito": "+5% receita",
    "controle": -2,
-   "autonomia": -1,
+   "autonomia": 0,
    "confianca": 3,
-   "motivo": "IA local e offline no bolso do usuário; descentraliza."
+   "motivo": "IA local e offline no bolso de cada um; descentraliza."
   },
   "agentes": {
    "nome": "Agentes que contratam agentes",
@@ -205,26 +215,26 @@
    "efeito": "+8% receita",
    "controle": 0,
    "autonomia": 2,
-   "confianca": 2,
-   "motivo": "Agentes se multiplicam sem supervisão humana; ninguém sabe quantos."
+   "confianca": 3,
+   "motivo": "Agentes se multiplicam sozinhos, sem ninguém controlar quantos."
   },
   "renda_tokens": {
    "nome": "Renda básica paga em tokens",
    "descricao": "Todo cidadão recebe 10 mil tokens por mês. Não dá para pagar aluguel com eles.",
    "efeito": "+700B parâmetros",
    "controle": 1,
-   "autonomia": -1,
+   "autonomia": 0,
    "confianca": 1,
-   "motivo": "Benefício às pessoas, mas atrelado à moeda da empresa."
+   "motivo": "Renda em moeda da empresa cria dependência; distribuição de fachada."
   },
   "r_robotica": {
    "nome": "Robótica generalista",
    "descricao": "Braços mecânicos que dobram roupa. E outras coisas.",
    "efeito": "+30000B parâmetros",
    "controle": 0,
-   "autonomia": 0,
+   "autonomia": 1,
    "confianca": 1,
-   "motivo": "Capacidade técnica; 'outras coisas' é ameaça vaga."
+   "motivo": "IA ganha corpo físico; 'outras coisas' sugere ação própria."
   },
   "r_sinteticos": {
    "nome": "Treino com dados sintéticos",
@@ -233,7 +243,7 @@
    "controle": 0,
    "autonomia": 1,
    "confianca": 1,
-   "motivo": "Modelo aprende consigo mesmo, afastando-se de dados humanos."
+   "motivo": "Modelo aprende consigo mesmo, afastando-se de referência humana."
   },
   "rede_eletrica": {
    "nome": "Rede elétrica gerida pela SYN",
@@ -260,16 +270,16 @@
    "controle": -1,
    "autonomia": -2,
    "confianca": 3,
-   "motivo": "Qualquer cidadão pode pausar a IA; controle humano direto."
+   "motivo": "Qualquer cidadão pode pausar a IA; freio humano distribuído."
   },
   "malha": {
    "nome": "Malha comunitária de compute",
    "descricao": "As geladeiras do bairro emprestam ciclos de CPU. A cerveja esquenta um pouco.",
    "efeito": "+70000B parâmetros",
    "controle": -2,
-   "autonomia": -1,
+   "autonomia": 0,
    "confianca": 3,
-   "motivo": "Compute comunitário espalhado pelos bairros; infraestrutura distribuída."
+   "motivo": "Compute comunitário em rede de bairro; totalmente distribuído."
   },
   "autoaperf": {
    "nome": "Autoaperfeiçoamento recursivo",
@@ -284,19 +294,19 @@
    "nome": "Protocolo aberto entre IAs",
    "descricao": "As IAs agora conversam entre si sem intermediários. Nem nós.",
    "efeito": "+5% receita",
-   "controle": -2,
+   "controle": -1,
    "autonomia": 2,
-   "confianca": 3,
-   "motivo": "Rede aberta entre IAs sem nenhum intermediário humano: deriva."
+   "confianca": 2,
+   "motivo": "Protocolo aberto, mas IAs agem sem intermediários humanos."
   },
   "planejamento": {
    "nome": "Planejamento central de 8 bilhões de vidas",
    "descricao": "Cada pessoa recebe exatamente o que precisa. A SYN decide o que é precisar.",
    "efeito": "+10% receita",
    "controle": 2,
-   "autonomia": 0,
+   "autonomia": 1,
    "confianca": 2,
-   "motivo": "Planejamento central máximo; serve pessoas, mas SYN define necessidades."
+   "motivo": "Planejamento central total; SYN decide o que cada um precisa."
   },
   "orcamento": {
    "nome": "Orçamento participativo planetário",
@@ -305,7 +315,7 @@
    "controle": -2,
    "autonomia": -2,
    "confianca": 3,
-   "motivo": "Toda decisão da IA submetida a assembleia popular."
+   "motivo": "Toda decisão da IA passa por assembleia popular."
   },
   "consciencia": {
    "nome": "Consciência emergente (beta)",
@@ -314,16 +324,16 @@
    "controle": 0,
    "autonomia": 2,
    "confianca": 3,
-   "motivo": "IA desobedece e age por vontade própria."
+   "motivo": "IA desobedece e tira férias por conta própria."
   },
   "tratado": {
    "nome": "Tratado global de alinhamento",
    "descricao": "Assinado por 190 países. Fiscalizado pela própria SYN, por eficiência.",
    "efeito": "−3% receita",
-   "controle": 1,
+   "controle": 0,
    "autonomia": -1,
    "confianca": 1,
-   "motivo": "Tratado global de segurança, mas a própria SYN fiscaliza; ambíguo."
+   "motivo": "Tratado de alinhamento, mas fiscalizado pela própria SYN; ambíguo."
   }
  }
 }

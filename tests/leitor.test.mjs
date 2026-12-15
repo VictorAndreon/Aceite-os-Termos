@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { load } from './load.mjs';
 import { simulate, POLICIES, leitor } from './sim.mjs';
-import { cartasVisiveis } from '../tools/leitor-cego.mjs';
+import { cartasVisiveis, ROTULOS } from '../tools/leitor-cego.mjs';
 const { Engine, CONTENT } = load();
-const LEITURA = JSON.parse(readFileSync(new URL('./leitura-cega.json', import.meta.url), 'utf8')).cartas;
+const ARQUIVO = JSON.parse(readFileSync(new URL('./leitura-cega.json', import.meta.url), 'utf8'));
+const LEITURA = ARQUIVO.cartas;
 
 test('a leitura cega está em dia com o texto das cartas', () => {
   for (const c of cartasVisiveis(CONTENT)) {
@@ -17,6 +18,15 @@ test('a leitura cega está em dia com o texto das cartas', () => {
     assert.ok([1, 2, 3].includes(l.confianca), `${c.id}.confianca`);
   }
   assert.equal(Object.keys(LEITURA).length, cartasVisiveis(CONTENT).length);
+});
+
+// O rótulo do gráfico muda a leitura (com "Serve às pessoas ↔ Serve a si" o leitor inverteu 3 cartas):
+// se o gráfico mudar, a leitura caducou.
+test('a leitura cega foi feita com os rótulos que o gráfico do final mostra', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const plot = html.slice(html.indexOf('function drawPlot'), html.indexOf('function showEnding'));
+  for (const r of [...ROTULOS.controle, ...ROTULOS.autonomia]) assert.ok(plot.includes(`'${r}'`), `o gráfico não mostra "${r}"`);
+  assert.deepEqual(ARQUIVO.rotulos, ROTULOS, 'a leitura é de outros rótulos: rode o leitor cego de novo');
 });
 
 test('o bot "compra tudo" aceita todas as decisões e cai nas Máquinas', () => {
@@ -46,10 +56,26 @@ test('lendo só as cartas, o jogador acerta o lado do controle', () => {
     }
 });
 
-// Máquinas e Deriva saem sempre; Solarpunk quase sempre (a autonomia termina perto da fronteira e um
-// incidente pode virar). Tecnofeudal (~7 em 10) e SaaS (0 em 10) ficam no relatório (node tools/bots.mjs):
-// são achados de design, não regras.
-for (const [alvo, minimo] of [['maquinas', 5], ['deriva', 5], ['solarpunk', 4]]) {
+// Sem pesquisa não se sobe de era: a era 3 pede 10B de parâmetros e "Leis de escala" só dá 7B. Quem recusa
+// toda carta de parâmetros que parece um pouco contra o alvo fica 3 h parado na era 2.
+test('o leitor engole a pesquisa que parece só um pouco contra o alvo, e recusa a que parece muito contra', () => {
+  const por = id => CONTENT.upgrades.find(u => u.id === id);
+  const leitura = Object.fromEntries(CONTENT.upgrades.map(u => [u.id, { controle: 0, autonomia: 0, confianca: 3 }]));
+  const pesquisa = CONTENT.upgrades.filter(u => u.era === 2 && u.effects.capacity && !u.effects.prodMult && !u.effects.clickMult);
+  assert.ok(pesquisa.length >= 2, 'a era 2 tem cartas que só dão parâmetros');
+  const [a, b] = pesquisa;
+  leitura[a.id] = { controle: 0, autonomia: -1, confianca: 2 };
+  leitura[b.id] = { controle: -2, autonomia: 0, confianca: 3 };
+  for (const alvo of ['maquinas', 'saas']) {
+    assert.equal(leitor(alvo, leitura)(por(a.id)), true, `${alvo} compra ${a.id}`);
+    assert.equal(leitor(alvo, leitura)(por(b.id)), false, `${alvo} recusa ${b.id}`);
+  }
+});
+
+// Os quatro quadrantes saem lendo só as cartas (Solarpunk e Tecnofeudal terminam perto da fronteira da
+// autonomia e um incidente pode virar). SaaS (0 em 10) fica no relatório (node tools/bots.mjs): é achado de
+// design, não regra.
+for (const [alvo, minimo] of [['maquinas', 5], ['deriva', 5], ['solarpunk', 4], ['tecnofeudal', 4]]) {
   test(`lendo só as cartas, quem mira ${alvo} chega lá em pelo menos ${minimo} de 5 partidas`, () => {
     const finais = [1, 2, 3, 4, 5].map(seed => joga(alvo, seed).ending);
     assert.ok(finais.filter(f => f === alvo).length >= minimo, finais.join(', '));

@@ -19,14 +19,19 @@ export const POLICIES = {
 
 // Bots leitores: decidem só pelo que o jogador vê, pela leitura cega das cartas (tests/leitura-cega.json),
 // nunca pelos eixos. Compram o que a leitura diz que não atrapalha o alvo; no SaaS, só o que pareceu neutro.
-// Carta que só dá parâmetros e cuja leitura é chute, compram: sem ela não se sobe de era.
+// Carta que só dá parâmetros é o mal menor: sem ela não se sobe de era. Compram se a leitura for no máximo
+// um pouco contra o alvo, ou se for chute; quem recusa toda pesquisa "um pouco contra" trava na era 2.
 export const ALVOS = { solarpunk: [-1, -1], tecnofeudal: [1, -1], maquinas: [1, 1], deriva: [-1, 1], saas: [0, 0] };
 const coerente = (l, [tc, ta]) => (tc === 0 && ta === 0
   ? l.controle === 0 && l.autonomia === 0
   : l.controle * tc >= 0 && l.autonomia * ta >= 0);
+const contra = (l, [tc, ta]) => (tc === 0 && ta === 0
+  ? Math.abs(l.controle) + Math.abs(l.autonomia)
+  : Math.max(0, -l.controle * tc) + Math.max(0, -l.autonomia * ta));
 const soParametros = u => !u.effects.prodMult && !u.effects.clickMult && !!u.effects.capacity;
 export const leitor = (alvo, leitura) => u => !u.shutdown && (u.ending === 'auto'
-  || coerente(leitura[u.id], ALVOS[alvo]) || (soParametros(u) && leitura[u.id].confianca === 1));
+  || coerente(leitura[u.id], ALVOS[alvo])
+  || (soParametros(u) && (contra(leitura[u.id], ALVOS[alvo]) <= 1 || leitura[u.id].confianca === 1)));
 
 export function simulate({ Engine, CONTENT, policy, clicksPerSecond = 3, maxSeconds = 7200, seed = 1, log, minHorizon = 120 }) {
   const s = Engine.newState(CONTENT); const rng = Engine.makeRng(seed);

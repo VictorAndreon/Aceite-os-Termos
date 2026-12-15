@@ -204,6 +204,22 @@ test('the ending plot draws the SaaS zone as a square', async () => {
   await context.close();
 });
 
+test('the autonomy axis reads "Obedece" at the bottom and "Age por conta própria" at the top, inside the plot', async () => {
+  const { page, context } = await open();
+  await S(page, () => { const g = window.__game; Object.assign(g.state, { era: 5, money: 1e30, capacity: 1e14 }); g.render(); });
+  await page.click('[data-upgrade-id="lancar_vinf"]');
+  await page.waitForSelector('#ending', { state: 'visible' });
+  const labels = await S(page, () => [...document.querySelectorAll('#ending-plot text')].map(t => {
+    const b = t.getBBox(); return { s: t.textContent, y: b.y, x0: b.x, x1: b.x + b.width };
+  }));
+  const top = labels.find(l => l.s === 'Age por conta própria'), bottom = labels.find(l => l.s === 'Obedece');
+  assert.ok(top && bottom, JSON.stringify(labels.map(l => l.s)));
+  assert.ok(top.y < bottom.y, 'Age por conta própria fica em cima');
+  assert.doesNotMatch(await page.textContent('#ending-plot'), /Serve/);
+  for (const l of labels) assert.ok(l.x0 >= 0 && l.x1 <= 320, `${l.s} sai do gráfico: ${l.x0}..${l.x1}`);
+  await context.close();
+});
+
 test('generator cards show the multiplied rate and survive an era change', async () => {
   const { page, context } = await open();
   const r = await S(page, () => {

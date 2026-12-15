@@ -14,7 +14,7 @@ after(async () => { await browser?.close(); server?.close(); });
 // Quase todos os testes pulam a abertura (os termos de uso), que só aparece no primeiro acesso.
 const skipIntro = context => context.addInitScript(() => { try { localStorage.setItem('aceito-os-termos-intro', '1'); } catch {} });
 
-async function open(viewport = { width: 1280, height: 800 }, { intro = false } = {}) {
+async function open(viewport = { width: 1280, height: 800 }, { intro = false, path = '' } = {}) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
   if (!intro) await skipIntro(context);
   const page = await context.newPage();
@@ -22,7 +22,7 @@ async function open(viewport = { width: 1280, height: 800 }, { intro = false } =
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto(url);
+  await page.goto(url + path);
   await page.waitForFunction(() => window.__game);
   return { page, errors, context };
 }
@@ -308,5 +308,36 @@ test('after the first visit the game opens and saves offline', { timeout: 30000 
   await page.click('#click-btn');
   assert.ok(await S(page, () => window.__game.state.money) > money, 'dá para jogar sem rede');
   assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('o modo debug (?debug) faz o clique render muito e mostra a régua dos eixos', async () => {
+  const { page, errors, context } = await open(undefined, { path: '?debug' });
+  await page.click('#click-btn');
+  assert.ok(await S(page, () => window.__game.state.money) >= 1e6, 'um clique rende pelo menos 1 milhão');
+  assert.equal(await page.isVisible('#debug'), true);
+  await S(page, () => { const g = window.__game; g.state.axes.control = 40; g.state.axes.autonomy = -30; g.render(); });
+  const txt = await page.textContent('#debug');
+  assert.match(txt, /40/); assert.match(txt, /-30|−30/); assert.match(txt, /Tecnofeudal/);
+  assert.equal(await S(page, () => localStorage.getItem('aceito-os-termos-v1')), null, 'o debug não mexe no save de verdade');
+  await S(page, () => window.__game.save());
+  assert.ok(await S(page, () => localStorage.getItem('aceito-os-termos-v1-debug')));
+  assert.equal(await S(page, () => localStorage.getItem('aceito-os-termos-v1')), null);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('sem ?debug, o clique rende o normal e a régua não existe', async () => {
+  const { page, context } = await open();
+  await page.click('#click-btn');
+  assert.ok(await S(page, () => window.__game.state.money) < 10);
+  assert.equal(await page.locator('#debug').count(), 0);
+  await context.close();
+});
+
+test('?debug=50 multiplica o clique por 50', async () => {
+  const { page, context } = await open(undefined, { path: '?debug=50' });
+  await page.click('#click-btn');
+  assert.equal(await S(page, () => window.__game.state.money), 50);
   await context.close();
 });

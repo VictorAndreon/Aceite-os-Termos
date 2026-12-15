@@ -228,6 +228,11 @@ button{font:inherit;color:inherit}
 #ending-tally{margin:0 0 14px;font:400 22px/1.15 var(--vt);color:var(--accent-ink)}
 #ending-tally:empty{display:none}
 .end-final .row{margin-top:6px}
+#debug{position:fixed;left:8px;bottom:64px;z-index:50;width:260px;padding:8px 10px;background:#141028;color:#f4f0ff;border:2px solid #ffcf3d;font:400 16px/1.2 var(--vt);pointer-events:none}
+#debug p{margin:0 0 6px}#debug .dbg-t{color:#ffcf3d}
+.dbg-eixo{margin:0 0 8px}.dbg-eixo small{display:flex;justify-content:space-between;font-size:13px;opacity:.75}
+.dbg-trilho{position:relative;height:10px;margin:3px 0;background:#2c2650;border:1px solid #6b62a8}
+.dbg-trilho i{position:absolute;top:0;bottom:0}.dbg-saas{background:#4b437e}.dbg-ponto{width:4px;margin-left:-2px;background:#ffcf3d}
 #ending-plot{display:block;width:100%;height:auto;shape-rendering:crispEdges}
 #ending-plot>rect:first-child{rx:0}
 #ending-plot text{font:400 15px var(--vt);fill:var(--muted)}
@@ -1039,7 +1044,11 @@ globalThis.Engine = {
 </script>
 <script id="ui">
 {
-const KEY = 'aceito-os-termos-v1', INTRO = 'aceito-os-termos-intro';
+// Modo debug (?debug ou ?debug=N): cada clique vale N vezes mais (1 milhão sem N) e uma régua mostra os
+// eixos escondidos. Joga num save separado, para não estragar a partida de verdade.
+const QS = new URLSearchParams(location.search);
+const DEBUG = QS.has('debug') ? (Number(QS.get('debug')) || 1e6) : 0;
+const KEY = 'aceito-os-termos-v1' + (DEBUG ? '-debug' : ''), INTRO = 'aceito-os-termos-intro';
 const E = Engine, C = CONTENT;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1140,6 +1149,23 @@ function syncInert() {
   if (!$('ending').hidden) $('reset-dialog').hidden = true;
 }
 
+const QUADRANTE = { solarpunk: 'Solarpunk', tecnofeudal: 'Tecnofeudal', maquinas: 'Máquinas', deriva: 'Deriva', saas: 'SaaS' };
+function drawDebug() {
+  let el = $('debug');
+  if (!el) {
+    el = document.createElement('aside'); el.id = 'debug'; el.setAttribute('aria-label', 'Modo debug');
+    document.body.append(el);
+  }
+  const R = E.K.CENTER_RADIUS;
+  const bar = (nome, v, [esq, dir]) => `<div class="dbg-eixo"><b>${nome}</b> <span>${Math.round(v)}</span>
+    <div class="dbg-trilho"><i class="dbg-saas" style="left:${50 - R / 2}%;width:${R}%"></i><i class="dbg-ponto" style="left:${(v + 100) / 2}%"></i></div>
+    <small><span>${esc(esq)}</span><span>${esc(dir)}</span></small></div>`;
+  const { control: c, autonomy: a } = state.axes;
+  el.innerHTML = `<p class="dbg-t">DEBUG · clique ×${E.formatMoney(DEBUG)}</p>
+    ${bar('Controle', c, ['Distribuído', 'Centralizado'])}${bar('Autonomia', a, ['Obedece', 'Age por conta própria'])}
+    <p>Se lançar agora: <b>${QUADRANTE[E.quadrantOf(state.axes)]}</b></p>`;
+}
+
 function render(full) {
   if (full) { genSig = upSig = ''; endingShown = false; }
   const era = C.eras[state.era - 1];
@@ -1153,7 +1179,8 @@ function render(full) {
   $('rate').textContent = `$ ${num(pps)}/s`;
   const next = C.eras[state.era];
   $('capacity').textContent = `${E.formatParams(state.capacity)} parâmetros` + (next ? ` · próxima era em ${E.formatParams(next.capacityToUnlock)}` : '');
-  $('click-hint').textContent = `Cada resposta rende $ ${num(E.clickValue(state, C))}`;
+  $('click-hint').textContent = `Cada resposta rende $ ${num(E.clickValue(state, C) * (DEBUG || 1))}`;
+  if (DEBUG) drawDebug();
   $('dateline').textContent = `Edição contínua · ${Math.floor(state.time / 60)} min desde a fundação`;
   buildGenerators();
   let nextGen = null, firstGen = true;
@@ -1242,7 +1269,9 @@ function restart() {
 }
 
 $('click-btn').addEventListener('click', () => {
-  if (!E.click(state, C)) return;
+  const v = E.click(state, C);
+  if (!v) return;
+  if (DEBUG > 1) { const extra = v * (DEBUG - 1); state.money += extra; state.totalEarned += extra; }
   const b = $('click-btn'); b.classList.add('pulse'); setTimeout(() => b.classList.remove('pulse'), 80);
   render();
 });

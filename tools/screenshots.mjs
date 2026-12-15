@@ -106,7 +106,7 @@ await shot(p, 'volta');
 await p.click('#volta-ok');
 await p.click('#reset-btn'); await p.waitForTimeout(200); await shot(p, 'modal-recomecar');
 await p.click('#reset-no');
-// Área de trabalho: janelas fora da grade (loja arrastada, jornal minimizado) e dois arquivos abertos.
+// Área de trabalho: janelas fora da grade (loja arrastada, jornal minimizado) e três arquivos abertos.
 await midEra(p, 3);
 const tb = await (await p.$('[data-win="shop"] > .tb')).boundingBox();
 await p.mouse.move(tb.x + 60, tb.y + 12); await p.mouse.down();
@@ -114,7 +114,7 @@ await p.mouse.move(tb.x + 400, tb.y + 150, { steps: 8 }); await p.mouse.up();
 await p.click('[data-win="paper"] .tb-min');
 await p.evaluate(() => document.activeElement?.blur()); await p.waitForTimeout(200);
 await shot(p, 'janelas');
-for (const [id, nome] of [['lixeira', 'arquivo-lixeira'], ['termos', 'arquivo-termos']]) {
+for (const [id, nome] of [['lixeira', 'arquivo-lixeira'], ['termos', 'arquivo-termos'], ['arquivomorto', 'arquivo-morto']]) {
   await p.click(`.desk [data-for="3"] [data-arquivo="${id}"]`);
   await p.evaluate(() => document.activeElement?.blur()); await p.waitForTimeout(200);
   await shot(p, nome);

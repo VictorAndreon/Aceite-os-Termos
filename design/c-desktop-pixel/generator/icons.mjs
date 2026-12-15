@@ -60,6 +60,13 @@ const ICONS = {
     for (const y of [9, 12, 15]) p.rect(6, y, 11, 1, '#B8A040'); p.rect(6, 18, 6, 1, '#B8A040');
     p.rect(17, 17, 3, 3, '#F2C94C'); p.set(19, 19, INK);
   },
+  pasta(p) {
+    p.rect(2, 4, 9, 3, INK); p.rect(3, 5, 7, 2, '#E0A93A');
+    p.rect(2, 6, 20, 16, INK); p.rect(3, 7, 18, 14, '#E0A93A');
+    p.rect(6, 4, 13, 8, INK); p.rect(7, 5, 11, 7, PAPER); lines(p, 8, 6, 8, 3);
+    p.rect(2, 10, 20, 12, INK); p.rect(3, 11, 18, 10, '#F2C14E'); p.rect(3, 11, 18, 1, '#FFE08A'); p.rect(3, 20, 18, 1, '#C9901E');
+    p.rect(9, 14, 6, 3, INK); p.rect(10, 15, 4, 1, PAPER);
+  },
   aviso(p) {
     for (let y = 0; y < 18; y++) { const half = Math.floor(y / 2) + 1; p.rect(12 - half, 3 + y, half * 2, 1, INK); if (y > 1 && y < 17) p.rect(13 - half, 3 + y, half * 2 - 2, 1, '#FFD23F'); }
     p.rect(11, 8, 2, 6, INK); p.rect(11, 16, 2, 2, INK); p.rect(9, 12, 1, 1, '#FFF1B8');

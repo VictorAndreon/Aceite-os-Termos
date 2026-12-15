@@ -98,6 +98,23 @@ Três dilemas tinham um lado com custo fofo e o outro com custo distópico. O to
 
 A primeira versão, com +25% no clique e +10% na infraestrutura por nível, levava o Só lucro a 18 min com tudo assinado. Por isso ficou +15% e +3%. Os testes travam três coisas: com tudo assinado, o Só lucro leva pelo menos 30 min; os bots que colam nos eixos chegam no mesmo final com e sem aditivos; e juntar todos os aditivos custa mais Cláusulas que ver os 6 finais uma vez.
 
+## Jornal com outros formatos (15/12/2026)
+
+O jornal deixou de ser só manchete de duas frases. Saíram 55 das 168 manchetes sorteadas (33%), as fracas ou repetidas, quase todas de "qualquer mundo" das eras 3 a 5. Entraram 26 classificados e 22 cartas de leitor, que vão no mesmo sorteio com outro rótulo, e 15 erratas. A errata corrige uma manchete do sorteio, sai uma vez só, de 1 a 2 min depois da primeira vez que a manchete saiu, e nunca é sorteada sozinha.
+
+A leitura cega do jornal foi refeita por uma instância nova, sobre os 252 itens. Na primeira leitura, 5 itens novos de quadrante ou de centro foram lidos errado ou como "qualquer"; os textos foram reescritos e a leitura foi refeita do zero.
+
+| Sai em | Lida no mundo certo |
+|---|---|
+| Um quadrante (74, com classificados, cartas e erratas) | 74, todos |
+| Centro (19) | 18; "Macrohard lança concorrente da SYN por R$ 19,89" foi lida como "qualquer" |
+| Qualquer mundo (83) | 65 como "qualquer"; 8 como Tecnofeudal, 6 como Máquinas, 3 como centro, 1 como Solarpunk |
+| Depois de uma compra (64) | 48 lidas como pista de um mundo |
+
+Os 19 classificados e cartas de quadrante foram todos lidos no quadrante certo, o Solarpunk incluso. Mesmo padrão de antes: o ruído de "qualquer mundo" puxa para Tecnofeudal e Máquinas.
+
+**Bots.** Os finais não mudaram além do ruído do leitor. "Lê cartas e jornal → SaaS" dá SaaS 6 de 10 (antes 5); "Lê o jornal sem esperar" dá 3 (antes 4); "Repercussão marcada → SaaS", 9 (antes 10). Com o sorteio menor, as reprises subiram 2 a 3 pontos em todos os bots. Quem compra tudo fica em 11 a 12%, perto do limite de 12% do teste; por isso entraram mais itens da era 4, a mais longa.
+
 ## O que as leituras de 14/12/2026 mostraram (antes dos dilemas)
 
 Foram três leituras, cada uma por uma instância nova:

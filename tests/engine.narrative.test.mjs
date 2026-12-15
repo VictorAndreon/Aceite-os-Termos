@@ -132,3 +132,30 @@ test('a purchase headline is not held back by the reprint pace', () => {
   assert.ok(['h1', 'h4'].includes(ev.find(e => e.type === 'headline')?.text), 'saiu uma reprise');
   assert.ok(p.nextHeadlineAt <= 1030, `próxima em ${p.nextHeadlineAt}`);
 });
+
+// Errata: corrige uma manchete do sorteio, sai uma vez só, de 1 a 2 min depois dela, e nunca é sorteada sozinha.
+const COM_ERRATA = { ...FIX, headlines: [
+  { id: 'h1', text: 'h1', errata: 'e_h1' },
+  { id: 'e_h1', text: 'errata de h1', formato: 'errata', errataDe: 'h1' },
+  { id: 'cl1', text: 'classificado', formato: 'classificado' },
+] };
+
+test('a errata de uma manchete sai de 1 a 2 min depois dela, uma vez só', () => {
+  const s = Engine.newState(COM_ERRATA); s.time = 100; s.seen = { cl1: 0 };
+  assert.equal(Engine.pickHeadline(s, COM_ERRATA, () => 0.5).id, 'h1');
+  assert.deepEqual(s.pending, [{ id: 'e_h1', at: 190 }]);
+  s.time = 189; assert.equal(Engine.pickHeadline(s, COM_ERRATA, () => 0.5), null, 'antes da hora o jornal fica quieto');
+  s.time = 190; assert.equal(Engine.pickHeadline(s, COM_ERRATA, () => 0.5).id, 'e_h1');
+  assert.equal(s.seen.e_h1, 190);
+  s.time = 2000; s.seen.cl1 = 2000; assert.equal(Engine.pickHeadline(s, COM_ERRATA, () => 0.5).id, 'h1', 'reprise da manchete');
+  assert.deepEqual(s.pending, [], 'a reprise não traz a errata de volta');
+});
+
+test('a errata nunca sai no sorteio, e o feed guarda o formato do item', () => {
+  const s = Engine.newState(COM_ERRATA); const rng = Engine.makeRng(5); const ids = new Set();
+  for (let i = 0; i < 40; i++) { s.time += 900; s.pending = []; ids.add(Engine.pickHeadline(s, COM_ERRATA, rng)?.id); }
+  assert.deepEqual([...ids].sort(), ['cl1', 'h1']);
+  const t = Engine.newState(COM_ERRATA); t.seen = { h1: 0 }; t.time = 50; t.nextHeadlineAt = 50.5;
+  Engine.tick(t, COM_ERRATA, 1, () => 0.5);
+  assert.deepEqual(t.feed[0], { t: 51, text: 'classificado', kind: 'headline', formato: 'classificado' });
+});

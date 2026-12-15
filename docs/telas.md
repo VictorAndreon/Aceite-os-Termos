@@ -84,7 +84,10 @@ O núcleo, a loja e o jornal são janelas (`.win`, com `data-win="core|shop|pape
 **Jornal (`section.paper`)**
 - "O Diário do Amanhã": cabeçalho de jornal em serifa (`.masthead`), linha de edição (`#dateline`) e o feed `#feed`.
 - Três tipos de item no feed, pela classe do `<li>`:
-  - `k-headline`: manchete comum.
+  - `k-headline`: manchete comum. Classificados, cartas de leitor e erratas também são `k-headline`, com uma classe a mais e outro rótulo:
+    - `f-classificado` ("Classificados"): texto em VT323, numa caixa com borda tracejada.
+    - `f-carta` ("Carta do leitor"): texto em itálico.
+    - `f-errata` ("Errata"): rótulo sublinhado. Sai de 1 a 2 min depois da manchete que corrige.
   - `k-incident`: incidente. O rótulo vira um selo com fundo na cor da era.
   - `k-era`: virada de era. O texto vai grande e na cor da era.
 - O item mais novo fica em cima e entra com uma animação curta.

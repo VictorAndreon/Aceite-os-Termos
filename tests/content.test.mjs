@@ -137,6 +137,24 @@ test('every moral upgrade triggers 1-3 delayed headlines', () => {
   for (const h of C.headlines.filter(h => h.trigger)) assert.ok(used.has(h.id), `orphan trigger ${h.id}`);
 });
 
+// O jornal não é só manchete de duas frases: tem classificado, carta de leitor e errata, e os de quadrante
+// também servem de bússola.
+test('o jornal varia o formato: classificados, cartas e erratas', () => {
+  const pool = C.headlines.filter(h => !h.trigger && !h.errataDe);
+  const de = f => C.headlines.filter(h => h.formato === f);
+  assert.ok(de('classificado').length >= 15 && de('carta').length >= 15, 'classificados e cartas');
+  assert.ok(pool.filter(h => h.formato).length >= 0.25 * pool.length, 'pelo menos 1/4 do sorteio fora do formato manchete');
+  for (const q of ['solarpunk', 'tecnofeudal', 'maquinas', 'deriva', 'saas'])
+    for (const f of ['classificado', 'carta']) assert.ok(de(f).some(h => h.quadrant === q), `${f} de ${q}`);
+  assert.ok(de('errata').length >= 10, 'erratas');
+  for (const e of de('errata')) {
+    const m = C.headlines.find(h => h.id === e.errataDe);
+    assert.ok(m && m.errata === e.id && !m.trigger && !m.formato, `${e.id} corrige uma manchete do sorteio`);
+  }
+  for (const q of ['solarpunk', 'tecnofeudal', 'maquinas', 'deriva', 'saas'])
+    assert.ok(de('errata').some(e => C.headlines.find(h => h.id === e.errataDe).quadrant === q), `errata de ${q}`);
+});
+
 test('incidents exist in every era with bounded effects', () => {
   assert.ok(C.incidents.length >= 10);
   for (let e = 1; e <= 5; e++) assert.ok(C.incidents.some(i => inEra(i, e)), `era ${e}`);

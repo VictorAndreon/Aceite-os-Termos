@@ -76,6 +76,10 @@ test('topInfluences ranks by projection onto the final position', () => {
   assert.deepEqual(Engine.topInfluences(f, FIX, 5).map(x => x.upgrade.id), ['m1']);   // a1 empurrou para o lado oposto
   f.axes = { control: 0, autonomy: 0 };
   assert.deepEqual(Engine.topInfluences(f, FIX, 1).map(x => x.upgrade.id), ['a1']);
+  // (14, 14) ainda é SaaS no final, então a tela final explica como centro, não como quadrante.
+  f.axes = { control: 14, autonomy: 14 };
+  assert.equal(Engine.quadrantOf(f.axes), 'saas');
+  assert.deepEqual(Engine.topInfluences(f, FIX, 5).map(x => x.upgrade.id), Engine.topInfluences({ ...f, axes: { control: 0, autonomy: 0 } }, FIX, 5).map(x => x.upgrade.id));
 });
 
 test('trajectory is thinned above 400 points', () => {

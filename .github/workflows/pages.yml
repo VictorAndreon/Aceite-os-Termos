@@ -22,8 +22,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      # Os testes que não precisam de navegador (o jogo e os arquivos do PWA).
-      - run: node --test tests/engine.core.test.mjs tests/engine.upgrades.test.mjs tests/content.test.mjs tests/balance.test.mjs tests/pwa.test.mjs
+      # Todos os testes menos os de interface, que precisam do Playwright com Chromium.
+      # Lista por exclusão: teste novo entra no deploy sem ninguém lembrar de mexer aqui.
+      - run: node --test $(ls tests/*.test.mjs | grep -v '/ui\.test\.mjs$')
       - name: Montar o site
         run: |
           mkdir _site

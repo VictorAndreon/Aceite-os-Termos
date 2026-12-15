@@ -1199,15 +1199,17 @@ function pickHeadline(state, content, rng) {
 function topInfluences(state, content, n = 5) {
   const { control: pc, autonomy: pa } = state.axes;
   const norm = Math.hypot(pc, pa);
+  // Mesmo centro do final (quadrantOf): no SaaS conta o tamanho do empurrão; fora dele, o quanto apontou para onde você terminou.
+  const centro = quadrantOf(state.axes) === 'saas';
   return owned(state, content)
     .filter(u => !u.shutdown && !u.ending && (u.axes.control || u.axes.autonomy))
     .map(u => ({
       upgrade: u,
-      weight: norm >= K.CENTER_RADIUS
-        ? (u.axes.control * pc + u.axes.autonomy * pa) / norm
-        : Math.hypot(u.axes.control, u.axes.autonomy),
+      weight: centro
+        ? Math.hypot(u.axes.control, u.axes.autonomy)
+        : (u.axes.control * pc + u.axes.autonomy * pa) / norm,
     }))
-    .filter(x => norm < K.CENTER_RADIUS || x.weight > 0)
+    .filter(x => centro || x.weight > 0)
     .sort((a, b) => b.weight - a.weight)
     .slice(0, n);
 }

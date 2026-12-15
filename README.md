@@ -1,13 +1,115 @@
 # Aceito os Termos
 
-Clicker satírico de IA: você dirige a Synergetix de um script de garagem até a infraestrutura planetária. Compras ambíguas movem dois eixos ocultos (controle × autonomia), um jornal comenta as consequências e a partida termina em um de 6 finais.
+Clicker satírico sobre uma startup de IA. Você leva a Synergetix de um script de garagem até a infraestrutura do planeta. No caminho, aceita decisões que parecem só mais um upgrade, e um jornal conta o que elas fizeram com o mundo.
 
-- **Jogar:** https://victorandreon.github.io/Aceite-os-Termos/ — ou abra `index.html` direto no navegador (sem build e sem dependências).
-- **Instalar e jogar offline:** é um PWA. No Chrome/Edge, use o ícone de instalar na barra de endereço; no Android, "Instalar app"; no iPhone, Compartilhar → "Adicionar à Tela de Início". Depois da primeira visita o jogo abre sem internet (`sw.js` guarda a página, as fontes de `fonts/` e os ícones de `icons/`). O save fica no `localStorage` do navegador.
-- **Deploy:** todo push no `main` publica no GitHub Pages (`.github/workflows/pages.yml`), que roda os testes sem navegador e carimba o commit no cache do service worker.
-- **Ícones:** gerados a partir do chip SYN do `index.html` com `node tools/icons.mjs`.
-- **Testes:** `node --test` (Node 22+). Os testes de interface usam Playwright com Chromium.
-- **Bots:** `node tools/bots.mjs` mostra onde cada estilo de jogador termina (só lucro, compra tudo, leitores que miram um final pelo texto das cartas e do jornal). Detalhes em `docs/bots.md`.
-- **Modo debug:** abra o jogo com `?debug` no fim do endereço (ex.: `…/Aceite-os-Termos/?debug`). Cada clique vale 1 milhão de vezes mais (`?debug=50` multiplica por 50), e uma régua no canto mostra os dois eixos escondidos e em que final a partida terminaria se você lançasse agora. O debug usa um save separado, então não estraga a partida de verdade.
-- **Telas e estilos:** `docs/telas.md` lista todas as telas e estados, o que o JavaScript espera do HTML e do CSS, e traz screenshots de referência. Para regenerar as imagens: `node tools/screenshots.mjs`.
-- **Design e plano:** pasta `docs/`.
+**[▶ Jogar no navegador](https://victorandreon.github.io/Aceite-os-Termos/)**. Funciona offline depois da primeira visita.
+
+![A área de trabalho do jogo na era 3: a SYN, a loja de decisões e o jornal](docs/telas/principal-era3.jpg)
+
+## Como se joga
+
+1. **Clique** em "Responder um prompt" para ganhar dinheiro. **Compre** servidores, que rendem sozinhos.
+2. **A pesquisa** (n-gramas, transformers, leis de escala…) aumenta os parâmetros do modelo e libera a próxima era. São 5 eras: *Script de garagem*, *Startup de IA*, *Big Tech*, *Infraestrutura planetária* e *Desfecho*.
+3. **As decisões** dão lucro e também empurram o mundo para algum lado. O jogo não mostra para onde: quem conta é o texto das cartas e as manchetes do *Diário do Amanhã*.
+4. **Na última era você lança a v∞**, e o mundo que você construiu vira um dos **6 finais**. Se preferir, dá para desligar tudo antes.
+
+> Primeira partida comprando tudo? Normal. A graça está na segunda, quando você lê os termos.
+
+<details>
+<summary><b>Como funciona por dentro (spoiler)</b></summary>
+
+Cada decisão mexe em dois eixos escondidos:
+
+- **Controle:** de distribuído (−100) a centralizado (+100).
+- **Autonomia:** de obedece (−100) a age por conta própria (+100). Ela também sobe sozinha, devagar, conforme o modelo cresce.
+
+Ao lançar a v∞, o quadrante em que você está decide o final:
+
+|                      | Distribuído | Centralizado |
+|----------------------|-------------|--------------|
+| **Age por conta**    | Deriva      | Era das Máquinas |
+| **Obedece**          | Solarpunk cooperativo | Tecnofeudalismo |
+
+Perto do centro (os dois eixos entre −15 e +15), o final é **Só mais um SaaS**. O sexto final, **Desligamento**, vem de uma trilha própria na era 4.
+
+As manchetes são sorteadas de acordo com o quadrante atual, e cada decisão gera repercussões no jornal até 2 minutos depois. Por isso o jornal funciona como bússola, mas com atraso.
+
+</details>
+
+## Instalar e jogar offline
+
+É um PWA:
+
+- **Chrome/Edge no computador:** clique no ícone de instalar na barra de endereço.
+- **Android:** menu → "Instalar app".
+- **iPhone:** Compartilhar → "Adicionar à Tela de Início".
+
+Depois da primeira visita, o jogo abre sem internet. O `sw.js` guarda a página, as fontes e os ícones. O save fica no `localStorage` do navegador. O botão **Recomeçar** zera a partida.
+
+## Desenvolvimento
+
+O jogo inteiro é o `index.html`: sem build, sem dependências, abre direto no navegador. Dentro dele há quatro scripts:
+
+| Script    | O que tem |
+|-----------|-----------|
+| `content` | Textos e números: eras, servidores, cartas, manchetes, incidentes e finais. |
+| `engine`  | As regras, sem DOM. Exporta `globalThis.Engine` para os testes e os bots. |
+| `ui`      | Interface, loop, save e modo debug. |
+| `pwa`     | Registro do service worker. |
+
+### Modo debug
+
+Abra o jogo com `?debug` no fim do endereço, por exemplo `…/Aceite-os-Termos/?debug`:
+
+- Cada clique vale 1 milhão de vezes mais. Com `?debug=50`, vale 50 vezes mais.
+- Uma régua no canto mostra os dois eixos escondidos e o final que você teria se lançasse a v∞ agora.
+- O save do debug é separado, então não estraga a partida de verdade.
+
+### Testes
+
+```bash
+node --test
+```
+
+- **Versão do Node:** 22 ou mais nova.
+- **Testes de interface:** usam Playwright com Chromium e servem o jogo com `tools/serve.mjs`.
+- **No deploy:** o CI roda só os testes que não precisam de navegador.
+
+### Bots
+
+```bash
+node tools/bots.mjs
+```
+
+Jogam a partida inteira no motor, sem interface: duas horas de jogo rodam em segundos. A tabela mostra onde termina cada estilo de jogador:
+
+- só lucro;
+- compra tudo;
+- leitores que tentam mirar um final só pelo texto das cartas e do jornal;
+- bots que colam nos eixos, usados como referência.
+
+O leitor cego (`tools/leitor-cego.mjs`) gera a "leitura de jogador" das cartas e manchetes, e os testes avisam quando um texto muda e a leitura fica velha. Detalhes e achados em [`docs/bots.md`](docs/bots.md).
+
+### Outras ferramentas
+
+- **`node tools/screenshots.mjs`:** regenera as imagens de [`docs/telas/`](docs/telas). O inventário de telas e o que o JavaScript espera do HTML/CSS ficam em [`docs/telas.md`](docs/telas.md).
+- **`node tools/icons.mjs`:** gera os ícones do PWA a partir do chip SYN.
+- **[`design/c-desktop-pixel/`](design/c-desktop-pixel):** a direção visual "desktop pixel", com a spec, as pranchas, os wallpapers e o gerador da arte.
+- **[`docs/`](docs):** documento de design e plano original.
+
+### Deploy
+
+Todo push na `main` publica no GitHub Pages pelo workflow `.github/workflows/pages.yml`. O workflow roda os testes e carimba o commit no cache do service worker, para que quem já instalou receba a versão nova.
+
+## Estrutura
+
+```
+index.html             o jogo inteiro
+sw.js                  service worker (offline)
+manifest.webmanifest   manifesto do PWA
+fonts/  icons/         fontes e ícones servidos com o jogo
+tests/                 testes (node --test), simulador dos bots e leituras cegas
+tools/                 bots, leitor cego, screenshots, ícones, servidor local
+docs/                  design, plano, bots e inventário de telas
+design/                direção visual e geradores de arte
+```

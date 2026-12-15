@@ -29,6 +29,18 @@ test('a leitura cega foi feita com os rótulos que o gráfico do final mostra', 
   assert.deepEqual(ARQUIVO.rotulos, ROTULOS, 'a leitura é de outros rótulos: rode o leitor cego de novo');
 });
 
+// O jogo nunca mostra os eixos; quem mira lê o texto. Carta lida ao contrário do que faz engana o jogador:
+// conserte o texto ou o número. Mudou só o número? Este teste já pega, sem refazer a leitura.
+test('nenhuma carta é lida ao contrário do que faz', () => {
+  const invertidas = [];
+  for (const u of CONTENT.upgrades.filter(u => LEITURA[u.id]))
+    for (const [eixo, k] of [['control', 'controle'], ['autonomy', 'autonomia']]) {
+      const real = u.axes[eixo] || 0, lido = LEITURA[u.id][k];
+      if (real * lido < 0) invertidas.push(`${u.name} (${k}): lida ${lido > 0 ? '+' : ''}${lido}, empurra ${real > 0 ? '+' : ''}${real}. "${LEITURA[u.id].motivo}"`);
+    }
+  assert.deepEqual(invertidas, []);
+});
+
 test('o bot "compra tudo" aceita todas as decisões e cai nas Máquinas', () => {
   const r = simulate({ Engine, CONTENT, policy: POLICIES.tudo, clicksPerSecond: 1 });
   assert.equal(r.ending, 'maquinas');

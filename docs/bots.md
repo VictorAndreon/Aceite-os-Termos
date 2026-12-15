@@ -19,24 +19,30 @@ Os rótulos dos eixos ficam em `ROTULOS`, no próprio leitor, e a leitura grava 
 
 ## O que as leituras de 14/12/2026 mostraram
 
-Foram duas leituras, cada uma por uma instância nova: a primeira com o eixo de autonomia rotulado "Serve às pessoas ↔ Serve a si", a segunda com "Obedece ↔ Age por conta própria" (o rótulo atual). É uma leitura de cada lado: diferença de uma ou duas cartas pode ser sorteio.
+Foram três leituras, cada uma por uma instância nova:
+1. Autonomia rotulada "Serve às pessoas ↔ Serve a si".
+2. Autonomia rotulada "Obedece ↔ Age por conta própria", o rótulo atual.
+3. Mesmo rótulo, depois de consertar três cartas.
 
-| | Serve às pessoas ↔ Serve a si | Obedece ↔ Age por conta própria |
-|---|---|---|
-| Controle: certas / não vistas / invertidas | 20 / 4 / 1 | 17 / 7 / 1 |
-| Autonomia: certas / não vistas / invertidas | 18 / 7 / 3 | 13 / 13 / 2 |
-| Leitor mirando Solarpunk, Tecnofeudal, Máquinas, Deriva (de 10 cada) | 9, 9, 10, 10 | 10, 10, 10, 10 |
-| Leitor mirando SaaS | 0 | 0 |
+Entre a 2 e a 3 só mudou o texto de uma carta. Das 70 notas das outras 35 cartas, nenhuma mudou: com o mesmo texto, o leitor dá as mesmas direções. As diferenças entre os rótulos, portanto, são efeito do rótulo, não sorteio.
 
-- **O rótulo novo não resolveu, nem piorou o que importa.** Só uma das três inversões sumiu (Modelos locais no celular, que passou a "não viu"). Em troca, o leitor deixou de ver a autonomia em seis cartas: Raspagem da internet, Feed personalizado, Fórum de voluntários, Cooperativa de dados, Renda básica e Malha comunitária. Mirando um final, deu empate.
+| | 1. Serve a si | 2. Obedece | 3. Obedece + 3 cartas |
+|---|---|---|---|
+| Controle: certas / não vistas / invertidas | 20 / 4 / 1 | 17 / 7 / 1 | 18 / 7 / 0 |
+| Autonomia: certas / não vistas / invertidas | 18 / 7 / 3 | 13 / 13 / 2 | 15 / 13 / 0 |
+| Leitor mirando Solarpunk, Tecnofeudal, Máquinas, Deriva (de 10 cada) | 9, 9, 10, 10 | 10, 10, 10, 10 | 10, 10, 10, 10 |
+| Leitor mirando SaaS | 0 | 0 | 0 |
+
+- **O rótulo sozinho não resolveu.** "Obedece" desfez uma inversão (Modelos locais no celular, que virou "não viu") e deixou de ver a autonomia em seis cartas. Mirando um final, deu empate.
 - **O eixo de autonomia mistura três ideias.**
   - **A IA decide sozinha, ou alguém a freia.** Agentes que contratam agentes, Autoaperfeiçoamento, Consciência emergente, Botão de pausa, Interpretabilidade, Red team, Chatbot e Assistente. Os dois rótulos leem certo, e são as cartas mais fortes do eixo (±8 a ±20).
-  - **Para quem a IA trabalha, empresa ou pessoas.** As seis cartas acima. Só "Serve a si" as enxerga.
+  - **Para quem a IA trabalha, empresa ou pessoas.** Raspagem da internet, Feed personalizado, Fórum de voluntários, Cooperativa de dados, Renda básica e Malha comunitária. Só "Serve a si" as enxerga.
   - **Abrir a IA para o mundo.** Pesos abertos (+8), Licença permissiva (+5) e Modelos locais (+6). Nenhum rótulo enxerga; ninguém lê "open source" como dar autonomia à IA.
   - O leitor ainda mira bem porque as cartas mais fortes são lidas certo. O custo aparece no Solarpunk, que compra Pesos abertos achando que só descentraliza e leva +8 de autonomia junto.
-- **Três cartas foram lidas ao contrário com os dois rótulos**, e são as que valem reescrever:
-  - Renda básica paga em tokens (controle −8): lida como centralizadora, pela dependência da moeda da empresa.
-  - Parceria com Segurança Pública (autonomia −8): "Define 'crime' em tempo real" soa como a IA decidindo.
-  - Conselho de ética terceirizado (autonomia −3): "Ética como serviço, a 1/10 do custo" soa como afrouxar a rédea.
+- **Três cartas eram lidas ao contrário com os dois rótulos. Foram consertadas antes da leitura 3:**
+  - Renda básica paga em tokens: era lida como centralizadora, pela dependência da moeda da empresa. O texto ganhou: o controle foi de −8 para +8, e ela virou carta de Tecnofeudal.
+  - Parceria com Segurança Pública (autonomia −8): "Define 'crime' em tempo real" soava como a IA decidindo. O número ganhou: o texto virou "Quem define o que é crime é quem paga a assinatura", e agora é lida como "obedece".
+  - Conselho de ética terceirizado: ética de fachada soava como afrouxar a rédea. O texto ganhou: a autonomia foi de −3 para +3.
+- **Um teste trava isso daqui pra frente.** "Nenhuma carta é lida ao contrário do que faz" compara a leitura com os eixos. Quem mudar só o número de uma carta contra o que o texto diz vê o teste falhar na hora, sem refazer a leitura.
 - **O SaaS não sai lendo só as cartas.** Ele pede ficar no centro contra a deriva natural, e o texto das cartas não diz onde você está; só o jornal diz.
-- **Bot travado não é achado de design.** Com a segunda leitura, os leitores de Máquinas e SaaS ficaram 3 h na era 2: recusavam toda pesquisa que parecia um pouco contra o alvo. Um jogador engoliria uma delas; o bot agora também.
+- **Bot travado não é achado de design.** Na leitura 2, os leitores de Máquinas e SaaS ficaram 3 h na era 2: recusavam toda pesquisa que parecia um pouco contra o alvo. Um jogador engoliria uma delas; o bot agora também.

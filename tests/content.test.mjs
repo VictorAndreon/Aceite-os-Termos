@@ -85,6 +85,13 @@ test('headline pool keeps the feed alive and covers every quadrant', () => {
   for (const h of C.headlines) assert.ok(h.text.length <= 140, `${h.id}: ${h.text.length}`);
 });
 
+test('each quadrant has its own headlines in eras 3, 4 and 5 (the paper works as a compass)', () => {
+  const pool = C.headlines.filter(h => !h.trigger);
+  for (const q of ['solarpunk', 'tecnofeudal', 'maquinas', 'deriva', 'saas'])
+    for (const e of [3, 4, 5])
+      assert.ok(pool.filter(h => h.quadrant === q && h.eras?.[0] === e && h.eras?.[1] === e).length >= 2, `${q} era ${e}`);
+});
+
 test('every moral upgrade triggers 1-3 delayed headlines', () => {
   for (const u of C.upgrades.filter(isMoral)) {
     assert.ok((u.headlines ?? []).length >= 1 && u.headlines.length <= 3, u.id);

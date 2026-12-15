@@ -39,3 +39,20 @@ test('era 5 generators are worth buying before the final launch', () => {
   const fin = CONTENT.upgrades.find(u => u.id === 'lancar_vinf');
   for (const g of CONTENT.generators.filter(g => g.era === 5)) assert.ok(g.baseCost < fin.cost, g.id);
 });
+
+test('the paper rarely repeats for a player who buys everything, and never within 15 min', () => {
+  for (let seed = 1; seed <= 3; seed++) {
+    const last = {}; let n = 0, rep = 0;
+    const E = { ...Engine, tick: (s, c, dt, rng) => {
+      const ev = Engine.tick(s, c, dt, rng);
+      for (const e of ev) if (e.type === 'headline') {
+        n++;
+        if (e.text in last) { rep++; assert.ok(s.time - last[e.text] >= 900, `seed ${seed}: "${e.text}" voltou em ${s.time - last[e.text]}s`); }
+        last[e.text] = s.time;
+      }
+      return ev;
+    } };
+    simulate({ Engine: E, CONTENT, policy: u => !u.shutdown, clicksPerSecond: 1, seed });
+    assert.ok(rep / n <= 0.12, `seed ${seed}: ${rep}/${n} repetidas`);
+  }
+});

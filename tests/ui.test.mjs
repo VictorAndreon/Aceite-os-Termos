@@ -14,7 +14,7 @@ after(async () => { await browser?.close(); server?.close(); });
 // Quase todos os testes pulam a abertura (os termos de uso), que só aparece no primeiro acesso.
 const skipIntro = context => context.addInitScript(() => { try { localStorage.setItem('aceito-os-termos-intro', '1'); } catch {} });
 
-async function open(viewport = { width: 1280, height: 800 }, { intro = false } = {}) {
+async function open(viewport = { width: 1280, height: 800 }, { intro = false, path = '' } = {}) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
   if (!intro) await skipIntro(context);
   const page = await context.newPage();
@@ -22,7 +22,7 @@ async function open(viewport = { width: 1280, height: 800 }, { intro = false } =
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto(url);
+  await page.goto(url + path);
   await page.waitForFunction(() => window.__game);
   return { page, errors, context };
 }
@@ -139,6 +139,40 @@ test('buying the final upgrade shows the ending', async () => {
   await context.close();
 });
 
+test('the terms warn about decisions and the six endings without saying which', async () => {
+  const { page, context } = await open({ width: 1280, height: 800 }, { intro: true });
+  const terms = await page.locator('#intro ol.terms li').allTextContents();
+  assert.equal(terms.length, 5);
+  assert.match(terms.join(' '), /decisões.*Não diremos quais/);
+  assert.match(terms.join(' '), /seis finais/);
+  await context.close();
+});
+
+test('the ending says it is one of six and how many decisions were accepted', async () => {
+  const { page, context } = await open();
+  const tally = async ids => {
+    await page.evaluate(ids => {
+      const g = window.__game, C = g.CONTENT;
+      g.state.ending = null;
+      Object.assign(g.state, { era: 5, money: 1e30, capacity: 1e14, upgrades: {} });
+      const moral = C.upgrades.filter(u => !u.shutdown && !u.ending && (u.axes.control || u.axes.autonomy));
+      for (const u of ids === 'all' ? moral : moral.slice(0, ids)) g.state.upgrades[u.id] = true;
+      g.render(true);
+    }, ids);
+    await page.waitForTimeout(450); // a loja ignora compras a menos de 400 ms da anterior (trava de clique duplo)
+    await page.click('[data-upgrade-id="lancar_vinf"]');
+    await page.waitForSelector('#ending', { state: 'visible' });
+    return (await page.textContent('#ending-tally')).trim();
+  };
+  assert.equal(await tally('all'), 'Você aceitou todas as 28 decisões que apareceram. Ninguém leu.');
+  assert.match(await page.textContent('#ending .kicker'), /um de seis/);
+  await page.click('#restart-btn');
+  assert.equal(await tally(17), 'Você aceitou 17 das 28 decisões que apareceram.');
+  await page.click('#restart-btn');
+  assert.equal(await tally(0), 'Você recusou todas as 28 decisões que apareceram. Também é uma decisão.');
+  await context.close();
+});
+
 test('fits a 360px phone without horizontal scroll', async () => {
   const { page, context } = await open({ width: 360, height: 740 });
   assert.ok(await S(page, () => document.documentElement.scrollWidth) <= 360);
@@ -167,6 +201,22 @@ test('the ending plot draws the SaaS zone as a square', async () => {
   assert.equal(await page.locator('#ending-plot rect.saas').count(), 1);
   assert.equal(await page.getAttribute('#ending-plot rect.saas', 'width'), '36');
   assert.match(await page.textContent('#ending-plot'), /SaaS/);
+  await context.close();
+});
+
+test('the autonomy axis reads "Obedece" at the bottom and "Age por conta própria" at the top, inside the plot', async () => {
+  const { page, context } = await open();
+  await S(page, () => { const g = window.__game; Object.assign(g.state, { era: 5, money: 1e30, capacity: 1e14 }); g.render(); });
+  await page.click('[data-upgrade-id="lancar_vinf"]');
+  await page.waitForSelector('#ending', { state: 'visible' });
+  const labels = await S(page, () => [...document.querySelectorAll('#ending-plot text')].map(t => {
+    const b = t.getBBox(); return { s: t.textContent, y: b.y, x0: b.x, x1: b.x + b.width };
+  }));
+  const top = labels.find(l => l.s === 'Age por conta própria'), bottom = labels.find(l => l.s === 'Obedece');
+  assert.ok(top && bottom, JSON.stringify(labels.map(l => l.s)));
+  assert.ok(top.y < bottom.y, 'Age por conta própria fica em cima');
+  assert.doesNotMatch(await page.textContent('#ending-plot'), /Serve/);
+  for (const l of labels) assert.ok(l.x0 >= 0 && l.x1 <= 320, `${l.s} sai do gráfico: ${l.x0}..${l.x1}`);
   await context.close();
 });
 
@@ -258,5 +308,36 @@ test('after the first visit the game opens and saves offline', { timeout: 30000 
   await page.click('#click-btn');
   assert.ok(await S(page, () => window.__game.state.money) > money, 'dá para jogar sem rede');
   assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('o modo debug (?debug) faz o clique render muito e mostra a régua dos eixos', async () => {
+  const { page, errors, context } = await open(undefined, { path: '?debug' });
+  await page.click('#click-btn');
+  assert.ok(await S(page, () => window.__game.state.money) >= 1e6, 'um clique rende pelo menos 1 milhão');
+  assert.equal(await page.isVisible('#debug'), true);
+  await S(page, () => { const g = window.__game; g.state.axes.control = 40; g.state.axes.autonomy = -30; g.render(); });
+  const txt = await page.textContent('#debug');
+  assert.match(txt, /40/); assert.match(txt, /-30|−30/); assert.match(txt, /Tecnofeudal/);
+  assert.equal(await S(page, () => localStorage.getItem('aceito-os-termos-v1')), null, 'o debug não mexe no save de verdade');
+  await S(page, () => window.__game.save());
+  assert.ok(await S(page, () => localStorage.getItem('aceito-os-termos-v1-debug')));
+  assert.equal(await S(page, () => localStorage.getItem('aceito-os-termos-v1')), null);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('sem ?debug, o clique rende o normal e a régua não existe', async () => {
+  const { page, context } = await open();
+  await page.click('#click-btn');
+  assert.ok(await S(page, () => window.__game.state.money) < 10);
+  assert.equal(await page.locator('#debug').count(), 0);
+  await context.close();
+});
+
+test('?debug=50 multiplica o clique por 50', async () => {
+  const { page, context } = await open(undefined, { path: '?debug=50' });
+  await page.click('#click-btn');
+  assert.equal(await S(page, () => window.__game.state.money), 50);
   await context.close();
 });

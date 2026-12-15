@@ -61,6 +61,7 @@ Escolha do usuário: 1, como piloto.
 - **Eixos ocultos** (nunca exibidos como número durante o jogo):
   - **Controle**: −100 (distribuído) ↔ +100 (centralizado)
   - **Autonomia**: −100 (serve às pessoas) ↔ +100 (serve a si mesma)
+    - Desde 14/12/2026 o gráfico do final rotula este eixo como "Obedece ↔ Age por conta própria". As leituras cegas mostraram que as cartas misturam as duas ideias; ver `docs/bots.md`.
 
 ### Geradores
 

@@ -98,6 +98,27 @@ Três dilemas tinham um lado com custo fofo e o outro com custo distópico. O to
 
 A primeira versão, com +25% no clique e +10% na infraestrutura por nível, levava o Só lucro a 18 min com tudo assinado. Por isso ficou +15% e +3%. Os testes travam três coisas: com tudo assinado, o Só lucro leva pelo menos 30 min; os bots que colam nos eixos chegam no mesmo final com e sem aditivos; e juntar todos os aditivos custa mais Cláusulas que ver os 6 finais uma vez.
 
+## A SYN age sozinha (15/12/2026)
+
+Com autonomia alta, a SYN age por conta própria (`K.SYN_*` e `synAge` no motor). Acima de 30, compra 1 servidor por minuto, o mais caro que caiba em 10% do caixa. Acima de 50, responde um dilema que está à vista há 3 min, com a opção mais autônoma, no máximo um a cada 2 min, pagando com o seu dinheiro, e nunca aperta o desligamento nem lança a v∞. Acima de 70, ignora 1 clique em 7. Os bots passam por tudo isso, porque é o motor que age.
+
+Quem tem a autonomia negativa (Solarpunk, Tecnofeudal, SaaS, "Sempre a mais barata") nunca vê a SYN agir, e a tabela deles não mudou. O que mudou (antes → depois):
+
+| Bot | Antes | Depois |
+|---|---|---|
+| Só lucro | Máquinas 10, 53 min | Máquinas 10, 54 min |
+| Sempre a 1ª opção | Deriva 10, 64 min | Máquinas 8, Deriva 2, 62 min |
+| Deixa tudo esperando | Máquinas 8, Deriva 2 · 0/15 decisões | Máquinas 8, Deriva 2 · 2/15 (as duas da SYN) |
+| Lê cartas → Deriva | Deriva 10 | Deriva 9, Máquinas 1 |
+| Lê cartas e jornal → SaaS | Deriva 5, SaaS 5 | SaaS 6, Deriva 3, Máquinas 1 |
+| Lê o jornal sem esperar → SaaS | SaaS 4, Máquinas 4, Deriva 2 | Máquinas 5, SaaS 4, Deriva 1 |
+| Cola os eixos → Desligamento | 76 min, 10/13 decisões | 84 min, 13/13 |
+
+- **Quem responde sem ler foi de Deriva para Máquinas.** A 1ª opção dá autonomia, a SYN passa de 50 e responde sozinha os dilemas que o bot ainda não pagou, sempre com a opção que mais solta a rédea. Várias delas centralizam.
+- **O leitor que mira Deriva perde 1 em 10.** Ele deixa "Quem decide pela humanidade?" esperando, porque as duas opções parecem contra o alvo, e a SYN escolhe o Planejamento central. Um jogador de verdade vê "A SYN agiu" no jornal e pode responder antes. Os testes de leitura das cartas (`tests/leitor.test.mjs`) desligam só essa parte da SYN, porque medem se as cartas se leem, não a mecânica.
+- **O desligamento ficou 8 min mais lento.** Quem tenta desligar está com autonomia 100, e a SYN gasta o caixa em servidores enquanto o bot junta para o botão. Com 25% do caixa por compra, ficava 95 min, perto do limite de 100 min do teste. Por isso ficou 10%. Que a SYN atrapalhe quem tenta desligá-la é a piada, mas a conta precisa fechar.
+- **Os limites (30, 50, 70) são chute calibrado nos bots.** Na seed 1 a 3 cliques/s, o Só lucro passa de 30 aos 13 min, de 50 aos 24 e de 70 aos 30. Quem deixa tudo esperando passa de 50 aos 50 min.
+
 ## Jornal com outros formatos (15/12/2026)
 
 O jornal deixou de ser só manchete de duas frases. Saíram 55 das 168 manchetes sorteadas (33%), as fracas ou repetidas, quase todas de "qualquer mundo" das eras 3 a 5. Entraram 26 classificados e 22 cartas de leitor, que vão no mesmo sorteio com outro rótulo, e 15 erratas. A errata corrige uma manchete do sorteio, sai uma vez só, de 1 a 2 min depois da primeira vez que a manchete saiu, e nunca é sorteada sozinha.
@@ -113,7 +134,7 @@ A leitura cega do jornal foi refeita por uma instância nova, sobre os 252 itens
 
 Os 19 classificados e cartas de quadrante foram todos lidos no quadrante certo, o Solarpunk incluso. Mesmo padrão de antes: o ruído de "qualquer mundo" puxa para Tecnofeudal e Máquinas.
 
-**Bots.** Os finais não mudaram além do ruído do leitor. "Lê cartas e jornal → SaaS" dá SaaS 6 de 10 (antes 5); "Lê o jornal sem esperar" dá 3 (antes 4); "Repercussão marcada → SaaS", 9 (antes 10). Com o sorteio menor, as reprises subiram 2 a 3 pontos em todos os bots. Quem compra tudo fica em 11 a 12%, perto do limite de 12% do teste; por isso entraram mais itens da era 4, a mais longa.
+**Bots** (com a SYN agindo sozinha, main → esta mudança). Os finais não saíram do ruído: o sorteio muda, e com ele a ordem dos números aleatórios. "Lê cartas e jornal → SaaS" segue em SaaS 6 de 10; "Lê o jornal sem esperar", 2 (antes 4); "Repercussão marcada → SaaS", 9 (antes 10); "Sempre a 1ª opção", Máquinas 6 e Deriva 4 (antes 8 e 2); "Deixa tudo esperando", Máquinas 10 (antes 8). Com o sorteio menor, as reprises subiram 2 a 4 pontos em todos os bots. Quem compra tudo fica em 11 a 12%, perto do limite de 12% do teste; por isso entraram mais itens da era 4, a mais longa.
 
 ## O que as leituras de 14/12/2026 mostraram (antes dos dilemas)
 

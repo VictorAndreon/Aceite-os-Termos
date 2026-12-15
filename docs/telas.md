@@ -61,12 +61,13 @@ O jogo tem uma tela principal e sete janelas modais.
 O núcleo, a loja e o jornal são janelas (`.win`, com `data-win="core|shop|paper"`) com barra de título (`syn.exe`, `loja.app`, `jornal.html`). Atrás de tudo fica o papel de parede da era e, a partir de 1000px, a área de trabalho (`.desk`), com os arquivos da era.
 
 **Área de trabalho e janelas (desktop: 1000px de largura e 640px de altura ou mais)**
-- **Arrastar:** pela barra de título. Clicar em qualquer parte de uma janela a traz para a frente. A barra de título nunca sai da tela: fica inteira acima da barra de tarefas e com pelo menos 80px visíveis na horizontal. O que passa da borda é cortado (`.game{overflow:clip}`), sem rolagem.
+- **Arrastar:** pela barra de título. Clicar em qualquer parte de uma janela, ou focar algo dentro dela pelo teclado, a traz para a frente. A barra de título nunca sai da tela: fica inteira acima da barra de tarefas e com pelo menos 80px visíveis na horizontal. O que passa da borda é cortado (`.game{overflow:clip}`), sem rolagem.
+- **Arrastar pelo teclado:** no desktop, o nome na barra de título (`.tb span`) vira uma alça focável (`role="button"`, `aria-label` "Mover loja.app"). Com o foco nela, as setas movem a janela 16px (com Shift, 80px), com o mesmo limite do mouse, e a posição fica salva. Abaixo de 1000px a alça some (sem `tabindex`, de volta a `aria-hidden`).
 - **Minimizar:** o primeiro quadradinho da barra de título vira o botão `.tb-min`. A janela some e vira um botão em `#tarefas`, que recebe o foco; clicar nele restaura a janela e devolve o foco ao `.tb-min` dela.
 - **Organizar:** `#organizar` devolve todas as janelas à grade e restaura as minimizadas.
 - **Salvo:** posição, ordem e quem está minimizado ficam no `localStorage` (`aceito-os-termos-janelas`), à parte do save da partida: "Recomeçar" não mexe neles. Ao abrir e ao redimensionar, as posições são presas de novo à tela.
 - **Abaixo desse tamanho** nada disso existe: os quadradinhos voltam a ser enfeite, as janelas ficam na grade (deslocamento e minimizado salvos são ignorados) e a área de trabalho some.
-- **Arquivos:** três por era, gerados de `CONTENT.arquivos` (a Lixeira em todas e mais dois). Cada ícone é um botão que abre a janela `#arquivo`. São piada, não pista: nenhum diz para que lado o mundo vai.
+- **Arquivos:** três por era, gerados de `CONTENT.arquivos` (a Lixeira em todas e mais dois). Da era 2 em diante aparece também a pasta `arquivo_morto`, logo abaixo da Lixeira, com os arquivos das eras que já passaram: nada some quando a era muda. Cada ícone é um botão que abre a janela `#arquivo`. São piada, não pista: nenhum diz para que lado o mundo vai.
 - **Post-it "Decisões" (`#desk-dil`):** aparece embaixo dos arquivos quando há dilema liberado esperando resposta (desta era ou de antes), com o número num selo. Clicar abre o primeiro deles na janela `#dilema`. Serve para decidir com a loja minimizada.
 
 **Núcleo (`section.core`)**
@@ -74,6 +75,7 @@ O núcleo, a loja e o jornal são janelas (`.win`, com `data-win="core|shop|pape
 - Linha de apoio: `#rate` (receita por segundo) e `#capacity` (parâmetros e quanto falta para a próxima era).
 - `#click-btn`: o botão de clicar. É o chip "SYN" com um olho. O olho abre um pouco mais a cada era (o JS troca a forma de `#lid-path` e `#lid-shape`); a íris usa `--accent`. Ganha a classe `pulse` por 80 ms a cada clique.
 - `#click-hint`: "Cada resposta rende $ X".
+- `#syn-fala` (`aria-live="polite"`): a última fala da SYN quando ela age sozinha ("SYN: Comprei 1 Rack…", "SYN: Agora não."), por 20 s de partida; vazia no resto do tempo, mas guarda a altura de uma linha para o botão não pular.
 
 **Loja (`section.shop`)**
 - Título "Decisões" (`#dilemas-h`, recebe foco depois de uma escolha).
@@ -83,12 +85,13 @@ O núcleo, a loja e o jornal são janelas (`.win`, com `data-win="core|shop|pape
 
 **Jornal (`section.paper`)**
 - "O Diário do Amanhã": cabeçalho de jornal em serifa (`.masthead`), linha de edição (`#dateline`) e o feed `#feed`.
-- Três tipos de item no feed, pela classe do `<li>`:
+- Quatro tipos de item no feed, pela classe do `<li>`:
   - `k-headline`: manchete comum. Classificados, cartas de leitor e erratas também são `k-headline`, com uma classe a mais e outro rótulo:
     - `f-classificado` ("Classificados"): texto em VT323, numa caixa com borda tracejada.
     - `f-carta` ("Carta do leitor"): texto em itálico.
     - `f-errata` ("Errata"): rótulo sublinhado. Sai de 1 a 2 min depois da manchete que corrige.
   - `k-incident`: incidente. O rótulo vira um selo com fundo na cor da era.
+  - `k-syn`: "A SYN agiu", quando ela comprou o primeiro servidor, ignorou o primeiro clique ou respondeu um dilema sozinha. O rótulo sai na cor da era.
   - `k-era`: virada de era. O texto vai grande e na cor da era.
 - O item mais novo fica em cima e entra com uma animação curta.
 
@@ -118,9 +121,10 @@ Janela com o nome do arquivo na barra de título (`#arquivo-nome`, que também r
 | `planilha` | tabela (`table.planilha`); `{infra}` vira o total de infraestrutura comprada | `contratações.xlsx`, `demissões.xlsx` |
 | `hex` | dump hexadecimal de uma mensagem (`pre.hex`) | `v∞.bin` |
 | `lixeira` | as opções que perderam em cada dilema respondido (`ul.lixo`), da mais recente para a mais antiga. "Esvaziar lixeira" (`#esvaziar`) não esvazia: só escreve a recusa em `#esvaziar-msg` | Lixeira |
+| `pasta` | os arquivos das eras passadas (`eras[1]` menor que a era atual), agrupados por era (`.pasta h3` + `ul` de ícones `.di`). Clicar num deles abre o arquivo na mesma janela, com o botão `#arquivo-voltar` ("← arquivo_morto") à esquerda de Fechar; Voltar reabre a pasta com o foco no arquivo de onde veio | `arquivo_morto` |
 | `naoclique` | aviso com contador de cliques, salvo no `localStorage` (`aceito-os-termos-nao-clique`) e mantido entre partidas | `não_clique.exe` |
 
-Abre com o foco em "Fechar" (`#arquivo-fechar`). Fecha por esse botão, por Esc ou clicando fora, e o foco volta ao ícone que a abriu.
+Abre com o foco em "Fechar" (`#arquivo-fechar`). Fecha por esse botão, por Esc ou clicando fora, e o foco volta ao ícone da mesa que a abriu (mesmo se o arquivo veio de dentro da pasta).
 
 ### Volta (`#volta`)
 
@@ -210,7 +214,7 @@ Precisa continuar existindo:
 
 **Ids que o JS lê ou escreve**
 
-`arquivo`, `arquivo-corpo`, `arquivo-fechar`, `arquivo-ic`, `arquivo-nome`, `capacity`, `click-btn`, `click-hint`, `dateline`, `desk-dil`, `dil-next`, `dilema`, `dilema-depois`, `dilema-desc`, `dilema-kicker`, `dilema-opcoes`, `dilema-title`, `dilemas`, `dilemas-h`, `ending`, `ending-influences`, `ending-plot`, `ending-text`, `ending-title`, `era-name`, `era-tag`, `esvaziar`, `esvaziar-msg`, `feed`, `gen-next`, `generators`, `intro`, `intro-ok`, `lid-path`, `lid-shape`, `lote`, `money`, `organizar`, `rate`, `reset-btn`, `reset-dialog`, `reset-no`, `reset-yes`, `restart-btn`, `tarefas`, `up-next`, `upgrades`, `upgrades-h`, `volta`, `volta-arq`, `volta-era`, `volta-fora`, `volta-fora-l`, `volta-ganho`, `volta-ganho-l`, `volta-infra`, `volta-kicker`, `volta-notas`, `volta-ok`, `volta-title`, `prestigio`, `pr-arq`, `pr-kicker`, `pr-title`, `pr-intro`, `pr-saldo`, `pr-aditivos`, `pr-galeria`, `pr-galeria-h`, `pr-clausulas`, `pr-clausulas-h`, `pr-ok`, `pr-fine`, `ending-ganho`, `reset-q`.
+`arquivo`, `arquivo-corpo`, `arquivo-fechar`, `arquivo-ic`, `arquivo-nome`, `arquivo-voltar`, `capacity`, `click-btn`, `click-hint`, `syn-fala`, `dateline`, `desk-dil`, `dil-next`, `dilema`, `dilema-depois`, `dilema-desc`, `dilema-kicker`, `dilema-opcoes`, `dilema-title`, `dilemas`, `dilemas-h`, `ending`, `ending-influences`, `ending-plot`, `ending-text`, `ending-title`, `era-name`, `era-tag`, `esvaziar`, `esvaziar-msg`, `feed`, `gen-next`, `generators`, `intro`, `intro-ok`, `lid-path`, `lid-shape`, `lote`, `money`, `organizar`, `rate`, `reset-btn`, `reset-dialog`, `reset-no`, `reset-yes`, `restart-btn`, `tarefas`, `up-next`, `upgrades`, `upgrades-h`, `volta`, `volta-arq`, `volta-era`, `volta-fora`, `volta-fora-l`, `volta-ganho`, `volta-ganho-l`, `volta-infra`, `volta-kicker`, `volta-notas`, `volta-ok`, `volta-title`, `prestigio`, `pr-arq`, `pr-kicker`, `pr-title`, `pr-intro`, `pr-saldo`, `pr-aditivos`, `pr-galeria`, `pr-galeria-h`, `pr-clausulas`, `pr-clausulas-h`, `pr-ok`, `pr-fine`, `ending-ganho`, `reset-q`.
 
 Também: `#pin` e `#lid` (usados dentro do próprio SVG do olho) e os três `<script id="content|engine|ui">` (os testes extraem os dois primeiros pelo id).
 
@@ -307,9 +311,11 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 | `decisoes-anteriores-abertas.jpg` | Coluna da loja inteira, era 4, com os grupos recolhidos abertos (dilemas esperando, já decididas, projetos antigos). Mostra `.dilema`, `.grave`, cards desabilitados, o seletor de lote e geradores | recorte |
 | `dilema.jpg` | Janela de um dilema de três opções, era 2 | 1280×800 |
 | `dilema-celular.jpg` | Janela de um dilema no celular, era 3 | 390×844 |
+| `syn-age.jpg` | Era 4 com autonomia alta: a SYN respondeu um dilema esquecido, comprou um servidor e ignorou um clique (fala embaixo do botão, "A SYN agiu" no jornal) | 1280×800 |
 | `janelas.jpg` | Era 3 com a loja arrastada e o jornal minimizado na barra de tarefas; o post-it "Decisões" na área de trabalho | 1280×800 |
 | `arquivo-lixeira.jpg` | A Lixeira aberta, com as opções descartadas nos dilemas | 1280×800 |
 | `arquivo-termos.jpg` | O `termos_v47.pdf` aberto | 1280×800 |
+| `arquivo-morto.jpg` | A pasta `arquivo_morto` aberta na era 3, com os arquivos das eras 1 e 2 | 1280×800 |
 | `volta.jpg` | Relatório de ausência depois de 11 h fora (passou do teto), era 3 | 1280×800 |
 | `volta-celular.jpg` | Relatório de ausência no celular, 3 h 25 min fora | 390×844 |
 | `termos-v2.jpg` | Termos v2 depois do Desligamento, com Máquinas e Deriva já vistos e um aditivo assinado | 1280×800 |
@@ -331,6 +337,7 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 ![Era 3, tema escuro](telas/principal-era3-escuro.jpg)
 ![Tablet](telas/principal-tablet.jpg)
 ![Janelas fora da grade](telas/janelas.jpg)
+![A SYN agindo sozinha](telas/syn-age.jpg)
 
 <img src="telas/abertura-celular.jpg" alt="Abertura no celular" width="320"> <img src="telas/principal-celular.jpg" alt="Celular" width="320"> <img src="telas/decisoes-anteriores-abertas.jpg" alt="Loja com decisões anteriores abertas" width="320">
 
@@ -339,6 +346,7 @@ As imagens estão em `docs/telas/`, em 2x. São estados montados pelo script (di
 ![Dilema](telas/dilema.jpg)
 ![Lixeira](telas/arquivo-lixeira.jpg)
 ![Termos de uso](telas/arquivo-termos.jpg)
+![Arquivo morto](telas/arquivo-morto.jpg)
 ![Relatório de ausência](telas/volta.jpg)
 ![Termos v2](telas/termos-v2.jpg)
 ![Recomeçar](telas/modal-recomecar.jpg)
@@ -362,4 +370,4 @@ node tools/screenshots.mjs
 node --test
 ```
 
-O primeiro reescreve todas as imagens de `docs/telas/` a partir do `index.html` atual (precisa do Playwright com Chromium). O segundo roda a suíte inteira; os testes de interface (`tests/ui.test.mjs`) pegam a maior parte do que um redesign quebra: abertura, liberação aos poucos, clique, compra em lote, dilemas, janelas (arrastar, minimizar, organizar), arquivos da área de trabalho, modais, foco, final no celular e rolagem horizontal em 360px.
+O primeiro reescreve todas as imagens de `docs/telas/` a partir do `index.html` atual (precisa do Playwright com Chromium). O segundo roda a suíte inteira; os testes de interface (`tests/ui.test.mjs`) pegam a maior parte do que um redesign quebra: abertura, liberação aos poucos, clique, compra em lote, dilemas, janelas (arrastar com mouse e teclado, minimizar, organizar), arquivos da área de trabalho (e a pasta das eras passadas), modais, foco, final no celular e rolagem horizontal em 360px.

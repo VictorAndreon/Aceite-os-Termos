@@ -544,7 +544,7 @@ test('os arquivos da área de trabalho abrem, mostram o conteúdo e devolvem o f
   for (let era = 1; era <= 5; era++) {
     await page.evaluate(e => { window.__game.state.era = e; window.__game.render(); }, era);
     const ids = await page.locator(`.desk [data-for="${era}"] [data-arquivo]`).evaluateAll(bs => bs.map(b => b.dataset.arquivo));
-    assert.equal(ids.length, 3, `era ${era}`);
+    assert.equal(ids.length, era === 1 ? 3 : 4, `era ${era}`);
     for (const id of ids) {
       await page.click(`.desk [data-for="${era}"] [data-arquivo="${id}"]`);
       const txt = await page.textContent('#arquivo-corpo');
@@ -553,6 +553,38 @@ test('os arquivos da área de trabalho abrem, mostram o conteúdo e devolvem o f
       await page.click('#arquivo-fechar');
     }
   }
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('os arquivos das eras passadas não somem: ficam no arquivo_morto', async () => {
+  const { page, errors, context } = await open();
+  const pasta = '.desk [data-for="1"] [data-arquivo="arquivomorto"]';
+  assert.equal(await page.locator(pasta).count(), 0, 'na era 1 não tem pasta');
+  await page.evaluate(() => { window.__game.state.era = 3; window.__game.render(); });
+  const naMesa = '.desk [data-for="3"] [data-arquivo="arquivomorto"]';
+  await page.click(naMesa);
+  assert.equal(await page.textContent('#arquivo-nome'), 'arquivo_morto');
+  const dentro = await page.locator('#arquivo-corpo [data-arquivo]').evaluateAll(bs => bs.map(b => b.dataset.arquivo));
+  const esperado = await S(page, () => window.__game.CONTENT.arquivos.filter(a => a.eras[1] < 3 && a.tipo !== 'pasta').map(a => a.id));
+  assert.deepEqual(dentro.sort(), esperado.sort());
+  assert.deepEqual(await page.locator('#arquivo-corpo h3').allTextContents(), ['Era 1 · Script de garagem', await S(page, () => `Era 2 · ${window.__game.CONTENT.eras[1].name}`)]);
+  assert.equal(await page.isVisible('#arquivo-voltar'), false);
+
+  // abre um arquivo de dentro da pasta, volta para a pasta e fecha devolvendo o foco para a mesa
+  await page.click('#arquivo-corpo [data-arquivo="pitch"]');
+  assert.equal(await page.textContent('#arquivo-nome'), 'pitch_deck_v3.pptx');
+  assert.match(await page.textContent('#arquivo-corpo'), /Grátis\. Depois, não\./);
+  assert.equal(await page.textContent('#arquivo-voltar'), '← arquivo_morto');
+  await page.click('#arquivo-voltar');
+  assert.equal(await page.textContent('#arquivo-nome'), 'arquivo_morto');
+  assert.equal(await S(page, () => document.activeElement.dataset.arquivo), 'pitch', 'o foco volta para o arquivo na pasta');
+  assert.equal(await page.isVisible('#arquivo-voltar'), false);
+  await page.click('#arquivo-corpo [data-arquivo="contratacoes"]');
+  assert.doesNotMatch(await page.textContent('#arquivo-corpo'), /\{infra\}/);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.isVisible('#arquivo'), false);
+  assert.equal(await S(page, () => document.activeElement.dataset.arquivo), 'arquivomorto');
   assert.deepEqual(errors, []);
   await context.close();
 });
@@ -617,6 +649,35 @@ test('as janelas arrastam pela barra de título, não somem da tela e lembram on
   await context.close();
 });
 
+test('as janelas arrastam pelo teclado, com as setas no nome da barra de título', async () => {
+  const { page, errors, context } = await open();
+  const alca = '[data-win="shop"] > .tb span';
+  assert.equal(await page.getAttribute(alca, 'role'), 'button');
+  assert.equal(await page.getAttribute(alca, 'aria-label'), 'Mover loja.app');
+  const antes = await caixa(page, '[data-win="shop"]');
+  await page.focus(alca);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Shift+ArrowDown');
+  const depois = await caixa(page, '[data-win="shop"]');
+  assert.ok(Math.abs(depois.x - antes.x - 32) <= 1 && Math.abs(depois.y - antes.y - 80) <= 1, JSON.stringify({ antes, depois }));
+  assert.equal(await page.locator('[data-win="shop"]').evaluate(w => getComputedStyle(w).zIndex), '3', 'vem para a frente');
+  assert.equal(await S(page, () => document.activeElement.getAttribute('aria-label')), 'Mover loja.app', 'o foco fica na alça');
+  assert.equal(await page.isVisible('#organizar'), true);
+
+  // o teclado respeita o mesmo limite do mouse
+  for (let i = 0; i < 40; i++) await page.keyboard.press('Shift+ArrowUp');
+  const tb = await caixa(page, '[data-win="shop"] > .tb');
+  assert.ok(tb.y >= 0, JSON.stringify(tb));
+
+  await page.reload();
+  await page.waitForFunction(() => window.__game);
+  const recarregada = await caixa(page, '[data-win="shop"]');
+  assert.ok(Math.abs(recarregada.x - depois.x) <= 1, 'a posição fica salva');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 test('as janelas minimizam para a barra de tarefas e voltam', async () => {
   const { page, errors, context } = await open();
   await page.click('[data-win="paper"] .tb-min');
@@ -660,8 +721,30 @@ test('em tela pequena não tem área de trabalho, e as janelas ficam na grade', 
   assert.equal(await visivel(page, '.tb-min'), false);
   assert.equal(await visivel(page, '#tarefas'), false);
   assert.equal(await visivel(page, '#organizar'), false);
+  assert.equal(await page.getAttribute('[data-win="shop"] > .tb span', 'tabindex'), null, 'sem alça de teclado fora do desktop');
   assert.equal(await page.isVisible('[data-win="paper"]'), true, 'minimizar no desktop não esconde no tablet');
   const shop = await caixa(page, '[data-win="shop"]'), core = await caixa(page, '[data-win="core"]');
   assert.ok(Math.abs(shop.x - core.x) <= 1, 'a loja continua alinhada na grade');
+  await context.close();
+});
+
+test('a SYN diz embaixo do botão quando ignora um clique, e a fala some com o tempo', async () => {
+  const { page, errors, context } = await open();
+  await S(page, () => {
+    const g = window.__game;
+    Object.assign(g.state, { axes: { control: 0, autonomy: 90 } });
+    g.state.syn.cliques = g.Engine.K.SYN_CLIQUE_A_CADA - 1;
+    g.state.syn.proxCompra = g.state.syn.proxDilema = Infinity;
+    g.render();
+  });
+  assert.equal(await page.textContent('#syn-fala'), '');
+  const antes = await S(page, () => window.__game.state.money);
+  await page.click('#click-btn');
+  assert.equal(await S(page, () => window.__game.state.money), antes);
+  assert.match(await page.textContent('#syn-fala'), /^SYN: /);
+  assert.match(await page.textContent('#feed'), /A SYN agiu/);
+  await S(page, () => { const g = window.__game; g.state.time += 60; g.render(); });
+  assert.equal(await page.textContent('#syn-fala'), '');
+  assert.deepEqual(errors, []);
   await context.close();
 });

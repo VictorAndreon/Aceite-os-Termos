@@ -463,7 +463,7 @@ O caminho que eu recomendo, quando quiserem:
 | `screens/T01…T17.png` | Referência visual de cada prancha (1×) |
 | `mockups/T01…T17.html` | As pranchas em HTML. Abra no navegador e inspecione: os estilos inline são os valores exatos |
 | `wallpapers/era1…5.png`, `wallpapers/final-*.png` | Arte 640×400 |
-| `icons/*.png` | 15 ícones de 24×24 (`aviso cadeado chip contrato fatura halter lixeira nota pdf pptx receita sheet torradeira txt vendido`) |
+| `icons/*.png` | 16 ícones de 24×24 (`aviso cadeado chip contrato fatura halter lixeira nota pasta pdf pptx receita sheet torradeira txt vendido`) |
 | `dist/arte.css` | Arte em data URI por `data-era`/`data-ending` mais `--ic-*`. Cole no fim do `<style>` |
 | `dist/icones.json` | Ícones em data URI, para `<img src>` no markup estático |
 | `generator/render.mjs` | `node generator/render.mjs` regera `wallpapers/` e `icons/` (Node 22, sem dependências) |
